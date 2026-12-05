@@ -1,9 +1,9 @@
 {
   "health": "PARTIAL",
   "critical_failures": [],
-  "generated_at_utc": "2026-12-04T19:17:18.549253+00:00",
-  "code_sha": "38e0ffbd0eddbd5248c53e5e038b658fc50c1104",
-  "run_url": "https://github.com/dmitrii-kalashnikov/btcusdt/actions/runs/47406479606",
+  "generated_at_utc": "2026-12-05T01:56:20.886704+00:00",
+  "code_sha": "08a4abd2be6c123b05f98d5b8e81ad3978b30622",
+  "run_url": "https://github.com/dmitrii-kalashnikov/btcusdt/actions/runs/47464348613",
   "preclose_status": "NOT_IN_MONDAY_CAPTURE_WINDOW",
   "decision": "ABSTAIN",
   "auto_trading": false,
@@ -225,46 +225,46 @@
     "SP500",
     "SOFR_MINUS_IORB"
   ],
-  "report_sha256": "00db6e4dcf96d30b2283ef13476f9fab95c5a1ac004813dca3fdba6c8888d4bc",
+  "report_sha256": "0a5c1db988903780f0504f7f3a808b6a9278d26e899ea7d66eb7498bc94e75b4",
   "sources": {
     "spot": {
       "status": "OK",
-      "price": 49491.07,
-      "change_24h_pct": -4.232,
-      "low_24h": 48900.0,
-      "high_24h": 54574.01,
+      "price": 43282.35,
+      "change_24h_pct": -18.013,
+      "low_24h": 42000.0,
+      "high_24h": 52840.38,
       "source": {
         "url": "https://data-api.binance.vision/api/v3/ticker/24hr?symbol=BTCUSDT",
-        "retrieved_at_utc": "2026-12-04T19:16:34.078365+00:00",
-        "observed_at_utc": "2026-12-04T19:16:33.013000+00:00",
-        "sha256": "d6b8d481ed457d9f948d9617d1094fab25ed9183ea3c666b61500a70c9c23dc6"
+        "retrieved_at_utc": "2026-12-05T01:55:36.423436+00:00",
+        "observed_at_utc": "2026-12-05T01:55:36.013000+00:00",
+        "sha256": "d079b3bb9d1736c7301a15fe9c05d0144dab0a1781abe03ed785d7e2952edf38"
       }
     },
     "price_context": {
       "status": "OK",
-      "rv20": 0.597153206013947,
-      "close": 52853.16,
-      "ma50": 71432.4932,
-      "ma200": 71245.27865000001,
-      "return_30d_pct": -31.761748220166176,
-      "low_20d": 50855.0,
-      "high_20d": 68446.21,
+      "rv20": 0.8134035402314337,
+      "close": 45500.0,
+      "ma50": 70697.5746,
+      "ma200": 71087.7693,
+      "return_30d_pct": -43.481076284274536,
+      "low_20d": 42000.0,
+      "high_20d": 66132.01,
       "source": {
         "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=401",
-        "retrieved_at_utc": "2026-12-04T19:16:34.200804+00:00",
-        "observed_at_utc": "2026-12-04T00:00:00+00:00",
-        "sha256": "1a6d95580c2aeae3ae8f56e174ba950ca2d20ca3e05d883ef4a319d1e0675129"
+        "retrieved_at_utc": "2026-12-05T01:55:36.555448+00:00",
+        "observed_at_utc": "2026-12-05T00:00:00+00:00",
+        "sha256": "ed1bd8499b171961f72e9dc94c7641c6545026851bdbb46aaa375489e5852086"
       }
     },
     "spot_flow": {
       "status": "OK",
-      "buy_sell_ratio": 1.0814969853555902,
-      "imbalance": 0.03915306432291937,
+      "buy_sell_ratio": 0.9798480723173005,
+      "imbalance": -0.010178522263636516,
       "source": {
         "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=26",
-        "retrieved_at_utc": "2026-12-04T19:16:34.086843+00:00",
-        "observed_at_utc": "2026-12-04T19:00:00+00:00",
-        "sha256": "20853794c19ee8abdc8ddf6847531243622179a38c2ac28c3535dc4a2728dc12"
+        "retrieved_at_utc": "2026-12-05T01:55:36.423409+00:00",
+        "observed_at_utc": "2026-12-05T01:00:00+00:00",
+        "sha256": "372148c38717e05b91ea726bc070279764bf9bba60ebaf80a93cf53dfcc4e896"
       }
     },
     "oi": {
@@ -272,7 +272,7 @@
       "oi_btc": 118868.172,
       "source": {
         "url": "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2026-12-03.zip",
-        "retrieved_at_utc": "2026-12-04T19:16:34.373873+00:00",
+        "retrieved_at_utc": "2026-12-05T01:55:36.638176+00:00",
         "observed_at_utc": "2026-12-03T23:55:00+00:00",
         "sha256": "feebd20e5333f9e24906f0a58f75d63350a2e185c911003959364a76a20675b7",
         "archive_sha256": "8a823a33a5d9897e24203210cc99231a0e2d96d492a8489c736210a7269e9bee",
@@ -289,7 +289,7 @@
       "buy_sell_ratio": 0.9179652447571134,
       "source": {
         "url": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1d/BTCUSDT-1d-2026-12-03.zip",
-        "retrieved_at_utc": "2026-12-04T19:16:34.367182+00:00",
+        "retrieved_at_utc": "2026-12-05T01:55:36.750240+00:00",
         "observed_at_utc": "2026-12-04T00:00:00+00:00",
         "sha256": "729aabd151550cd539b391200e7345a0c59f59c5d087d77599a7b8b678b2917b",
         "archive_sha256": "1f52747f929ca091341e3b3e1921b75c15a5ee3aae59f70b22d35d7e772d9605",
