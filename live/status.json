@@ -1,9 +1,9 @@
 {
   "health": "PARTIAL",
   "critical_failures": [],
-  "generated_at_utc": "2026-12-08T02:20:04.058071+00:00",
-  "code_sha": "cd96c4fb81a4ab4ea8453c78670884dff2c348c0",
-  "run_url": "https://github.com/dmitrii-kalashnikov/btcusdt/actions/runs/47969772334",
+  "generated_at_utc": "2026-12-08T13:27:16.586314+00:00",
+  "code_sha": "8a03297102ec018f7a81418423ec39fcde713529",
+  "run_url": "https://github.com/dmitrii-kalashnikov/btcusdt/actions/runs/48070094516",
   "preclose_status": "NOT_IN_MONDAY_CAPTURE_WINDOW",
   "decision": "ABSTAIN",
   "auto_trading": false,
@@ -214,19 +214,19 @@
     "updated_at_utc": "2026-09-22T14:05:25.472093+00:00"
   },
   "context_unavailable": [],
-  "report_sha256": "b803f6f313fa0584697afc7db2c3d4b16e81c98c32e540f554bdeb8551974581",
+  "report_sha256": "835c64ea9dc7b49fb0f90b6c7871ea85384b15b8f2ddaf26a0a50915f27f2bc4",
   "sources": {
     "spot": {
       "status": "OK",
-      "price": 47198.49,
-      "change_24h_pct": 0.589,
+      "price": 47471.14,
+      "change_24h_pct": 2.039,
       "low_24h": 46066.66,
-      "high_24h": 48766.96,
+      "high_24h": 48266.67,
       "source": {
         "url": "https://data-api.binance.vision/api/v3/ticker/24hr?symbol=BTCUSDT",
-        "retrieved_at_utc": "2026-12-08T02:19:17.473058+00:00",
-        "observed_at_utc": "2026-12-08T02:19:17.007000+00:00",
-        "sha256": "58e93406d73e81bc3f1dc83553c7ec52c2277301872b29f6501b7fe23fc09d73"
+        "retrieved_at_utc": "2026-12-08T13:26:27.858491+00:00",
+        "observed_at_utc": "2026-12-08T13:26:27.004000+00:00",
+        "sha256": "2a092ffee52fe959b742898bd3f8a8d02c22d75c2d74c6468c0a407ad19f0471"
       }
     },
     "price_context": {
@@ -240,31 +240,31 @@
       "high_20d": 65002.0,
       "source": {
         "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=401",
-        "retrieved_at_utc": "2026-12-08T02:19:17.703832+00:00",
+        "retrieved_at_utc": "2026-12-08T13:26:28.053390+00:00",
         "observed_at_utc": "2026-12-08T00:00:00+00:00",
-        "sha256": "5391ddf4b1923e415958d560aefe6cb873b407047db77b95dcad53de73c1a3a3"
+        "sha256": "3e5149e9cc3e50bee6b1795e53a128ce2138d4c56b1df7dbc9f3a0f3794660d0"
       }
     },
     "spot_flow": {
       "status": "OK",
-      "buy_sell_ratio": 0.8268788269890738,
-      "imbalance": -0.09476335838663792,
+      "buy_sell_ratio": 0.8851875250701281,
+      "imbalance": -0.060902416021239573,
       "source": {
         "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=26",
-        "retrieved_at_utc": "2026-12-08T02:19:17.491372+00:00",
-        "observed_at_utc": "2026-12-08T02:00:00+00:00",
-        "sha256": "9d01cf3d5c6b8bfc7537d2dc1cb9f7d5c7949fbe0f06284344f064daf8bb7078"
+        "retrieved_at_utc": "2026-12-08T13:26:27.865485+00:00",
+        "observed_at_utc": "2026-12-08T13:00:00+00:00",
+        "sha256": "488b870ac506ef811ffca59db647797c81756fc10af8c9b01a1cf23736a1f251"
       }
     },
     "oi": {
       "status": "OK",
-      "oi_btc": 110343.281,
+      "oi_btc": 112262.161,
       "source": {
-        "url": "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2026-12-06.zip",
-        "retrieved_at_utc": "2026-12-08T02:19:17.848689+00:00",
-        "observed_at_utc": "2026-12-06T23:55:00+00:00",
-        "sha256": "2d2f7651486ece71515a1cd2c0a11f232191a147fbf894b09edd3e664b241418",
-        "archive_sha256": "ccf56e20347bd221170529ec87439fd1101e7cd18e3766b492366718081b8ac5",
+        "url": "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2026-12-07.zip",
+        "retrieved_at_utc": "2026-12-08T13:26:27.770233+00:00",
+        "observed_at_utc": "2026-12-07T23:55:00+00:00",
+        "sha256": "8eed31dee73ad898a77df8b4e133a90b8c0d70e5c5fe5a7d03f12b4d824d09b8",
+        "archive_sha256": "7adff15d085addf73fd85d1a1694875c9cbe4a7f7417293c9052cf1a798b6681",
         "mode": "DELAYED_PUBLIC_ARCHIVE"
       },
       "note": "Последний доступный дневной архив Binance; не live API. Время наблюдения указано отдельно."
@@ -275,13 +275,13 @@
     },
     "futures_flow": {
       "status": "OK",
-      "buy_sell_ratio": 1.0357961872105232,
+      "buy_sell_ratio": 1.0401904210172133,
       "source": {
-        "url": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1d/BTCUSDT-1d-2026-12-06.zip",
-        "retrieved_at_utc": "2026-12-08T02:19:18.100581+00:00",
-        "observed_at_utc": "2026-12-07T00:00:00+00:00",
-        "sha256": "622af67bc02bbb26b8bb6670df491b25d5c25a05bf66dbae4c74be80b7eb9840",
-        "archive_sha256": "e467a47011922bde12a22636d783ad2681f4585e865bffe619ef407d51f3b624",
+        "url": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1d/BTCUSDT-1d-2026-12-07.zip",
+        "retrieved_at_utc": "2026-12-08T13:26:27.756626+00:00",
+        "observed_at_utc": "2026-12-08T00:00:00+00:00",
+        "sha256": "ddd5a9931ecfba6fb0282388394ebe9e7486f44e8f393385e5f083574695ee01",
+        "archive_sha256": "b15a2c206d81db1fdc71b5d547a267c5fec335b104cb493ab4d59bfc4bd1fdaa",
         "mode": "DELAYED_PUBLIC_ARCHIVE"
       },
       "note": "Последние полные сутки из доступного архива, не скользящие 24 часа live API."
@@ -875,13 +875,14 @@
         "2026-04-07",
         "2026-07-27",
         "2026-08-07",
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-08"
       ],
       "source": {
         "url": "https://r.jina.ai/https://farside.co.uk/bitcoin-etf-flow-all-data/",
-        "retrieved_at_utc": "2026-12-08T02:19:34.086084+00:00",
+        "retrieved_at_utc": "2026-12-08T13:26:44.273883+00:00",
         "observed_at_utc": "2026-12-04",
-        "sha256": "902c9fc701e8b97d10e1e6afc7dc7b8596915e9a3a1815074af0b16968fe1beb",
+        "sha256": "37db7b0fe65a5e81425f6091ee9d0563b31d52855a5243528595bdd8534c29d7",
         "original_url": "https://farside.co.uk/bitcoin-etf-flow-all-data/",
         "transport": "PUBLIC_PAGE_READER",
         "hash_scope": "reader_response_bytes_not_original_html"
@@ -1159,9 +1160,9 @@
       "change_previous": 118.5,
       "source": {
         "url": "https://r.jina.ai/https://fred.stlouisfed.org/series/M2SL",
-        "retrieved_at_utc": "2026-12-08T02:19:26.771983+00:00",
+        "retrieved_at_utc": "2026-12-08T13:26:35.955291+00:00",
         "observed_at_utc": "2026-10-01",
-        "sha256": "e9391c87bd0a21309fe9179f6afc84e4121e24dabc0dddf328752a0becce510f",
+        "sha256": "682260e3e7eb6a720d6c0d412ab2371151ce0c220b279f953a5e4a5af624f318",
         "original_url": "https://fred.stlouisfed.org/series/M2SL",
         "transport": "PUBLIC_PAGE_READER",
         "hash_scope": "reader_response_bytes_not_original_html"
@@ -1178,9 +1179,9 @@
       "change_previous": 5729.0,
       "source": {
         "url": "https://r.jina.ai/https://fred.stlouisfed.org/series/WALCL",
-        "retrieved_at_utc": "2026-12-08T02:19:26.657306+00:00",
+        "retrieved_at_utc": "2026-12-08T13:26:36.647275+00:00",
         "observed_at_utc": "2026-12-02",
-        "sha256": "72bf3f6fa39fda9acc6495ea3aafbfbeb74e973f523aa937571da41376ab3e5c",
+        "sha256": "b03e7d2c3a7209324f4eb61b1d3223d3083245e8ff48a53d37bc3ff0a75c8372",
         "original_url": "https://fred.stlouisfed.org/series/WALCL",
         "transport": "PUBLIC_PAGE_READER",
         "hash_scope": "reader_response_bytes_not_original_html"
@@ -1197,9 +1198,9 @@
       "change_previous": 60662.0,
       "source": {
         "url": "https://r.jina.ai/https://fred.stlouisfed.org/series/WTREGEN",
-        "retrieved_at_utc": "2026-12-08T02:19:30.100560+00:00",
+        "retrieved_at_utc": "2026-12-08T13:26:45.812307+00:00",
         "observed_at_utc": "2026-12-02",
-        "sha256": "54a95988e8f4a70dd5f15e4953f42682a44d8d15448c9039c41a3f17043701c5",
+        "sha256": "240b4ee408944b371bad78f509a1609bf82aa86afac071d0bf34b523fe67e7db",
         "original_url": "https://fred.stlouisfed.org/series/WTREGEN",
         "transport": "PUBLIC_PAGE_READER",
         "hash_scope": "reader_response_bytes_not_original_html"
@@ -1216,9 +1217,9 @@
       "change_previous": 0.18200000000000005,
       "source": {
         "url": "https://r.jina.ai/https://fred.stlouisfed.org/series/RRPONTSYD",
-        "retrieved_at_utc": "2026-12-08T02:19:33.099160+00:00",
+        "retrieved_at_utc": "2026-12-08T13:26:43.652009+00:00",
         "observed_at_utc": "2026-12-07",
-        "sha256": "a88598de8d18bb418355ba114f297fdb90fc85c03de1425e922efefe5f85afe2",
+        "sha256": "2cd5649596ef2465f50a1142dcbe64189602e932a949a6cea9763ab48595f36a",
         "original_url": "https://fred.stlouisfed.org/series/RRPONTSYD",
         "transport": "PUBLIC_PAGE_READER",
         "hash_scope": "reader_response_bytes_not_original_html"
@@ -1235,9 +1236,9 @@
       "change_previous": 0.0,
       "source": {
         "url": "https://r.jina.ai/https://fred.stlouisfed.org/series/DFF",
-        "retrieved_at_utc": "2026-12-08T02:19:38.227989+00:00",
+        "retrieved_at_utc": "2026-12-08T13:26:46.342599+00:00",
         "observed_at_utc": "2026-12-04",
-        "sha256": "8c18542c2fdd2eb04001228348f3a8030e9109f7cea2977f40c836e64fffa4ae",
+        "sha256": "e88c90218ad54b7fb6594ffd43fff970b7b609772eb1edb8f1e5cd684c40a423",
         "original_url": "https://fred.stlouisfed.org/series/DFF",
         "transport": "PUBLIC_PAGE_READER",
         "hash_scope": "reader_response_bytes_not_original_html"
@@ -1254,9 +1255,9 @@
       "change_previous": -0.07000000000000028,
       "source": {
         "url": "https://r.jina.ai/https://fred.stlouisfed.org/series/DGS2",
-        "retrieved_at_utc": "2026-12-08T02:19:39.277063+00:00",
+        "retrieved_at_utc": "2026-12-08T13:26:49.524140+00:00",
         "observed_at_utc": "2026-12-04",
-        "sha256": "e7b49662f5da6648b321dcc3ce980d6d67d8276e9ee95b681b4a3f317c42ffd3",
+        "sha256": "c49242345c1b580f0fd68ac15b1c3c58ca3488e5ac90e3232271cc4371763a8d",
         "original_url": "https://fred.stlouisfed.org/series/DGS2",
         "transport": "PUBLIC_PAGE_READER",
         "hash_scope": "reader_response_bytes_not_original_html"
@@ -1273,9 +1274,9 @@
       "change_previous": -0.07000000000000028,
       "source": {
         "url": "https://r.jina.ai/https://fred.stlouisfed.org/series/DGS10",
-        "retrieved_at_utc": "2026-12-08T02:19:43.499428+00:00",
+        "retrieved_at_utc": "2026-12-08T13:26:53.658353+00:00",
         "observed_at_utc": "2026-12-04",
-        "sha256": "171f82d9b56190d60622ba03c925e984608e2f2fb97e1b298d5d5a7fa49d0f3b",
+        "sha256": "7a9f5cca94486a383df600a8c7242abb9d17bfc18dc993180839905f03deed81",
         "original_url": "https://fred.stlouisfed.org/series/DGS10",
         "transport": "PUBLIC_PAGE_READER",
         "hash_scope": "reader_response_bytes_not_original_html"
@@ -1292,9 +1293,9 @@
       "change_previous": -0.050000000000000266,
       "source": {
         "url": "https://r.jina.ai/https://fred.stlouisfed.org/series/DFII10",
-        "retrieved_at_utc": "2026-12-08T02:19:46.143405+00:00",
+        "retrieved_at_utc": "2026-12-08T13:26:56.458680+00:00",
         "observed_at_utc": "2026-12-04",
-        "sha256": "4d3d10c6f65e6752e47b693e3ad8e6f2fafb36748ba1778e988669db80bdd788",
+        "sha256": "fca3af071579a2752a5e885303eaf0da30af89da2e701b74edb28acf33d9c469",
         "original_url": "https://fred.stlouisfed.org/series/DFII10",
         "transport": "PUBLIC_PAGE_READER",
         "hash_scope": "reader_response_bytes_not_original_html"
@@ -1311,9 +1312,9 @@
       "change_previous": -0.026199999999988677,
       "source": {
         "url": "https://r.jina.ai/https://fred.stlouisfed.org/series/DTWEXBGS",
-        "retrieved_at_utc": "2026-12-08T02:19:51.472372+00:00",
+        "retrieved_at_utc": "2026-12-08T13:26:58.989936+00:00",
         "observed_at_utc": "2026-12-04",
-        "sha256": "f1294a02adedb4fa971aba530c67d549d3613dc4ae2ce617275d514f3a1aa01d",
+        "sha256": "63bee6114773b441fd74212cf417aaf1ac44df171adcf40c5094f7e460aed3ca",
         "original_url": "https://fred.stlouisfed.org/series/DTWEXBGS",
         "transport": "PUBLIC_PAGE_READER",
         "hash_scope": "reader_response_bytes_not_original_html"
@@ -1330,9 +1331,9 @@
       "change_previous": 3.210000000000001,
       "source": {
         "url": "https://r.jina.ai/https://fred.stlouisfed.org/series/VIXCLS",
-        "retrieved_at_utc": "2026-12-08T02:19:51.851980+00:00",
+        "retrieved_at_utc": "2026-12-08T13:27:03.100860+00:00",
         "observed_at_utc": "2026-12-04",
-        "sha256": "34b2db20465a61b518473424ba713cf330b55cd1f565071926c7d2cde9f0cf4f",
+        "sha256": "19abac4ce136841c2835cda935a7e13cd920a894f70fe0b180375a9eb986a2d4",
         "original_url": "https://fred.stlouisfed.org/series/VIXCLS",
         "transport": "PUBLIC_PAGE_READER",
         "hash_scope": "reader_response_bytes_not_original_html"
@@ -1341,17 +1342,17 @@
     "fred_NASDAQCOM": {
       "status": "OK",
       "series_id": "NASDAQCOM",
-      "value": "24186.780",
-      "observation_date": "2026-12-04",
+      "value": "23826.040",
+      "observation_date": "2026-12-07",
       "delta_13w": null,
       "source_url": "https://fred.stlouisfed.org/series/NASDAQCOM",
-      "previous_date": "2026-12-03",
-      "change_previous": -586.2400000000016,
+      "previous_date": "2026-12-04",
+      "change_previous": -360.73999999999796,
       "source": {
         "url": "https://r.jina.ai/https://fred.stlouisfed.org/series/NASDAQCOM",
-        "retrieved_at_utc": "2026-12-08T02:19:55.536102+00:00",
-        "observed_at_utc": "2026-12-04",
-        "sha256": "396ceb9dce779cdd35c51052f0ef87799ae086aec8088952cfa9d5fccd9dc4d6",
+        "retrieved_at_utc": "2026-12-08T13:27:07.007256+00:00",
+        "observed_at_utc": "2026-12-07",
+        "sha256": "40f17f0f21af3c69c3abb95311532eb18463b3d76349485bea30ccd2c86a8808",
         "original_url": "https://fred.stlouisfed.org/series/NASDAQCOM",
         "transport": "PUBLIC_PAGE_READER",
         "hash_scope": "reader_response_bytes_not_original_html"
@@ -1368,9 +1369,9 @@
       "change_previous": 1.1779999999999973,
       "source": {
         "url": "https://r.jina.ai/https://fred.stlouisfed.org/series/CPIAUCSL",
-        "retrieved_at_utc": "2026-12-08T02:19:59.475164+00:00",
+        "retrieved_at_utc": "2026-12-08T13:27:09.059071+00:00",
         "observed_at_utc": "2026-10-01",
-        "sha256": "497061df31764a1c772d5aaa397442352b0ef37ee0294cc83c32d8157519ee0b",
+        "sha256": "3c07e5dd2e368814b268a33381509cd3a61eb1eeb8b257dda9927a421e81f5f5",
         "original_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
         "transport": "PUBLIC_PAGE_READER",
         "hash_scope": "reader_response_bytes_not_original_html"
@@ -1387,9 +1388,9 @@
       "change_previous": -0.09999999999999964,
       "source": {
         "url": "https://r.jina.ai/https://fred.stlouisfed.org/series/UNRATE",
-        "retrieved_at_utc": "2026-12-08T02:20:01.683273+00:00",
+        "retrieved_at_utc": "2026-12-08T13:27:11.858127+00:00",
         "observed_at_utc": "2026-11-01",
-        "sha256": "dd58231a49a0b78ca456a3ba02219ae8603d739adffe73fc40a88fdd0ef8cd81",
+        "sha256": "b6553b7799820e8d15db19e42708865647667b7584c3521435d96318a152746b",
         "original_url": "https://fred.stlouisfed.org/series/UNRATE",
         "transport": "PUBLIC_PAGE_READER",
         "hash_scope": "reader_response_bytes_not_original_html"
@@ -1406,9 +1407,9 @@
       "change_previous": -6.0,
       "source": {
         "url": "https://r.jina.ai/https://fred.stlouisfed.org/series/PAYEMS",
-        "retrieved_at_utc": "2026-12-08T02:20:04.057312+00:00",
+        "retrieved_at_utc": "2026-12-08T13:27:16.585748+00:00",
         "observed_at_utc": "2026-11-01",
-        "sha256": "989e646051ddc198193cda5eebadcc167312e156aac33bd4513f3e64db7e546e",
+        "sha256": "8629a8cbb1b4e291bc4c79ae8840f535082e39af637df27427212ad7193d77d0",
         "original_url": "https://fred.stlouisfed.org/series/PAYEMS",
         "transport": "PUBLIC_PAGE_READER",
         "hash_scope": "reader_response_bytes_not_original_html"
@@ -1456,9 +1457,9 @@
           ],
           "source": {
             "url": "https://r.jina.ai/https://fred.stlouisfed.org/series/WRESBAL",
-            "retrieved_at_utc": "2026-12-08T02:20:08.389294+00:00",
+            "retrieved_at_utc": "2026-12-08T13:27:21.138496+00:00",
             "observed_at_utc": "2026-12-02",
-            "sha256": "69fb9bbc3620aeec7055da6065fa0925405269c33dbc32eacb08ad4bb209779e"
+            "sha256": "7bdf9129d1d8cef6470d0f3332afe70fc3c32710b264b895731ee048a1b1f7e9"
           },
           "source_url": "https://fred.stlouisfed.org/series/WRESBAL",
           "history_scope": "RECENT_OFFICIAL_PAGE_ROWS_ONLY",
@@ -1466,24 +1467,20 @@
         },
         "SOFR": {
           "status": "OK",
-          "observation_date": "2026-12-04",
+          "observation_date": "2026-12-07",
           "value": 3.91,
           "n": 5,
-          "change_previous": -0.020000000000000018,
-          "previous_date": "2026-12-03",
+          "change_previous": 0.0,
+          "previous_date": "2026-12-04",
           "windows": {
             "4": {
-              "from": "2026-11-30",
-              "to": "2026-12-04",
-              "change": -0.1200000000000001
+              "from": "2026-12-01",
+              "to": "2026-12-07",
+              "change": -0.10999999999999943
             }
           },
           "z_prior_60_observations": null,
           "history": [
-            [
-              "2026-11-30",
-              4.03
-            ],
             [
               "2026-12-01",
               4.02
@@ -1499,13 +1496,17 @@
             [
               "2026-12-04",
               3.91
+            ],
+            [
+              "2026-12-07",
+              3.91
             ]
           ],
           "source": {
             "url": "https://r.jina.ai/https://fred.stlouisfed.org/series/SOFR",
-            "retrieved_at_utc": "2026-12-08T02:20:09.982445+00:00",
-            "observed_at_utc": "2026-12-04",
-            "sha256": "980b48b0a20e709e25280def4b63f2e2ec257ffd52f5e4f4a2f7409af4b85412"
+            "retrieved_at_utc": "2026-12-08T13:27:16.920431+00:00",
+            "observed_at_utc": "2026-12-07",
+            "sha256": "3cb638f975c1545509d184240eb9045964c2a74c8754fcb2ccbaf08170bd549b"
           },
           "source_url": "https://fred.stlouisfed.org/series/SOFR",
           "history_scope": "RECENT_OFFICIAL_PAGE_ROWS_ONLY",
@@ -1550,9 +1551,9 @@
           ],
           "source": {
             "url": "https://r.jina.ai/https://fred.stlouisfed.org/series/IORB",
-            "retrieved_at_utc": "2026-12-08T02:20:14.952869+00:00",
+            "retrieved_at_utc": "2026-12-08T13:27:21.740883+00:00",
             "observed_at_utc": "2026-12-08",
-            "sha256": "3e24820af7c8d5a1564b7678aef08b4442adc0f697ed06a17dacdde397fab304"
+            "sha256": "37c1fb97a6ab6c1728ed57777f6939cf0031cdb142772e820ee4288e8e4a534b"
           },
           "source_url": "https://fred.stlouisfed.org/series/IORB",
           "history_scope": "RECENT_OFFICIAL_PAGE_ROWS_ONLY",
@@ -1597,9 +1598,9 @@
           ],
           "source": {
             "url": "https://r.jina.ai/https://fred.stlouisfed.org/series/NFCI",
-            "retrieved_at_utc": "2026-12-08T02:20:15.028113+00:00",
+            "retrieved_at_utc": "2026-12-08T13:27:25.300113+00:00",
             "observed_at_utc": "2026-11-27",
-            "sha256": "56c8a0805481e69ff2909c5ae63fd02e970fb2a66c93c35917f9f4e3670754c3"
+            "sha256": "82cefd96b9a7fd1174c142d7b29b37bbd0e1681e38ee64da4c250c7dc4348756"
           },
           "source_url": "https://fred.stlouisfed.org/series/NFCI",
           "history_scope": "RECENT_OFFICIAL_PAGE_ROWS_ONLY",
@@ -1644,9 +1645,9 @@
           ],
           "source": {
             "url": "https://r.jina.ai/https://fred.stlouisfed.org/series/ANFCI",
-            "retrieved_at_utc": "2026-12-08T02:20:19.368126+00:00",
+            "retrieved_at_utc": "2026-12-08T13:27:25.764600+00:00",
             "observed_at_utc": "2026-11-27",
-            "sha256": "cac3ac0ba033635d0185a2eef1a301e3fa07987f842cd11493b1a985f6d545f2"
+            "sha256": "31db1ba046a3a61504e4d76fdabaeabe67a01f08524a31d695ca77b2fc32daeb"
           },
           "source_url": "https://fred.stlouisfed.org/series/ANFCI",
           "history_scope": "RECENT_OFFICIAL_PAGE_ROWS_ONLY",
@@ -1691,9 +1692,9 @@
           ],
           "source": {
             "url": "https://r.jina.ai/https://fred.stlouisfed.org/series/T10YIE",
-            "retrieved_at_utc": "2026-12-08T02:20:15.331314+00:00",
+            "retrieved_at_utc": "2026-12-08T13:27:25.593756+00:00",
             "observed_at_utc": "2026-12-07",
-            "sha256": "bbede2fa87dca29e6fe06420af3ee836723d717dd1e38e4ff18afb885e6c291d"
+            "sha256": "f891d7ae89e71cee5f4479a96ae4d0d6c0aa40e33ffe371fce97a9d79baf25fd"
           },
           "source_url": "https://fred.stlouisfed.org/series/T10YIE",
           "history_scope": "RECENT_OFFICIAL_PAGE_ROWS_ONLY",
@@ -1728,9 +1729,9 @@
           ],
           "source": {
             "url": "https://r.jina.ai/https://fred.stlouisfed.org/series/DCOILWTICO",
-            "retrieved_at_utc": "2026-12-08T02:20:15.568979+00:00",
+            "retrieved_at_utc": "2026-12-08T13:27:25.856669+00:00",
             "observed_at_utc": "2026-12-01",
-            "sha256": "d4fe46081189ef55f531565599da634d52b6202a4a98fd057363c0e296ca88e5"
+            "sha256": "4784133772ef28ddf993002fe867fc4dd584c58d55a327b2ddf5a97d7e668d38"
           },
           "source_url": "https://fred.stlouisfed.org/series/DCOILWTICO",
           "history_scope": "RECENT_OFFICIAL_PAGE_ROWS_ONLY",
@@ -1775,9 +1776,9 @@
           ],
           "source": {
             "url": "https://r.jina.ai/https://fred.stlouisfed.org/series/DEXJPUS",
-            "retrieved_at_utc": "2026-12-08T02:20:15.786488+00:00",
+            "retrieved_at_utc": "2026-12-08T13:27:26.063893+00:00",
             "observed_at_utc": "2026-11-23",
-            "sha256": "7263f1e0a51f1b85e4abd14c44a0fd7f33d22ac31ee8638a7e2dc31401b851f2"
+            "sha256": "88003b091447f39db4014c6668a7b40321bb5bf22cb63f52b947956fd20e7d6d"
           },
           "source_url": "https://fred.stlouisfed.org/series/DEXJPUS",
           "history_scope": "RECENT_OFFICIAL_PAGE_ROWS_ONLY",
@@ -1785,28 +1786,20 @@
         },
         "SP500": {
           "status": "OK",
-          "observation_date": "2026-12-03",
-          "value": 7405.98,
+          "observation_date": "2026-12-07",
+          "value": 7222.54,
           "n": 5,
-          "change_previous": 4.719999999999345,
-          "previous_date": "2026-12-02",
+          "change_previous": -74.52999999999975,
+          "previous_date": "2026-12-04",
           "windows": {
             "4": {
-              "from": "2026-11-27",
-              "to": "2026-12-03",
-              "change": 108.48999999999978
+              "from": "2026-12-01",
+              "to": "2026-12-07",
+              "change": -181.65999999999985
             }
           },
           "z_prior_60_observations": null,
           "history": [
-            [
-              "2026-11-27",
-              7297.49
-            ],
-            [
-              "2026-11-30",
-              7344.73
-            ],
             [
               "2026-12-01",
               7404.2
@@ -1818,13 +1811,21 @@
             [
               "2026-12-03",
               7405.98
+            ],
+            [
+              "2026-12-04",
+              7297.07
+            ],
+            [
+              "2026-12-07",
+              7222.54
             ]
           ],
           "source": {
             "url": "https://r.jina.ai/https://fred.stlouisfed.org/series/SP500",
-            "retrieved_at_utc": "2026-12-08T02:20:19.088441+00:00",
-            "observed_at_utc": "2026-12-03",
-            "sha256": "c32b921095748d69e829b1cf04bb9dc1b6c004797a23282196bf315057e3655b"
+            "retrieved_at_utc": "2026-12-08T13:27:26.102886+00:00",
+            "observed_at_utc": "2026-12-07",
+            "sha256": "bb80d271be76558671e53320cb6dcbaa0c3a16226402cbe2c0e57b99bb30fd52"
           },
           "source_url": "https://fred.stlouisfed.org/series/SP500",
           "history_scope": "RECENT_OFFICIAL_PAGE_ROWS_ONLY",
@@ -1832,7 +1833,7 @@
         },
         "SOFR_MINUS_IORB": {
           "status": "OK",
-          "observation_date": "2026-12-04",
+          "observation_date": "2026-12-07",
           "basis_points": 1.000000000000023
         }
       },
