@@ -1,9 +1,9 @@
 {
   "health": "PARTIAL",
   "critical_failures": [],
-  "generated_at_utc": "2026-12-18T16:23:26.075512+00:00",
-  "code_sha": "bbf15e7b1de3b44f2db2ee15d89b2819a7fec9e9",
-  "run_url": "https://github.com/dmitrii-kalashnikov/btcusdt/actions/runs/50337112182",
+  "generated_at_utc": "2026-12-18T20:40:40.523800+00:00",
+  "code_sha": "03222621b37325d58b126497a48a7400f4577789",
+  "run_url": "https://github.com/dmitrii-kalashnikov/btcusdt/actions/runs/50383815096",
   "preclose_status": "NOT_IN_MONDAY_CAPTURE_WINDOW",
   "decision": "ABSTAIN",
   "auto_trading": false,
@@ -214,7 +214,6 @@
     "updated_at_utc": "2026-09-22T14:05:25.472093+00:00"
   },
   "context_unavailable": [
-    "WRESBAL",
     "SOFR",
     "IORB",
     "NFCI",
@@ -225,19 +224,19 @@
     "SP500",
     "SOFR_MINUS_IORB"
   ],
-  "report_sha256": "3015ed9e97fb62785db91e1c764ffa68bba8796ae30c52c03582369f3a9ab728",
+  "report_sha256": "a2bb25dc0f156630cfc4dd45b10b7b79ba489f5410712078b7e015903c45879d",
   "sources": {
     "spot": {
       "status": "OK",
-      "price": 45267.27,
-      "change_24h_pct": -0.827,
+      "price": 45613.69,
+      "change_24h_pct": -1.122,
       "low_24h": 43817.8,
-      "high_24h": 46493.32,
+      "high_24h": 46230.53,
       "source": {
         "url": "https://data-api.binance.vision/api/v3/ticker/24hr?symbol=BTCUSDT",
-        "retrieved_at_utc": "2026-12-18T16:22:41.598184+00:00",
-        "observed_at_utc": "2026-12-18T16:22:41.006000+00:00",
-        "sha256": "e3b87aa666199ec9afd146c82824443641d7708e40b59ba4b39ec0d7d88692ac"
+        "retrieved_at_utc": "2026-12-18T20:39:48.807632+00:00",
+        "observed_at_utc": "2026-12-18T20:39:48.013000+00:00",
+        "sha256": "7f7a071df2f84f196774ef0be10e28d51a9a6c832fbdd8d1ad83960606be45fd"
       }
     },
     "price_context": {
@@ -251,20 +250,20 @@
       "high_20d": 61500.0,
       "source": {
         "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=401",
-        "retrieved_at_utc": "2026-12-18T16:22:41.730418+00:00",
+        "retrieved_at_utc": "2026-12-18T20:39:48.964270+00:00",
         "observed_at_utc": "2026-12-18T00:00:00+00:00",
-        "sha256": "f697dcc9e582e3060566c32ba207a667dcd2e21d0ea76b3aaf3b1650d29378ff"
+        "sha256": "e4c7d4ce729d074df9000d9a9822446d60e0f064de41615e7073d5989b94dbf1"
       }
     },
     "spot_flow": {
       "status": "OK",
-      "buy_sell_ratio": 1.009598313245439,
-      "imbalance": 0.004776234724211122,
+      "buy_sell_ratio": 0.9570083979604906,
+      "imbalance": -0.02196802123297649,
       "source": {
         "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=26",
-        "retrieved_at_utc": "2026-12-18T16:22:41.610168+00:00",
-        "observed_at_utc": "2026-12-18T16:00:00+00:00",
-        "sha256": "d9dd569de03442035fb8218f8fa9ee196f83d16292b1b10d63609e87f80da99f"
+        "retrieved_at_utc": "2026-12-18T20:39:48.807516+00:00",
+        "observed_at_utc": "2026-12-18T20:00:00+00:00",
+        "sha256": "b80dbc896919e577eacc66d23655ff107bfaca577e8506a5e9a8f7fdb5c95f3c"
       }
     },
     "oi": {
@@ -272,7 +271,7 @@
       "oi_btc": 111558.405,
       "source": {
         "url": "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2026-12-17.zip",
-        "retrieved_at_utc": "2026-12-18T16:22:41.521291+00:00",
+        "retrieved_at_utc": "2026-12-18T20:39:48.726310+00:00",
         "observed_at_utc": "2026-12-17T23:55:00+00:00",
         "sha256": "aa71d50308364092eae10f60652cd0839b982fe5ec61f44a4a9822c4f9d76b27",
         "archive_sha256": "e600508f5a636c37280aaf82f10ad2fb27abe5b20c9be5538599c6a57a7bdd0e",
@@ -289,7 +288,7 @@
       "buy_sell_ratio": 0.992126078114448,
       "source": {
         "url": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1d/BTCUSDT-1d-2026-12-17.zip",
-        "retrieved_at_utc": "2026-12-18T16:22:41.514562+00:00",
+        "retrieved_at_utc": "2026-12-18T20:39:48.709723+00:00",
         "observed_at_utc": "2026-12-18T00:00:00+00:00",
         "sha256": "9b38cb0ce48d3de3b354a0ddbda239b70c34dd19eafbfd7d53d84a3da2573128",
         "archive_sha256": "bb9380b08f0c377c39fc2df852b481bf64a2da8fe19cb0ac8a9b9826437a1b9f",
@@ -299,7 +298,7 @@
     },
     "etf": {
       "status": "UNAVAILABLE",
-      "error": "HTTPError: 401 Client Error: Unauthorized for url: https://r.jina.ai/https://farside.co.uk/bitcoin-etf-flow-all-data/"
+      "error": "IntegrityError: ETF vertical header mismatch"
     },
     "outlook": {
       "status": "OK",
@@ -563,99 +562,157 @@
       ]
     },
     "fred_M2SL": {
-      "status": "UNAVAILABLE",
-      "error": "HTTPError: 401 Client Error: Unauthorized for url: https://r.jina.ai/https://fred.stlouisfed.org/series/M2SL"
+      "status": "OK",
+      "series_id": "M2SL",
+      "value": "23532.8",
+      "observation_date": "2026-10-01",
+      "delta_13w": null,
+      "source_url": "https://fred.stlouisfed.org/series/M2SL",
+      "previous_date": "2026-09-01",
+      "change_previous": 118.5,
+      "source": {
+        "url": "https://r.jina.ai/https://fred.stlouisfed.org/series/M2SL",
+        "retrieved_at_utc": "2026-12-18T20:39:55.351693+00:00",
+        "observed_at_utc": "2026-10-01",
+        "sha256": "a72ee8a7f9c689fe1787c6b8b77d3970a9445ee78c3917f86440a52c143b606e",
+        "original_url": "https://fred.stlouisfed.org/series/M2SL",
+        "transport": "PUBLIC_PAGE_READER",
+        "hash_scope": "reader_response_bytes_not_original_html"
+      }
     },
     "fred_WALCL": {
       "status": "UNAVAILABLE",
-      "error": "HTTPError: 401 Client Error: Unauthorized for url: https://r.jina.ai/https://fred.stlouisfed.org/series/WALCL"
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://r.jina.ai/https://fred.stlouisfed.org/series/WALCL"
     },
     "fred_WTREGEN": {
       "status": "UNAVAILABLE",
-      "error": "HTTPError: 401 Client Error: Unauthorized for url: https://r.jina.ai/https://fred.stlouisfed.org/series/WTREGEN"
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://r.jina.ai/https://fred.stlouisfed.org/series/WTREGEN"
     },
     "fred_RRPONTSYD": {
       "status": "UNAVAILABLE",
-      "error": "HTTPError: 401 Client Error: Unauthorized for url: https://r.jina.ai/https://fred.stlouisfed.org/series/RRPONTSYD"
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://r.jina.ai/https://fred.stlouisfed.org/series/RRPONTSYD"
     },
     "fred_DFF": {
       "status": "UNAVAILABLE",
-      "error": "HTTPError: 401 Client Error: Unauthorized for url: https://r.jina.ai/https://fred.stlouisfed.org/series/DFF"
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://r.jina.ai/https://fred.stlouisfed.org/series/DFF"
     },
     "fred_DGS2": {
       "status": "UNAVAILABLE",
-      "error": "HTTPError: 401 Client Error: Unauthorized for url: https://r.jina.ai/https://fred.stlouisfed.org/series/DGS2"
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://r.jina.ai/https://fred.stlouisfed.org/series/DGS2"
     },
     "fred_DGS10": {
       "status": "UNAVAILABLE",
-      "error": "HTTPError: 401 Client Error: Unauthorized for url: https://r.jina.ai/https://fred.stlouisfed.org/series/DGS10"
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://r.jina.ai/https://fred.stlouisfed.org/series/DGS10"
     },
     "fred_DFII10": {
       "status": "UNAVAILABLE",
-      "error": "HTTPError: 401 Client Error: Unauthorized for url: https://r.jina.ai/https://fred.stlouisfed.org/series/DFII10"
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://r.jina.ai/https://fred.stlouisfed.org/series/DFII10"
     },
     "fred_DTWEXBGS": {
       "status": "UNAVAILABLE",
-      "error": "HTTPError: 401 Client Error: Unauthorized for url: https://r.jina.ai/https://fred.stlouisfed.org/series/DTWEXBGS"
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://r.jina.ai/https://fred.stlouisfed.org/series/DTWEXBGS"
     },
     "fred_VIXCLS": {
       "status": "UNAVAILABLE",
-      "error": "HTTPError: 401 Client Error: Unauthorized for url: https://r.jina.ai/https://fred.stlouisfed.org/series/VIXCLS"
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://r.jina.ai/https://fred.stlouisfed.org/series/VIXCLS"
     },
     "fred_NASDAQCOM": {
       "status": "UNAVAILABLE",
-      "error": "HTTPError: 401 Client Error: Unauthorized for url: https://r.jina.ai/https://fred.stlouisfed.org/series/NASDAQCOM"
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://r.jina.ai/https://fred.stlouisfed.org/series/NASDAQCOM"
     },
     "fred_CPIAUCSL": {
       "status": "UNAVAILABLE",
-      "error": "HTTPError: 401 Client Error: Unauthorized for url: https://r.jina.ai/https://fred.stlouisfed.org/series/CPIAUCSL"
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://r.jina.ai/https://fred.stlouisfed.org/series/CPIAUCSL"
     },
     "fred_UNRATE": {
       "status": "UNAVAILABLE",
-      "error": "HTTPError: 401 Client Error: Unauthorized for url: https://r.jina.ai/https://fred.stlouisfed.org/series/UNRATE"
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://r.jina.ai/https://fred.stlouisfed.org/series/UNRATE"
     },
     "fred_PAYEMS": {
       "status": "UNAVAILABLE",
-      "error": "HTTPError: 401 Client Error: Unauthorized for url: https://r.jina.ai/https://fred.stlouisfed.org/series/PAYEMS"
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://r.jina.ai/https://fred.stlouisfed.org/series/PAYEMS"
     },
     "wide_context": {
       "status": "UNAVAILABLE",
       "measurements": {
         "WRESBAL": {
-          "status": "UNAVAILABLE",
-          "error": "HTTPError: 401 Client Error: Unauthorized for url: https://r.jina.ai/https://fred.stlouisfed.org/series/WRESBAL"
+          "status": "OK",
+          "observation_date": "2026-12-16",
+          "value": 2995713.0,
+          "n": 5,
+          "change_previous": 3418.0,
+          "previous_date": "2026-12-09",
+          "windows": {
+            "4": {
+              "from": "2026-11-18",
+              "to": "2026-12-16",
+              "change": 16057.0
+            }
+          },
+          "z_prior_60_observations": null,
+          "history": [
+            [
+              "2026-11-18",
+              2979656.0
+            ],
+            [
+              "2026-11-25",
+              2963667.0
+            ],
+            [
+              "2026-12-02",
+              2905422.0
+            ],
+            [
+              "2026-12-09",
+              2992295.0
+            ],
+            [
+              "2026-12-16",
+              2995713.0
+            ]
+          ],
+          "source": {
+            "url": "https://r.jina.ai/https://fred.stlouisfed.org/series/WRESBAL",
+            "retrieved_at_utc": "2026-12-18T20:40:43.887571+00:00",
+            "observed_at_utc": "2026-12-16",
+            "sha256": "fc0958d4bd633dbcfb927c1ded92edd7ac882d5c98fbe2e6a5823277c05be00c"
+          },
+          "source_url": "https://fred.stlouisfed.org/series/WRESBAL",
+          "history_scope": "RECENT_OFFICIAL_PAGE_ROWS_ONLY",
+          "vintage_policy": "CURRENT_VINTAGE_CONTEXT_ONLY_NOT_HISTORICAL_PIT"
         },
         "SOFR": {
           "status": "UNAVAILABLE",
-          "error": "HTTPError: 401 Client Error: Unauthorized for url: https://r.jina.ai/https://fred.stlouisfed.org/series/SOFR"
+          "error": "HTTPError: 403 Client Error: Forbidden for url: https://r.jina.ai/https://fred.stlouisfed.org/series/SOFR"
         },
         "IORB": {
           "status": "UNAVAILABLE",
-          "error": "HTTPError: 401 Client Error: Unauthorized for url: https://r.jina.ai/https://fred.stlouisfed.org/series/IORB"
+          "error": "HTTPError: 403 Client Error: Forbidden for url: https://r.jina.ai/https://fred.stlouisfed.org/series/IORB"
         },
         "NFCI": {
           "status": "UNAVAILABLE",
-          "error": "HTTPError: 401 Client Error: Unauthorized for url: https://r.jina.ai/https://fred.stlouisfed.org/series/NFCI"
+          "error": "HTTPError: 403 Client Error: Forbidden for url: https://r.jina.ai/https://fred.stlouisfed.org/series/NFCI"
         },
         "ANFCI": {
           "status": "UNAVAILABLE",
-          "error": "HTTPError: 401 Client Error: Unauthorized for url: https://r.jina.ai/https://fred.stlouisfed.org/series/ANFCI"
+          "error": "HTTPError: 403 Client Error: Forbidden for url: https://r.jina.ai/https://fred.stlouisfed.org/series/ANFCI"
         },
         "T10YIE": {
           "status": "UNAVAILABLE",
-          "error": "HTTPError: 401 Client Error: Unauthorized for url: https://r.jina.ai/https://fred.stlouisfed.org/series/T10YIE"
+          "error": "HTTPError: 403 Client Error: Forbidden for url: https://r.jina.ai/https://fred.stlouisfed.org/series/T10YIE"
         },
         "DCOILWTICO": {
           "status": "UNAVAILABLE",
-          "error": "HTTPError: 401 Client Error: Unauthorized for url: https://r.jina.ai/https://fred.stlouisfed.org/series/DCOILWTICO"
+          "error": "HTTPError: 403 Client Error: Forbidden for url: https://r.jina.ai/https://fred.stlouisfed.org/series/DCOILWTICO"
         },
         "DEXJPUS": {
           "status": "UNAVAILABLE",
-          "error": "HTTPError: 401 Client Error: Unauthorized for url: https://r.jina.ai/https://fred.stlouisfed.org/series/DEXJPUS"
+          "error": "HTTPError: 403 Client Error: Forbidden for url: https://r.jina.ai/https://fred.stlouisfed.org/series/DEXJPUS"
         },
         "SP500": {
           "status": "UNAVAILABLE",
-          "error": "HTTPError: 401 Client Error: Unauthorized for url: https://r.jina.ai/https://fred.stlouisfed.org/series/SP500"
+          "error": "HTTPError: 403 Client Error: Forbidden for url: https://r.jina.ai/https://fred.stlouisfed.org/series/SP500"
         },
         "SOFR_MINUS_IORB": {
           "status": "UNAVAILABLE",
