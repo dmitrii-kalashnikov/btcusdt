@@ -1,9 +1,9 @@
 {
   "health": "PARTIAL",
   "critical_failures": [],
-  "generated_at_utc": "2026-12-18T02:30:56.611535+00:00",
-  "code_sha": "b8506358ed2054b169ddb165cd4a296df4b0bdf9",
-  "run_url": "https://github.com/dmitrii-kalashnikov/btcusdt/actions/runs/50209813520",
+  "generated_at_utc": "2026-12-18T09:52:08.000953+00:00",
+  "code_sha": "1e50a6e8587f3529d710c7733c353dfc647b1188",
+  "run_url": "https://github.com/dmitrii-kalashnikov/btcusdt/actions/runs/50270125540",
   "preclose_status": "NOT_IN_MONDAY_CAPTURE_WINDOW",
   "decision": "ABSTAIN",
   "auto_trading": false,
@@ -225,19 +225,19 @@
     "SP500",
     "SOFR_MINUS_IORB"
   ],
-  "report_sha256": "38818ffec8f884ed45d578ebc807a4f3b256fd78fa91fd109e9d182e835896a6",
+  "report_sha256": "95d0b3ffbe2ae23128a48e0e92a3cb4c50e8193d0f580a6a38fcb9aba2bfd7b3",
   "sources": {
     "spot": {
       "status": "OK",
-      "price": 44694.05,
-      "change_24h_pct": -0.239,
-      "low_24h": 44480.0,
+      "price": 44516.39,
+      "change_24h_pct": -1.101,
+      "low_24h": 44343.18,
       "high_24h": 46493.32,
       "source": {
         "url": "https://data-api.binance.vision/api/v3/ticker/24hr?symbol=BTCUSDT",
-        "retrieved_at_utc": "2026-12-18T02:30:01.186119+00:00",
-        "observed_at_utc": "2026-12-18T02:30:01.012000+00:00",
-        "sha256": "737bc5db3e8960f13562eebdec0d67aabcf82f224547ace5f9d7758a89ff746c"
+        "retrieved_at_utc": "2026-12-18T09:51:16.441799+00:00",
+        "observed_at_utc": "2026-12-18T09:51:16.003000+00:00",
+        "sha256": "2cccebf7d72c4b29056e2e3120ce7c385442ea784d21f614bd0548e8b9bdbe21"
       }
     },
     "price_context": {
@@ -251,31 +251,31 @@
       "high_20d": 61500.0,
       "source": {
         "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=401",
-        "retrieved_at_utc": "2026-12-18T02:30:01.689337+00:00",
+        "retrieved_at_utc": "2026-12-18T09:51:16.588405+00:00",
         "observed_at_utc": "2026-12-18T00:00:00+00:00",
-        "sha256": "6bb20d50b240a9c8be7d5e4fe507c6575ddf7695f85adad92a7a2a51fe43518c"
+        "sha256": "ffc945cc225afe288ae2b504ea6585a5f395d5d805d078e297dbc5de0e50ff76"
       }
     },
     "spot_flow": {
       "status": "OK",
-      "buy_sell_ratio": 1.2178768395219575,
-      "imbalance": 0.09823667195556214,
+      "buy_sell_ratio": 1.093760642425516,
+      "imbalance": 0.044780974733052085,
       "source": {
         "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=26",
-        "retrieved_at_utc": "2026-12-18T02:30:01.517083+00:00",
-        "observed_at_utc": "2026-12-18T02:00:00+00:00",
-        "sha256": "5fb980e090625142c3415e9b81b58e03f5d065a2c11b5ed3e06c843097b9db52"
+        "retrieved_at_utc": "2026-12-18T09:51:16.434616+00:00",
+        "observed_at_utc": "2026-12-18T09:00:00+00:00",
+        "sha256": "52169adb1be4850b4d3351ad5d952abc2ad3ba0990aa09c64e81b898b3c9cbf1"
       }
     },
     "oi": {
       "status": "OK",
-      "oi_btc": 115085.26,
+      "oi_btc": 111558.405,
       "source": {
-        "url": "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2026-12-16.zip",
-        "retrieved_at_utc": "2026-12-18T02:30:01.393575+00:00",
-        "observed_at_utc": "2026-12-16T23:55:00+00:00",
-        "sha256": "41118f15cda1118fa381780e5f44e7c314fd0806ad6e71332b6419bf73432a12",
-        "archive_sha256": "8e0fa836a3189834680c5a692082a03fb36b3960765865b52d5beb3b0daacef1",
+        "url": "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2026-12-17.zip",
+        "retrieved_at_utc": "2026-12-18T09:51:16.593194+00:00",
+        "observed_at_utc": "2026-12-17T23:55:00+00:00",
+        "sha256": "aa71d50308364092eae10f60652cd0839b982fe5ec61f44a4a9822c4f9d76b27",
+        "archive_sha256": "e600508f5a636c37280aaf82f10ad2fb27abe5b20c9be5538599c6a57a7bdd0e",
         "mode": "DELAYED_PUBLIC_ARCHIVE"
       },
       "note": "Последний доступный дневной архив Binance; не live API. Время наблюдения указано отдельно."
@@ -286,13 +286,13 @@
     },
     "futures_flow": {
       "status": "OK",
-      "buy_sell_ratio": 1.006809385734072,
+      "buy_sell_ratio": 0.992126078114448,
       "source": {
-        "url": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1d/BTCUSDT-1d-2026-12-16.zip",
-        "retrieved_at_utc": "2026-12-18T02:30:01.366192+00:00",
-        "observed_at_utc": "2026-12-17T00:00:00+00:00",
-        "sha256": "a5e06e3f71955fc153de8dc17eebb778fd24caeb900d7b92d30d7ff0ecdd13e7",
-        "archive_sha256": "6172da4efff8a8facf838eedc8a8ec75058453d2b6c541d4dcc507141a2e361b",
+        "url": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1d/BTCUSDT-1d-2026-12-17.zip",
+        "retrieved_at_utc": "2026-12-18T09:51:16.910058+00:00",
+        "observed_at_utc": "2026-12-18T00:00:00+00:00",
+        "sha256": "9b38cb0ce48d3de3b354a0ddbda239b70c34dd19eafbfd7d53d84a3da2573128",
+        "archive_sha256": "bb9380b08f0c377c39fc2df852b481bf64a2da8fe19cb0ac8a9b9826437a1b9f",
         "mode": "DELAYED_PUBLIC_ARCHIVE"
       },
       "note": "Последние полные сутки из доступного архива, не скользящие 24 часа live API."
@@ -583,54 +583,54 @@
       "error": "HTTPError: 403 Client Error: Forbidden for url: https://r.jina.ai/https://fred.stlouisfed.org/series/DFF"
     },
     "fred_DGS2": {
-      "status": "UNAVAILABLE",
-      "error": "HTTPError: 403 Client Error: Forbidden for url: https://r.jina.ai/https://fred.stlouisfed.org/series/DGS2"
+      "status": "OK",
+      "series_id": "DGS2",
+      "value": "4.71",
+      "observation_date": "2026-12-16",
+      "delta_13w": null,
+      "source_url": "https://fred.stlouisfed.org/series/DGS2",
+      "previous_date": "2026-12-15",
+      "change_previous": 0.040000000000000036,
+      "source": {
+        "url": "https://r.jina.ai/https://fred.stlouisfed.org/series/DGS2",
+        "retrieved_at_utc": "2026-12-18T09:51:39.084467+00:00",
+        "observed_at_utc": "2026-12-16",
+        "sha256": "1400e3d532ed02cdcebaa27a86ee4d8082c2da0d6e994f61e58192958559b94b",
+        "original_url": "https://fred.stlouisfed.org/series/DGS2",
+        "transport": "PUBLIC_PAGE_READER",
+        "hash_scope": "reader_response_bytes_not_original_html"
+      }
     },
     "fred_DGS10": {
       "status": "UNAVAILABLE",
       "error": "HTTPError: 403 Client Error: Forbidden for url: https://r.jina.ai/https://fred.stlouisfed.org/series/DGS10"
     },
     "fred_DFII10": {
-      "status": "UNAVAILABLE",
-      "error": "HTTPError: 403 Client Error: Forbidden for url: https://r.jina.ai/https://fred.stlouisfed.org/series/DFII10"
-    },
-    "fred_DTWEXBGS": {
       "status": "OK",
-      "series_id": "DTWEXBGS",
-      "value": "125.1602",
-      "observation_date": "2026-12-11",
-      "delta_13w": null,
-      "source_url": "https://fred.stlouisfed.org/series/DTWEXBGS",
-      "previous_date": "2026-12-10",
-      "change_previous": -0.042999999999992156,
-      "source": {
-        "url": "https://r.jina.ai/https://fred.stlouisfed.org/series/DTWEXBGS",
-        "retrieved_at_utc": "2026-12-18T02:30:33.147183+00:00",
-        "observed_at_utc": "2026-12-11",
-        "sha256": "de00dce8de8f596ff359532c66090b37e2b06e435c138c1b5cd1791926a5085f",
-        "original_url": "https://fred.stlouisfed.org/series/DTWEXBGS",
-        "transport": "PUBLIC_PAGE_READER",
-        "hash_scope": "reader_response_bytes_not_original_html"
-      }
-    },
-    "fred_VIXCLS": {
-      "status": "OK",
-      "series_id": "VIXCLS",
-      "value": "23.77",
+      "series_id": "DFII10",
+      "value": "2.81",
       "observation_date": "2026-12-16",
       "delta_13w": null,
-      "source_url": "https://fred.stlouisfed.org/series/VIXCLS",
+      "source_url": "https://fred.stlouisfed.org/series/DFII10",
       "previous_date": "2026-12-15",
-      "change_previous": -1.629999999999999,
+      "change_previous": 0.040000000000000036,
       "source": {
-        "url": "https://r.jina.ai/https://fred.stlouisfed.org/series/VIXCLS",
-        "retrieved_at_utc": "2026-12-18T02:30:39.009004+00:00",
+        "url": "https://r.jina.ai/https://fred.stlouisfed.org/series/DFII10",
+        "retrieved_at_utc": "2026-12-18T09:51:44.729688+00:00",
         "observed_at_utc": "2026-12-16",
-        "sha256": "be46d1629902fde0d28ac179892699f7721d8216f7c8c9ada4de24689d928efe",
-        "original_url": "https://fred.stlouisfed.org/series/VIXCLS",
+        "sha256": "df0243746d94123585b76f68bd5c2a094d301d40c4b0faca23a4566469969ec0",
+        "original_url": "https://fred.stlouisfed.org/series/DFII10",
         "transport": "PUBLIC_PAGE_READER",
         "hash_scope": "reader_response_bytes_not_original_html"
       }
+    },
+    "fred_DTWEXBGS": {
+      "status": "UNAVAILABLE",
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://r.jina.ai/https://fred.stlouisfed.org/series/DTWEXBGS"
+    },
+    "fred_VIXCLS": {
+      "status": "UNAVAILABLE",
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://r.jina.ai/https://fred.stlouisfed.org/series/VIXCLS"
     },
     "fred_NASDAQCOM": {
       "status": "UNAVAILABLE",
