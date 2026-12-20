@@ -1,9 +1,9 @@
 {
   "health": "PARTIAL",
   "critical_failures": [],
-  "generated_at_utc": "2026-12-20T18:37:50.456265+00:00",
-  "code_sha": "51c1ec4bad821a91f09166e9de3d32226d4e6cca",
-  "run_url": "https://github.com/dmitrii-kalashnikov/btcusdt/actions/runs/50664157000",
+  "generated_at_utc": "2026-12-20T22:35:20.009004+00:00",
+  "code_sha": "91f779b19404d1c1142b438f01b861107a105ab9",
+  "run_url": "https://github.com/dmitrii-kalashnikov/btcusdt/actions/runs/50689229021",
   "preclose_status": "NOT_IN_MONDAY_CAPTURE_WINDOW",
   "decision": "ABSTAIN",
   "auto_trading": false,
@@ -225,19 +225,19 @@
     "SP500",
     "SOFR_MINUS_IORB"
   ],
-  "report_sha256": "39e07d3167cd94c5fd37ed3fae32c8f65026017a06355450d15b4e58f26cea1f",
+  "report_sha256": "a54e1d135d45a0c25af4b182d8b48b626223ce76f2bf70a8e98b53df5005ca54",
   "sources": {
     "spot": {
       "status": "OK",
-      "price": 46769.49,
-      "change_24h_pct": -0.05,
-      "low_24h": 45900.0,
+      "price": 46023.78,
+      "change_24h_pct": -2.407,
+      "low_24h": 45847.0,
       "high_24h": 47442.16,
       "source": {
         "url": "https://data-api.binance.vision/api/v3/ticker/24hr?symbol=BTCUSDT",
-        "retrieved_at_utc": "2026-12-20T18:37:03.017285+00:00",
-        "observed_at_utc": "2026-12-20T18:37:02.003000+00:00",
-        "sha256": "7fcfbcf16a13f9b08ea13f3c53fbf04008bcfa14e5b9866296359df33b98a0c5"
+        "retrieved_at_utc": "2026-12-20T22:34:32.261385+00:00",
+        "observed_at_utc": "2026-12-20T22:34:32.009000+00:00",
+        "sha256": "cea356414f2d3f5664b954ae1371c0635aabc92644abb1f3a469d7faca23b0fc"
       }
     },
     "price_context": {
@@ -251,20 +251,20 @@
       "high_20d": 61500.0,
       "source": {
         "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=401",
-        "retrieved_at_utc": "2026-12-20T18:37:03.195006+00:00",
+        "retrieved_at_utc": "2026-12-20T22:34:32.387749+00:00",
         "observed_at_utc": "2026-12-20T00:00:00+00:00",
-        "sha256": "a86fb1ce9b82e3702d8ec0412445779f719ecefea42ad99e593efc35c553f526"
+        "sha256": "384b96d318f2918aa4c8517e93c7398fc24212d20c8be279b24426f756d1b1fb"
       }
     },
     "spot_flow": {
       "status": "OK",
-      "buy_sell_ratio": 1.063253329835572,
-      "imbalance": 0.030657083607185002,
+      "buy_sell_ratio": 1.0665068033581133,
+      "imbalance": 0.032183200776323806,
       "source": {
         "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=26",
-        "retrieved_at_utc": "2026-12-20T18:37:03.017566+00:00",
-        "observed_at_utc": "2026-12-20T18:00:00+00:00",
-        "sha256": "6e9fcf9e8d3ef450234f630530923530f198412896d43f715a476ccdc8007eb8"
+        "retrieved_at_utc": "2026-12-20T22:34:32.251967+00:00",
+        "observed_at_utc": "2026-12-20T22:00:00+00:00",
+        "sha256": "1ff546830451ffd7a9d6c5ab43b5089ef539a1250cfc82fd6dedc39652dbc1e8"
       }
     },
     "oi": {
@@ -272,7 +272,7 @@
       "oi_btc": 114124.248,
       "source": {
         "url": "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2026-12-19.zip",
-        "retrieved_at_utc": "2026-12-20T18:37:02.775346+00:00",
+        "retrieved_at_utc": "2026-12-20T22:34:32.419734+00:00",
         "observed_at_utc": "2026-12-19T23:55:00+00:00",
         "sha256": "087cfae2b96322e2cac9a2f5de80663bb720335e91a8c735cd3ba605af325522",
         "archive_sha256": "89ab5d3129284e5b73c184f0138afe7e2f06e791fd25a40365f9e4db7d4b23ee",
@@ -289,7 +289,7 @@
       "buy_sell_ratio": 1.02505455414972,
       "source": {
         "url": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1d/BTCUSDT-1d-2026-12-19.zip",
-        "retrieved_at_utc": "2026-12-20T18:37:02.761728+00:00",
+        "retrieved_at_utc": "2026-12-20T22:34:32.578252+00:00",
         "observed_at_utc": "2026-12-20T00:00:00+00:00",
         "sha256": "8f88349b380dd3fa15c87849a456605db87df5b204d3470f0b3bd34b382608f3",
         "archive_sha256": "67b798aa42be57f9b23d2b9c7c76b7a0c6a66c297ba160d979e127e19b742b52",
