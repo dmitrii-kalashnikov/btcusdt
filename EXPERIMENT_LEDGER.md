@@ -373,3 +373,17 @@ Result (2026-12-24): **SESSIONS DID NOT IMPROVE THE CHOICE. The frozen version s
 - Follow-up made after seeing that (`session_chance.py`): 400 random, equally small parts of the wave 3 setups made at least as much in 16% of cases for 2023-2025 and 8.5% for 2021-2025. Their return per worst drop was as good in 9% and 2.5%. New York was also the best of six sessions, which these figures do not allow for. On 4-hour bars, New York fills happen only at 16:00 and 20:00 UTC.
 
 Results: `strategy_lab/session_results.csv`, `session_split.csv`, `session_walkforward.csv`, `session_picks.csv`.
+
+## strategy-lab-rolling-v1 (registered 2026-12-24, before scoring)
+
+The frozen version failed its single test on January to November 2026: $10,000 became $8,141 (branch `claude/project-thread-77276a`). The owner asked for a different approach: find a trend pattern and a false-signal filter on fresh data, then trade it on data the system has not seen. Code: `strategy_lab/rolling.py`.
+
+- **2026 is no longer clean.** It was scored once and these rules were written afterwards. December 2026 has not been downloaded and stays closed, with live prices, for a final check.
+- Each month from March 2022 to November 2026, the choice uses only the months before it, and the result counts only the month after it. 57 months in all.
+- 256 versions, all long and short and with the trend only: eight patterns (wave 3, 20-day breakout, squeeze breakout, RSI pullback, bounce off the 50-bar average, engulfing bar on 4-hour bars; 24-hour breakout and wave 3 on 1-hour bars), two trends (bitcoin's or the coin's own 300-bar average), eight filters (none, volume surge, strong close, ADX over 25, both trends agree, high volatility, funding not crowded, New York hours) and targets of 1:2 and 1:4. Stops are 2 ATR for 4-hour and 4 ATR for 1-hour patterns. Trades last at most 10 days or 2 days. New York hours were already known to look good on 2021-2025.
+- A version can be traded only if, in the learning window, it had at least 20 trades, a net profit in both halves, and a t-statistic of daily returns of at least 2. The most profitable is picked. If none qualifies, the month is not traded.
+- Main procedure: learn on 6 months, trade up to 3 different patterns in equal parts. Also shown: 3 and 12 months, and one pattern only.
+- Pilot model: every month a logistic regression learns on the last 12 months of signals with bitcoin's trend which ones were false, and trades those with an expected result above 0.1 of the stop.
+- Same 32 coins, sizing, funding and costs as before. The cost of keeping weights constant as prices move is now charged too.
+- Luck: all positions are slid in time 1,000 times and the whole procedure is repeated. The model is compared with random picks from the same months.
+- Pass for the main procedure: net profit in base and stress, more than Treasury bills in both, and luck below 5%. A pass would only earn a check on December 2026 and live prices.

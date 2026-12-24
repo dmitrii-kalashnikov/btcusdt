@@ -12,6 +12,7 @@ import elliott as ew
 import turtle_rules as tt
 import grid as gr
 import sessions as se
+import rolling as ro
 from coin_compare import timing_p
 
 
@@ -288,6 +289,33 @@ class PilotScan(unittest.TestCase):
             self.assertGreater(len(a[name]), 0, name)
             early = lambda rows: [r[:4] + ([min(e, cut - 1) for e in r[4]],) for r in rows if r[0] < cut]
             self.assertEqual(early(a[name]), early(b[name]), name)
+
+    def test_rolling_signals_no_lookahead(self):
+        n, cut = 9000, 7000
+        k, fund = frame(n)
+        k["v"] = np.exp(np.random.default_rng(9).normal(0, 1, n))
+        k2 = k.copy()
+        k2.iloc[cut:] *= np.linspace(1, 2, n - cut)[:, None]
+        a, b = ro.coin_signals(k, fund, k), ro.coin_signals(k2, fund, k2)
+        early = lambda rows: [(*r[:5], [min(e, cut - 1) for e in r[5]], r[6].round(9).tolist()) for r in rows if r[0] < cut]
+        self.assertEqual(set(a), set(ro.PATTERNS))
+        for name in a:
+            self.assertGreater(len(early(a[name])), 0, name)
+            self.assertEqual(early(a[name]), early(b[name]), name)
+
+    def test_rolling_choice_uses_past_only(self):
+        ro.IDX0 = pd.Timestamp("2021-01-01", tz="UTC")
+        days = (ro.END - ro.IDX0).days
+        rng = np.random.default_rng(3)
+        D, N = rng.normal(0, .01, (len(ro.GRID), days)), np.ones((len(ro.GRID), days))
+        D[40] += .004                                                    # a planted edge
+        picks = ro.choose(D, N, 6, 1)
+        self.assertGreater(sum(q == [40] for q in picks), len(picks) * .6)
+        cut = (ro.months()[20] - ro.IDX0).days
+        D2 = D.copy()
+        D2[:, cut:] = rng.normal(0, .05, D2[:, cut:].shape)
+        self.assertEqual(picks[:21], ro.choose(D2, N, 6, 1)[:21])
+        self.assertEqual(ro.choose(D * 0, N, 6, 3), [[]] * len(picks))   # nothing works, so no trading
 
 
 if __name__ == "__main__":
