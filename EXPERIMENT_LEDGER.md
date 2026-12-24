@@ -448,3 +448,7 @@ One test of the order flow lead on days that no search and no test has used for 
 Result (run once): **FAILED on the t-statistic.** Both parts together: +49.6% base, +41.2% stress, worst drop -39.3%, weekly t 1.17 (2 was needed). Every coin September 2020 to February 2021: +17.5%, t 0.95. Closed coins March 2021 to December 2022: +27.4%, t 0.83.
 
 It made money in every period and list tried so far, but never clearly enough to rule out luck. It stays a lead. No unused past data is left for it except December 2026, which stays closed. Results: `strategy_lab/flow_early_results.csv`.
+
+## strategy-lab-listings-v1 (registered 2026-12-25 UTC, before scoring)
+
+A search over the first 60 days of new perpetual listings from January 2021 to September 2026, 7,020 versions, with the small-coin market as a control. Method, thresholds, costs, luck check, pass mark and the final test are in `strategy_lab/LISTINGS_METHOD.md`. The Fable model reviewed method and code, and both were changed before any real result. About 40% of the listings, in `strategy_lab/listings.csv`, and December 2026 stay closed.

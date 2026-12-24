@@ -425,7 +425,7 @@ class PilotScan(unittest.TestCase):
             volume[:, age:] *= 1 + bend
             btc = 100 * np.exp(np.random.default_rng(5).normal(0, .005, li.HOURS + 1).cumsum())
             return dict(open=np.hstack([np.full((n, 1), 100.0), close[:, :-1]]), close=close, funding=np.full((n, li.LIFE), .0001), volume=volume, buy=volume * rng.random((n, li.LIFE)),
-                        first=np.arange(n) * 500 + 24, life=np.full(n, li.LIFE), btc_open=btc, btc_close=np.append(btc[1:], btc[-1]), btc_funding=np.zeros(li.HOURS + 1), on_spot=np.arange(n) % 2 == 0)
+                        first=np.arange(n) * 500 + 24, life=np.full(n, li.LIFE), hedge_open=np.stack([btc, btc]), btc_close=np.append(btc[1:], btc[-1]), hedge_funding=np.zeros((2, li.HOURS + 1)), on_spot=np.arange(n) % 2 == 0)
         a, b = make(0), make(3)
         self.assertTrue(np.array_equal(li.conditions(a, 2), li.conditions(b, 2)))                         # 72 hours old: later bars change nothing
         self.assertFalse(np.array_equal(li.conditions(a, 3), li.conditions(b, 3)))
@@ -435,7 +435,7 @@ class PilotScan(unittest.TestCase):
         held = o[:, 74:146]                                                                              # funding is due at every hour after the fill up to and with the exit
         self.assertTrue(np.allclose(x.sum(axis=1), -(o[:, 145] - o[:, 73] - .0001 * held.sum(axis=1)) / o[:, 73]))
         self.assertTrue(((end - begin) == 72).all() and ok.all())
-        self.assertAlmostEqual(cost, 2 * (li.FEE + .002))
+        self.assertTrue(np.allclose(cost, (li.FEE + .002) * (1 + o[:, 145] / o[:, 73])))
         stopped, _, begin, end, _ = li.trades((2, 4, 0, 1, 1), b, week)
         self.assertTrue((end - begin < 720).any())
         self.assertLess(stopped.sum(axis=1).min(), -.25)                                                 # a stop fills after the close that hit it

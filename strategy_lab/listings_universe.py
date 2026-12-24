@@ -12,6 +12,7 @@ from neutral_universe import QUIET_WEEKEND, SHARES_FROM
 from universe import NOT_COINS, volume
 
 MORE_SHARES = set("IWM EWZ XLE ZM BITO USDBRL OURA OPENAI ANTHROPIC O".split())                      # funds, shares and a currency that the weekend rule missed
+RENAMED = set("RENDER POL S A G SKY KAIA D".split())                          # an older coin under a new name is not a listing
 FIRST, LAST, CLOSED_SHARE = pd.Timestamp("2021-01-01", tz="UTC"), pd.Timestamp("2026-09-30", tz="UTC"), 40
 
 
@@ -23,7 +24,7 @@ def main():
     files = collections.defaultdict(list)
     for f in os.listdir(sys.argv[1]):
         m = re.match(r"(.+)USDT-1d-\d{4}-\d\d\.zip$", f)
-        if m and m[1] not in NOT_COINS | MORE_SHARES:
+        if m and m[1] not in NOT_COINS | MORE_SHARES | RENAMED:
             files[m[1]].append(os.path.join(sys.argv[1], f))
     with ProcessPoolExecutor(4) as ex:
         q = pd.DataFrame(dict(ex.map(volume, sorted(files.items()), chunksize=20)))
