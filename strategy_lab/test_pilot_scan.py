@@ -3,6 +3,7 @@ import numpy as np
 import pandas as pd
 sys.path.insert(0, os.path.dirname(__file__))
 import pilot_scan as p
+import signal_scan as ss
 from coin_compare import timing_p
 
 
@@ -26,6 +27,21 @@ class PilotScan(unittest.TestCase):
             x = p.simulate(k, f, *a[name]).pos.iloc[:cut + 1]
             y = p.simulate(k2, f2, *b[name]).pos.iloc[:cut + 1]
             pd.testing.assert_series_equal(x, y, obj=name)
+
+    def test_signal_scan_no_lookahead(self):
+        k, _ = frame()
+        lead, _ = frame(seed=2)
+        rng = np.random.default_rng(5)
+        k["tb"], lead["tb"] = rng.normal(size=(2, len(k))) ** 3
+        x = pd.DataFrame(np.exp(rng.normal(0, .1, (len(k), 4))), k.index, ["oi", "crowd", "top", "prem"])
+        cut = 2000
+        k2, lead2, x2 = (d.copy() for d in (k, lead, x))
+        for d in (k2, lead2, x2):
+            d.iloc[cut:] *= rng.random((len(d) - cut, 1)) + 1
+        a, b = ss.signals(k, lead, x), ss.signals(k2, lead2, x2)
+        for name in a:
+            pd.testing.assert_series_equal(a[name].iloc[:cut], b[name].iloc[:cut], obj=name)
+            self.assertTrue(a[name].iloc[:cut].any(), name)
 
     def test_costs_and_funding(self):
         ix = pd.date_range("2020-01-01", periods=6, freq="h", tz="UTC")

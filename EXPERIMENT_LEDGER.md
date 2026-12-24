@@ -239,3 +239,11 @@ Status: **COMPLETED / NOT PROMOTED** (2026-12-24)
 - 50-day trend rule profitable in both periods on 3 of 32 coins. Daily RSI dip buying on 18 of 32, but basket timing was not better than random (p 0.28 and 0.37).
 - The random-timing requirement was added after this run because net profit alone passes on rising prices.
 - Coins kept for further work, on liquidity only: BTC, ETH, SOL.
+
+## strategy-lab-signals-v1 — REGISTERED BEFORE SCORING
+
+- 12 signals, one fixed setting each, on BTC, ETH and SOL perpetuals (36 combinations): `strategy_lab/signal_scan.py`.
+- Select 2021-2023 (P2-P5 from 2022, when positioning data starts); check 2024-2025; 2026 not scored.
+- Base costs: 0.055% taker fee (Bybit, the dearer of Bybit and Binance) + 0.03% slippage per side + funding. Stress: 0.05% slippage and a one-hour delay.
+- Pass: net profit in both periods on at least 2 of 3 coins in base and in stress, and three-coin timing better than random entry at p < 0.05 in both periods.
+- 2024-2025 prices have been used by two earlier scans, so a pass here is a candidate, not proof.

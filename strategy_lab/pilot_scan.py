@@ -29,13 +29,13 @@ def load(data_dir, symbol="BTCUSDT", fill_gaps=False):
     def files(kind):
         found = sorted(glob.glob(os.path.join(data_dir, f"{symbol}-{kind}-*.zip")))
         return [f for f in found if f"-{LOCKED}-" not in os.path.basename(f)]
-    k = pd.concat([_read(f).iloc[:, :6].set_axis(list("tohlcv"), axis=1) for f in files("1h")])
+    k = pd.concat([_read(f).iloc[:, [0, 1, 2, 3, 4, 5, 9]].set_axis([*"tohlcv", "tb"], axis=1) for f in files("1h")])
     k.index = pd.to_datetime(k.pop("t"), unit="ms", utc=True)
     k = k.astype(float).sort_index()
     if fill_gaps:                                       # trading halts: hold the last price
         k = k[~k.index.duplicated()].reindex(pd.date_range(k.index[0], k.index[-1], freq="h"))
         k["c"] = k.c.ffill()
-        k = k.fillna({"o": k.c, "h": k.c, "l": k.c, "v": 0.0})
+        k = k.fillna({"o": k.c, "h": k.c, "l": k.c, "v": 0.0, "tb": 0.0})
     if k.index.has_duplicates or len(pd.date_range(k.index[0], k.index[-1], freq="h")) != len(k):
         raise ValueError("price history has gaps or duplicates")
     f = pd.concat([_read(p).iloc[:, [0, 2]].set_axis(["t", "r"], axis=1) for p in files("fundingRate")])
