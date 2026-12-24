@@ -287,3 +287,13 @@ Result on Binance data (2026-12-24): **0 of 3 PASSED / NOT PROMOTED.** Equal mix
 - 2026 not scored. These prices were used by earlier scans, so a pass is a candidate for one validation run.
 
 Result (2026-12-24): **0 of 3 PASSED / NOT PROMOTED.** Base net, 2021-2023 then 2024-2025: S1 -9.5% and +35.5% (random p 0.247, 0.022); S2 -19.9% and +16.2% (0.464, 0.116); S3 -24.3% and +21.6% (0.528, 0.076). The later gain came almost entirely from 2025. 41 variants tried in total, none passed. Results: `strategy_lab/strong_weak_results.csv`, `strong_weak_yearly.csv`.
+
+## strategy-lab-model-v1 — REGISTERED BEFORE SCORING
+
+- One gradient-boosted tree model, one setting, one run: `strategy_lab/pilot_model.py`. If it fails, the search ends (Dmitrii's decision, 2026-12-24).
+- 15 coins (BTC, ETH, SOL and the 12 replication coins), one row per coin per day, 20 inputs: returns, distance to averages, volatility, RSI, volume, buying pressure, open interest, account ratios, funding and bitcoin's trend.
+- Predicts the 72-hour return after funding. Refit each quarter on all earlier rows whose outcome is already known. First prediction 2022-01-01, so every scored prediction is out of sample.
+- Trades long above +0.4% predicted and short below -0.4%, equal capital per coin, each daily call held three days as a third of the position.
+- Costs and stress as in strategy-lab-signals-v1. 2022-2023 and 2024-2025; 2026 not scored.
+- Pass for the 15-coin basket, both periods, base and stress: net profit; beats Treasury bills; higher return per unit of worst drop than BTC; at least 100 trades; timing p below 0.0345 (sqrt(0.05/42), counting all 42 variants).
+- The inputs were chosen after seeing earlier scans of these prices, so a pass is a candidate for one validation run.

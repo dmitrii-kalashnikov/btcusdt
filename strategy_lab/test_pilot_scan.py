@@ -7,6 +7,7 @@ import signal_scan as ss
 import flush_filters as ff
 import carry_test as ct
 import strong_weak as sw
+import pilot_model as pm
 from coin_compare import timing_p
 
 
@@ -118,6 +119,34 @@ class PilotScan(unittest.TestCase):
         eq, _, cost, fund = sw.simulate(flat, f, sc, slip=0.0005, delay=0)
         self.assertAlmostEqual(fund, 0)
         self.assertAlmostEqual(eq.iloc[-1], 1 - (sw.FEE + .0005), places=5)
+
+    def test_model(self):
+        n, rng = 9000, np.random.default_rng(8)
+        k, f = frame(n)
+        btc, _ = frame(n, seed=2)
+        k["v"], k["tb"] = 1.0 + rng.random(n), rng.random(n)
+        x = pd.DataFrame(np.exp(rng.normal(0, .1, (n, 3))), k.index, ["oi", "crowd", "top"])
+        cut = 8000
+        k2, b2, x2, f2 = k.copy(), btc.copy(), x.copy(), f.copy()
+        for d in (k2, b2, x2):
+            d.iloc[cut:] *= rng.random((n - cut, 1)) + 1
+        f2[f2.index >= k.index[cut]] += .01
+        pd.testing.assert_frame_equal(pm.features(k, btc, f, x).iloc[:cut], pm.features(k2, b2, f2, x2).iloc[:cut])
+        held = pm.held_return(k, f)
+        self.assertAlmostEqual(pm.target(held).iloc[100], held.iloc[101:101 + pm.HOLD].sum())
+        # predictions made before a date must not depend on outcomes known only later
+        days = pd.date_range("2021-01-01 23:00", periods=600, freq="D", tz="UTC")
+        ix = pd.MultiIndex.from_product([days, list("abcde")])
+        X = pd.DataFrame(rng.normal(size=(len(ix), 3)), ix, list("xyz"))
+        y = .02 * X.x + pd.Series(rng.normal(0, .02, len(ix)), ix)
+        a = pm.predict(X, y)
+        y2 = y.copy()
+        late = ix.get_level_values(0) >= pd.Timestamp("2022-03-30", tz="UTC")
+        y2[late] = 9.0                                  # outcomes end after the April refit
+        b = pm.predict(X, y2)
+        before_july = ix.get_level_values(0) < pd.Timestamp("2022-07-01", tz="UTC")
+        pd.testing.assert_series_equal(a[before_july], b[before_july])
+        self.assertGreater(a.corr(X.x), .8)
 
 
 if __name__ == "__main__":
