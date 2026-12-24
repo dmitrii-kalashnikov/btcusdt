@@ -416,3 +416,11 @@ Results: `strategy_lab/matrix_funnel.csv`, `matrix_results.csv`, `matrix_cells.c
 ## strategy-lab-neutral-v1 (registered 2026-12-24, before scoring)
 
 Two searches with more information than candles. Part A buys the strongest and shorts the weakest coins by order flow, open interest, positioning, funding and spot, neutral to bitcoin (27,972 versions). Part B trades 11 coins with bitcoin as the indicator on 1-minute to 4-hour bars (34,560 versions). Method, thresholds, luck check, pass mark and the rules of the final test are in `strategy_lab/NEUTRAL_METHOD.md`. The Fable model reviewed method and code, and both were changed before any real result. 218 coins and December 2026 stay closed. 2021-2026 on the other coins are not clean data.
+
+Result of the search (2026-12-24): **part A PASSED the search, part B FAILED.** This is not yet a found strategy: it earns one test on the closed coins.
+
+- Part A, January 2023 to November 2026: +154.1% base, +93.5% stress, worst drop -23.9%, weekly t 2.43, luck 0.006. By year +5.2%, +15.2%, +41.9%, +47.7%. Treasury bills made 19.4%, holding bitcoin 172.5%.
+- Checks on the same data, with nothing changed: the gain is uneven. Without its 10 best days it is +29.7%. Order flow alone made +306% and funding alone -1.3%, so the later years carry the result. The gain came from the bought side; the shorts lost a little.
+- Part B: three checks passed stage 2, none passed the neighbour stage, nothing was traded.
+
+The picks in `strategy_lab/neutral_picks.csv` are frozen in this commit, before any data of the closed coins beyond daily prices is read. The test is `strategy_lab/neutral_closed.py`, run once.
