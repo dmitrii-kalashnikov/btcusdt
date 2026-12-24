@@ -1,0 +1,23 @@
+data: EOS has 8016 hours without trading in the window; last traded hour 2025-05-21T08:00:00.000
+data: MKR has 8016 hours without trading in the window; last traded hour 2025-09-08T08:00:00.000
+data: SXP has 8016 hours without trading in the window; last traded hour 2025-12-05T09:00:00.000
+data: ALPHA has 8016 hours without trading in the window; last traded hour 2025-09-23T09:00:00.000
+base: $10,000 -> $8,141 (-18.59%), worst drop -38.11%
+  long: -15.30%, trades 99
+  short: -3.99%, trades 136
+stress: $10,000 -> $8,204 (-17.96%), worst drop -38.32%
+  long: -17.46%, trades 99
+  short: -0.71%, trades 136
+trades decided 235 | carried in 1 | still open at the end 1
+base by month 1:+2.9% 2:-7.3% 3:-12.4% 4:-11.9% 5:-5.5% 6:+18.0% 7:-15.8% 8:+5.8% 9:+7.4% 10:-8.0% 11:+12.6%
+average exposure 45.1%
+slide test p = 0.6105 over 8015 slides; median slide -12.01%
+bitcoin with funding: $6,595 (-34.05%), worst drop -44.40%
+bitcoin price only: $6,801 (-31.99%), worst drop -42.85%
+treasury bills: $10,352 (+3.52%)
+FAIL net profit in base and stress
+FAIL more than Treasury bills
+PASS more return per unit of worst drop than bitcoin
+PASS at least 30 trades
+FAIL slide test below 5%
+VERDICT: FAIL
