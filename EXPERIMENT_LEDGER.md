@@ -349,3 +349,7 @@ Result (2026-12-24): **BOTH PORTFOLIOS FAILED / NOT PROMOTED.** Scored on years 
 - Wave 3, long and short, 2 ATR stop, bitcoin-trend filter, everything else as in strategy-lab-grid-v1, including the 30-day limit. Nine targets: 2 to 10 times the stop. 1:2, 1:3 and 1:5 were already in the grid, so six versions are new and 726 have been searched.
 - Same walk-forward choice by total net profit and same shuffled-timing check, run for the nine alone and for all 726. 2026 not scored.
 - The version frozen for 2026 is the one of the nine with the most total net profit over 2021-2025, whatever the luck check says. Dmitrii has approved scoring it once on 2026.
+
+Result (2026-12-24): **1:2 CHOSEN IN EVERY FOLD, LUCK CHECK FAILED.** Total net profit fell as the target grew: over 2021-2025 1:2 made +318.7%, 1:3 +94.0%, 1:4 +25.7%, and 1:5 to 1:10 lost between 2.0% and 27.6%. Walk-forward 2023-2025 is unchanged at +47.5% base, +24.1% stress. The shuffled search did as well 11% of the time for the nine alone and 37% for all 726. Results: `strategy_lab/rr_results.csv`, `rr_walkforward.csv`.
+
+Frozen for the single 2026 test: `strategy_lab/FINAL_SPEC.md`.

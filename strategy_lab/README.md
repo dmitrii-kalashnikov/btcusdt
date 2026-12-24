@@ -28,3 +28,5 @@ Data: official Binance archives (`BTCUSDT-1h` klines and `BTCUSDT-fundingRate`, 
 `turtle_rules.py` tests the classic Turtle Trading rules with and without the same filter. No version passed.
 
 `grid.py` tests 720 fixed combinations of entry, direction, stop, target and filter. It picks by profit on earlier years and scores on later ones. Neither portfolio passed.
+
+`rr_sweep.py` tests targets from 1:2 to 1:10 and writes `frozen_trades.csv` and `frozen_daily.csv` for the version in `FINAL_SPEC.md`.
