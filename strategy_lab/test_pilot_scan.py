@@ -11,6 +11,7 @@ import pilot_model as pm
 import elliott as ew
 import turtle_rules as tt
 import grid as gr
+import sessions as se
 from coin_compare import timing_p
 
 
@@ -262,6 +263,31 @@ class PilotScan(unittest.TestCase):
         self.assertEqual(gr.pick(profit, trades, [2021, 2022])[0], profit[:, :2].sum(axis=1).argmax())
         trades[profit[:, :2].sum(axis=1).argmax()] = 10
         self.assertNotEqual(gr.pick(profit, trades, [2021, 2022])[0], profit[:, :2].sum(axis=1).argmax())
+
+    def test_sessions(self):
+        at = lambda t: {k for k, v in se.in_session(pd.DatetimeIndex([t], tz="UTC")).items() if v[0]} - {"any time"}
+        self.assertEqual(at("2023-01-11 15:00"), {"weekdays", "London", "New York", "London and New York"})  # 10:00 in New York
+        self.assertEqual(at("2023-07-12 14:00"), {"weekdays", "London", "New York", "London and New York"})  # summer time
+        self.assertEqual(at("2023-01-11 14:00"), {"weekdays", "London"})             # New York not open yet
+        self.assertEqual(at("2023-07-12 16:00"), {"weekdays", "New York"})           # London shut
+        self.assertEqual(at("2023-03-15 16:00"), {"weekdays", "London", "New York", "London and New York"})  # clocks differ
+        self.assertEqual(at("2023-07-04 17:00"), {"weekdays"})                       # holiday
+        self.assertEqual(at("2023-11-24 18:00"), {"weekdays"})                       # early close, 13:00 in New York
+        self.assertEqual(at("2023-01-11 02:00"), {"weekdays", "Asia"})
+        self.assertEqual(at("2023-01-14 15:00"), {"weekend"})
+
+    def test_session_trades_no_lookahead(self):
+        n, cut = 9000, 7000
+        k, _ = frame(n)
+        k["v"] = np.exp(np.random.default_rng(9).normal(0, 1, n))
+        k2 = k.copy()
+        k2.iloc[cut:] *= np.linspace(1, 2, n - cut)[:, None]
+        gap = lambda x: (lambda b: b.c - b.c.rolling(300).mean())(p.bars(x, "4h"))
+        a, b = se.coin_trades(k, gap(k)), se.coin_trades(k2, gap(k2))
+        for name in a:
+            self.assertGreater(len(a[name]), 0, name)
+            early = lambda rows: [r[:4] + ([min(e, cut - 1) for e in r[4]],) for r in rows if r[0] < cut]
+            self.assertEqual(early(a[name]), early(b[name]), name)
 
 
 if __name__ == "__main__":

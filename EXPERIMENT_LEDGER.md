@@ -353,3 +353,14 @@ Result (2026-12-24): **BOTH PORTFOLIOS FAILED / NOT PROMOTED.** Scored on years 
 Result (2026-12-24): **1:2 CHOSEN IN EVERY FOLD, LUCK CHECK FAILED.** Total net profit fell as the target grew: over 2021-2025 1:2 made +318.7%, 1:3 +94.0%, 1:4 +25.7%, and 1:5 to 1:10 lost between 2.0% and 27.6%. Walk-forward 2023-2025 is unchanged at +47.5% base, +24.1% stress. The shuffled search did as well 11% of the time for the nine alone and 37% for all 726. Results: `strategy_lab/rr_results.csv`, `rr_walkforward.csv`.
 
 Frozen for the single 2026 test: `strategy_lab/FINAL_SPEC.md`.
+
+## strategy-lab-sessions-v1 (registered 2026-12-24, before scoring)
+
+Question from the owner: does trading only with the trend and only in certain exchange sessions make more profit? Code: `strategy_lab/sessions.py`. Same 32 coins, costs, sizing and 2021-2025 data. 2026 stays closed.
+
+- Sessions are judged at the hour of the base fill, in local time so that summer time is handled. Asia: Tokyo weekdays 09:00-15:00. London: weekdays 08:00-17:00 (the last hour runs past the 16:30 close). New York: NYSE days 10:00-16:00, or 10:00-13:00 on early closes; it opens at 09:30, but orders fill on the hour. Also the London and New York overlap, weekdays, weekend, and any time. NYSE holidays were checked against `pandas_market_calendars`. UK and Japanese holidays are ignored.
+- A session limits entries only. An open trade is still closed whenever its exit comes.
+- 175 versions. Seven are the frozen wave 3 version, one per session. The other 168 are faster entries on 1-hour bars: a break of the 24-hour range, RSI(14) crossing back over 40 (under 60 for shorts), and wave 3 on 1-hour bars. Each is tried with stops of 2 and 4 hourly ATR, targets 1:2 and 1:3, the bitcoin or the coin's own 4-hour trend, and seven sessions, for at most 24 hours. All go long and short, with the trend only.
+- Choice: most compounded profit on earlier years, scored on 2023, 2024 and 2025 in turn. The luck check slides positions in time and repeats the search, for the session versions and for all 900 versions so far.
+- The frozen version is replaced only if the best of the 175, chosen this way, makes more over 2023-2025 in both base (+47.5%) and stress (+24.1%), and the luck figure for all 900 is no worse than 0.3685.
+- 2023-2025 have been searched before, so a win here is still weak evidence.
