@@ -397,3 +397,7 @@ Result (2026-12-24): **FAILED.** Main procedure, March 2022 to November 2026: -1
 - The New York lead written down in commit 76c965a, before 2026 was opened for it, made +13.5% in January to November 2026 (+11.7% stress), worst drop -11.3%, on 47 trades. The same positions slid in time earned as much 9.6% of the time, so it is not proven. Across all patterns, New York hours were no better than other hours on the same days in 2026, so there is no clear reason why it should work. These figures charge the cost of keeping weights constant.
 
 Results: `strategy_lab/rolling_results.csv`, `rolling_picks.csv`, `rolling_filters.csv`.
+
+## strategy-lab-matrix-v1 (registered 2026-12-24, before scoring)
+
+A matrix of 273,504 versions on the 40 most liquid coins of each month, delisted contracts included, with early rejection in five stages. The method, thresholds, luck check and pass mark are in `strategy_lab/MATRIX_METHOD.md`. The method and code were reviewed by the Fable model and changed before any real price was scored. 2021-2026 are not clean data; December 2026 stays closed.

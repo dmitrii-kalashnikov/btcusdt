@@ -335,7 +335,7 @@ class PilotScan(unittest.TestCase):
         self.assertGreater(len(a), 500)
         self.assertEqual(sorted(map(tuple, a)), sorted(map(tuple, b)))
         for f, size in mx.FRAMES.items():                                # results of trades that ended before the change
-            (_, bar, _, x, atr), (_, _, _, y, atr2) = got[0][6][f], got[1][6][f]
+            (_, bar, _, x, atr, _), (_, _, _, y, atr2, _) = got[0][6][f], got[1][6][f]
             early = (bar + 1) * size + mx.HOLD[f] + 2 < cut
             self.assertTrue(np.array_equal(x[early], y[early]) and early.any(), f)
             self.assertTrue(np.array_equal(atr[(bar + 1) * size <= cut], atr2[(bar + 1) * size <= cut]), f)
@@ -346,6 +346,23 @@ class PilotScan(unittest.TestCase):
         e = mx.trades(c, np.array([0]), np.array([.02]), "1h", [1])[0, :, 0]   # stop 3%, target 6%
         self.assertEqual(e.tolist(), [3, 2])                             # +7% at hour 3; the short is stopped at +3%
         self.assertAlmostEqual(mx.gain(o, np.zeros(8), np.array([0]), e[:1])[0], 107 / 100 - 1)
+
+    def test_matrix_portfolio(self):
+        """One trade by hand, then the coin cap and the total cap."""
+        o = np.array([100., 100, 102, 110, 120, 120, 120])
+        cum = np.array([0, 0, .001, .001, .001, .001, .001])
+        old = getattr(mx, "PRICES", None), mx.HOURS
+        mx.PRICES, mx.HOURS = {j: (0, o, o, cum) for j in range(6)}, 7
+        cost = mx.FEE + mx.SLIP["base"]
+        net, taken = mx.portfolio([(0, 3, 0, 0, 1, .2, 0)], "base")       # in at the open of hour 1, out at the open of hour 4
+        gain = .2 * .2 - .2 * (102 / 100) * .001 - .2 * cost - .24 * cost
+        self.assertAlmostEqual(mx.grow(net), gain, 10)
+        self.assertEqual(taken.tolist(), [.2])
+        _, taken = mx.portfolio([(0, 3, r, 0, 1, .18, r) for r in range(2)], "base")
+        self.assertAlmostEqual(taken[1], .07, 3)                          # the coin may hold 25% in all
+        _, taken = mx.portfolio([(0, 3, j, j, 1, .25, j) for j in range(6)], "base")
+        self.assertAlmostEqual(taken.sum(), 1.0, 2)
+        mx.PRICES, mx.HOURS = old
 
 
 if __name__ == "__main__":
