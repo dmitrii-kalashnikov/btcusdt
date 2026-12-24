@@ -444,3 +444,7 @@ One test of the order flow lead on days that no search and no test has used for 
 - Pass: net profit above zero in base and stress over both parts together, and a weekly t of at least 2 in base.
 - Known limits: these days are older than the ones where the versions were picked, and the open coins of 2021-22 lived through the same market. With 2.3 years, an edge the size of the lead would often miss a t of 2, so a fail does not prove there is nothing.
 - December 2026 stays closed.
+
+Result (run once): **FAILED on the t-statistic.** Both parts together: +49.6% base, +41.2% stress, worst drop -39.3%, weekly t 1.17 (2 was needed). Every coin September 2020 to February 2021: +17.5%, t 0.95. Closed coins March 2021 to December 2022: +27.4%, t 0.83.
+
+It made money in every period and list tried so far, but never clearly enough to rule out luck. It stays a lead. No unused past data is left for it except December 2026, which stays closed. Results: `strategy_lab/flow_early_results.csv`.

@@ -17,6 +17,7 @@ import rolling as ro
 import matrix as mx
 import neutral as nt
 import follow as fo
+import listings as li
 import neutral_data as nd
 from coin_compare import timing_p
 
@@ -412,6 +413,32 @@ class PilotScan(unittest.TestCase):
         w = nt.weights(("own volatility", 7, 1, 0), 0, 0, a)
         self.assertLessEqual(np.abs(w).sum(axis=1).max(), 1 + 1e-9)
         self.assertLessEqual(np.abs(w[:, 1:]).max(), nt.MOST_IN_ONE + 1e-9)
+
+    def test_listings_no_lookahead_and_accounting(self):
+        n, age = 30, 72
+        def make(bend):
+            rng = np.random.default_rng(4)
+            step = rng.normal(0, .01, (n, li.LIFE))
+            step[:, age:] *= 1 + bend
+            close = 100 * np.exp(step.cumsum(axis=1))
+            volume = np.exp(rng.normal(0, 1, (n, li.LIFE)))
+            volume[:, age:] *= 1 + bend
+            btc = 100 * np.exp(np.random.default_rng(5).normal(0, .005, li.HOURS + 1).cumsum())
+            return dict(open=np.hstack([np.full((n, 1), 100.0), close[:, :-1]]), close=close, funding=np.full((n, li.LIFE), .0001), volume=volume, buy=volume * rng.random((n, li.LIFE)),
+                        first=np.arange(n) * 500 + 24, life=np.full(n, li.LIFE), btc_open=btc, btc_close=np.append(btc[1:], btc[-1]), btc_funding=np.zeros(li.HOURS + 1), on_spot=np.arange(n) % 2 == 0)
+        a, b = make(0), make(3)
+        self.assertTrue(np.array_equal(li.conditions(a, 2), li.conditions(b, 2)))                         # 72 hours old: later bars change nothing
+        self.assertFalse(np.array_equal(li.conditions(a, 3), li.conditions(b, 3)))
+        week = np.arange(0, li.HOURS + 1, 168)
+        x, cost, begin, end, ok = li.trades((2, 1, 0, 0, -1), a, week)
+        o = a["open"]
+        held = o[:, 74:146]                                                                              # funding is due at every hour after the fill up to and with the exit
+        self.assertTrue(np.allclose(x.sum(axis=1), -(o[:, 145] - o[:, 73] - .0001 * held.sum(axis=1)) / o[:, 73]))
+        self.assertTrue(((end - begin) == 72).all() and ok.all())
+        self.assertAlmostEqual(cost, 2 * (li.FEE + .002))
+        stopped, _, begin, end, _ = li.trades((2, 4, 0, 1, 1), b, week)
+        self.assertTrue((end - begin < 720).any())
+        self.assertLess(stopped.sum(axis=1).min(), -.25)                                                 # a stop fills after the close that hit it
 
     def test_follow_no_lookahead(self):
         old = fo.MINUTES, fo.COINS
