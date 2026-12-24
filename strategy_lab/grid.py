@@ -160,6 +160,7 @@ def main():
     slid, trades = np.stack([r[2] for r in res]), np.stack([r[3] for r in res])
     year = IDX.year.to_numpy()
     logs = {k: np.stack([np.log1p(x[:, year == y]).sum(axis=1) for y in YEARS], axis=1) for k, x in (("base", base), ("stress", stress))}
+    plain = np.stack([base[:, year == y].sum(axis=1, dtype=float) for y in YEARS], axis=1)
 
     def total(x):
         return np.prod(1 + x) - 1
@@ -194,7 +195,8 @@ def main():
                 picks.append({"portfolio": f"top {top}", "chosen_on": f"{tr[0]}-{tr[-1]}", "scored_on": te, **table.iloc[g][["entry", "side", "stop_atr", "reward", "filter"]],
                               "net_when_chosen": np.expm1(logs["base"][g, n].sum()), "net_scored": table.loc[g, f"net_{te}"],
                               "trades_scored": trades[g, YEARS.index(te)]})
-        real = walk(slid[:, :, 0], trades, top)
+        # the versions actually reported, on the same simple yearly sums as the shuffled runs
+        real = sum(plain[pick(logs["base"], trades, tr)[:top], YEARS.index(te)].mean() for tr, te in FOLDS)
         fake = np.array([walk(slid[:, :, s], trades, top) for s in shifts])
         for k in series:
             x = np.concatenate(series[k])

@@ -335,3 +335,10 @@ Result (2026-12-24): **0 of 4 PASSED / NOT PROMOTED.** 32 coins, base, 2021-2023
 - Luck: the whole search, selection included, is repeated 2,000 times with all positions slid to another start time.
 - Pass, on 2023-2025, base and stress: net profit; beats Treasury bills; the shuffled search does as well less than 1% of the time (stricter than 5% because of the 50 earlier versions on the same years). Total profit is reported first, with the worst drop and holding BTC beside it.
 - 2026 not scored. Wave rules are unchanged, except that the trend condition is now one of the filters.
+
+Result (2026-12-24): **BOTH PORTFOLIOS FAILED / NOT PROMOTED.** Scored on years not used to choose, 2023-2025, base: the single best version +47.5% (+22.5%, +56.3%, -23.0% by year; worst drop -44.9%; +24.1% under stress); the five best +4.9% (-8.1% under stress). Treasury bills made 15.4% and holding BTC 313% (worst drop -35.2%). The shuffled search did at least as well 37% and 68% of the time.
+
+- The best version was the same in all three folds: wave 3, long and short, stop 2 ATR, target 2 times the stop, bitcoin-trend filter.
+- 246 of 720 versions made money over 2021-2025: 99 long only, 57 short only, 90 both.
+- Correction after the first run: the luck check had picked versions by simple yearly sums, while the reported portfolios are picked by compounded profit, so for the single best it tested a different version (p 0.80). It now tests the reported versions (p 0.37). Picks, profits and the verdict did not change.
+- Results: `strategy_lab/grid_results.csv`, `grid_picks.csv`, `grid_walkforward.csv`.

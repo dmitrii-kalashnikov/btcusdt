@@ -26,3 +26,5 @@ Data: official Binance archives (`BTCUSDT-1h` klines and `BTCUSDT-fundingRate`, 
 `pilot_model.py` trains one small model on all earlier signals, using past data only. It failed. `elliott.py` tests Elliott wave 3 and wave 5 entries with and without a strong-signal filter.
 
 `turtle_rules.py` tests the classic Turtle Trading rules with and without the same filter. No version passed.
+
+`grid.py` tests 720 fixed combinations of entry, direction, stop, target and filter. It picks by profit on earlier years and scores on later ones. Neither portfolio passed.
