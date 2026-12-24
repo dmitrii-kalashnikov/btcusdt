@@ -1,3 +1,4 @@
+import tempfile, zipfile
 import os, sys, unittest
 import numpy as np
 import pandas as pd
@@ -14,6 +15,9 @@ import grid as gr
 import sessions as se
 import rolling as ro
 import matrix as mx
+import neutral as nt
+import follow as fo
+import neutral_data as nd
 from coin_compare import timing_p
 
 
@@ -363,6 +367,77 @@ class PilotScan(unittest.TestCase):
         _, taken = mx.portfolio([(0, 3, j, j, 1, .25, j) for j in range(6)], "base")
         self.assertAlmostEqual(taken.sum(), 1.0, 2)
         mx.PRICES, mx.HOURS = old
+
+    def test_neutral_panel_and_weights(self):
+        """Later prices and flows must not change earlier rows; a known day must land on the right row."""
+        cut = 700
+        def build(folder, bend):
+            rng = np.random.default_rng(5)
+            n = 1000 * 24
+            t = pd.date_range(nd.START, periods=n, freq="h")
+            for c in range(25):
+                r = rng.normal(0, .01, n)
+                r[cut * 24:] += bend * rng.normal(0, .01, n - cut * 24)
+                close = 100 * np.exp(r.cumsum())
+                o = np.r_[100, close[:-1]]
+                v = np.exp(rng.normal(10, 1, n))
+                v[cut * 24:] *= 1 + bend
+                h = pd.DataFrame({"t": t.as_unit("ms").asi8, "o": o, "h": np.maximum(o, close) * 1.001, "l": np.minimum(o, close) * .999, "c": close, "v": v, "e": 0, "q": v, "n": 100.0, "b": v * rng.random(n), "bq": v * rng.random(n), "i": 0})
+                d = h.groupby(np.arange(n) // 24).agg({"t": "first", "o": "first", "h": "max", "l": "min", "c": "last", "v": "sum", "e": "first", "q": "sum", "n": "sum", "b": "sum", "bq": "sum", "i": "first"})
+                name = "BTC" if c == 0 else f"T{c}"
+                for kind, x in (("1h", h), ("1d", d), ("fundingRate", pd.DataFrame({"t": h.t[::8], "i": 8, "r": .0001}))):
+                    with zipfile.ZipFile(f"{folder}/{name}USDT-{kind}-2021-01.zip", "w") as z:
+                        z.writestr("a.csv", x.to_csv(index=False))
+            files = {c: {k: [f"{folder}/{c}USDT-{k}-2021-01.zip"] for k in ("1h", "1d", "fundingRate")} for c in ["BTC"] + [f"T{c}" for c in range(1, 25)]}
+            got = [nd.coin_panel((c, f, "none"))[1] for c, f in files.items()]
+            p = {k: np.stack([g[k] for g in got], axis=1)[:1000] for k in got[0]}
+            close = pd.DataFrame(p["close"])
+            p["day"] = (close / close.shift() - 1).to_numpy()
+            p.update(beta=np.ones(close.shape), own=p["day"] - p["day"][:, [0]], trend=np.nan_to_num((close / close.rolling(50).mean() - 1).to_numpy()), listed=np.isfinite(p["close"]) & (np.arange(25) > 0), place=np.tile(np.arange(25) / 25, (1000, 1)) * .4)
+            return p, d
+        with tempfile.TemporaryDirectory() as x, tempfile.TemporaryDirectory() as y:
+            (a, d), (b, _) = build(x, 0), build(y, 1)
+        self.assertAlmostEqual(a["close"][10, 24], d.c.iloc[9])           # row 10 knows the close of day 9
+        self.assertAlmostEqual(a["funding"][10, 3], .0003)
+        for name in ("perp buying", "perp buying not in price", "trade size", "unusual volume", "funding", "funding change", "strength against bitcoin", "own volatility", "largest jump", "age"):
+            for way in range(3):
+                u, v = (nt.weights((name, 7, 3, 0), way, 0, p) for p in (a, b))
+                self.assertGreater(np.abs(u[:cut]).sum(), 0, name)
+                self.assertTrue(np.allclose(u[:cut + 1], v[:cut + 1]), name)
+        w = nt.weights(("funding", 1, 1, 0), 0, 0, a)
+        self.assertLessEqual(np.abs(w).sum(axis=1).max(), 1 + 1e-9)
+
+    def test_follow_no_lookahead(self):
+        old = fo.MINUTES, fo.COINS
+        fo.MINUTES, fo.COINS, cut = 1440 * 60, ["ETH", "SOL"], 1440 * 40
+        def make(bend):
+            rng, out = np.random.default_rng(2), {}
+            base = rng.normal(0, .001, fo.MINUTES)
+            base[cut:] *= 1 + bend
+            for c in ("BTC", "ETH", "SOL"):
+                c_ = 100 * np.exp((base + rng.normal(0, .0007, fo.MINUTES)).cumsum())
+                v = np.exp(rng.normal(0, 1, fo.MINUTES))
+                v[cut:] *= 1 + bend
+                out[c] = np.r_[100, c_[:-1]], c_, v, np.arange(fo.MINUTES // 60 + 1) * 1e-6
+            return out
+        found = set()
+        for i, (k, v, f, h, trend, hedge) in enumerate(fo.CELLS):
+            if v or f > 2 or h > 1 or trend != hedge:
+                continue
+            got = []
+            for bend in (0, 2):
+                fo.DATA = make(bend) if not i or bend not in globals().setdefault("_made", {}) else globals()["_made"][bend]
+                globals().setdefault("_made", {})[bend] = fo.DATA
+                fo.prepared.cache_clear()
+                got.append(fo.cell_events(i, extra=True))
+            longest = (fo.HOLDS[h] + 2) * fo.FRAMES[f] // 1440 + 1
+            a, b = ([x[(g[0] < cut // 1440 - longest)] for x in g] for g in got)
+            found.add((k, len(a[0]) > 0))
+            for x, y in zip(a, b):
+                self.assertTrue(np.allclose(x.astype(float), y.astype(float)), fo.CELLS[i])
+        self.assertTrue({(k, True) for k in range(4)} <= found)
+        globals().pop("_made")
+        fo.MINUTES, fo.COINS = old
 
 
 if __name__ == "__main__":
