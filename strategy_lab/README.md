@@ -32,3 +32,5 @@ Data: official Binance archives (`BTCUSDT-1h` klines and `BTCUSDT-fundingRate`, 
 `rr_sweep.py` tests targets from 1:2 to 1:10 and writes `frozen_trades.csv` and `frozen_daily.csv` for the version in `FINAL_SPEC.md`.
 
 `sessions.py` tests trend trades by exchange session. `session_chance.py` compares the New York result with random parts of the same setups.
+
+`rolling.py` picks a trend pattern and filter on recent months and trades the next month, from March 2022 to November 2026. `rolling_check.py` compares the engine with the independent 2026 score and checks the New York lead.

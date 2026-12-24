@@ -4,7 +4,7 @@ Usage: python strategy_lab/rolling.py KLINE_DIR OUT_DIR
 Registered in EXPERIMENT_LEDGER.md (strategy-lab-rolling-v1) before scoring.
 Trades March 2022 to November 2026. December 2026 must not be in KLINE_DIR.
 """
-import itertools, multiprocessing, os, sys
+import itertools, multiprocessing, os, sys, warnings
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 import pandas as pd
@@ -35,6 +35,8 @@ MIN_TRADES, MIN_T = 20, 2.0
 SHIFTS, STEP = 1000, 4
 CASH = {2022: 2.09, 2023: 5.28, 2024: 5.18, 2025: 4.21, 2026: 3.8}       # Treasury bills, % a year; 2026 approximate
 MODEL_MONTHS, MODEL_EDGE = 12, 0.1
+
+warnings.filterwarnings("ignore", message="Unknown solver options")            # newer scipy with the pinned scikit-learn
 
 
 def adx(b, n=14):

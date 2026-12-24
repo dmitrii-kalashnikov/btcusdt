@@ -387,3 +387,13 @@ The frozen version failed its single test on January to November 2026: $10,000 b
 - Same 32 coins, sizing, funding and costs as before. The cost of keeping weights constant as prices move is now charged too.
 - Luck: all positions are slid in time 1,000 times and the whole procedure is repeated. The model is compared with random picks from the same months.
 - Pass for the main procedure: net profit in base and stress, more than Treasury bills in both, and luck below 5%. A pass would only earn a check on December 2026 and live prices.
+
+Result (2026-12-24): **FAILED.** Main procedure, March 2022 to November 2026: -18.9% base, -33.8% stress, worst drop -56.0%, luck 0.657. Treasury bills made about +21.5% and holding bitcoin +0.3%.
+
+- All six window and pattern-count combinations lost money (-9.6% to -72.5%). Versions that had made the most in the learning window lost on average in the next month in every combination. "No trading" was chosen in 33 of 57 months by the main procedure.
+- The pilot model lost 75.7%, 88.1% in stress. It raised the share of winning signals only from 42.5% to 43.3%. Its 0.047 against random picks means it lost less than random picks did, not that it earned.
+- Filters: most removed false and good signals in equal shares. New York hours was best on 4-hour bars (win rate 39.5% to 43.4%) but lost in 2025. The filters actually chosen removed 71.3% of false signals and 70.2% of winners on new months, and the average result did not improve.
+- Follow-up (`rolling_check.py`): with the frozen version's rules the engine gives -18.56% for 2026, against -18.59% in the independent score, with the same 235 trades.
+- The New York lead written down in commit 76c965a, before 2026 was opened for it, made +13.5% in January to November 2026 (+11.7% stress), worst drop -11.3%, on 47 trades. The same positions slid in time earned as much 9.6% of the time, so it is not proven. Across all patterns, New York hours were no better than other hours on the same days in 2026, so there is no clear reason why it should work. These figures charge the cost of keeping weights constant.
+
+Results: `strategy_lab/rolling_results.csv`, `rolling_picks.csv`, `rolling_filters.csv`.
