@@ -30,3 +30,5 @@ Data: official Binance archives (`BTCUSDT-1h` klines and `BTCUSDT-fundingRate`, 
 `grid.py` tests 720 fixed combinations of entry, direction, stop, target and filter. It picks by profit on earlier years and scores on later ones. Neither portfolio passed.
 
 `rr_sweep.py` tests targets from 1:2 to 1:10 and writes `frozen_trades.csv` and `frozen_daily.csv` for the version in `FINAL_SPEC.md`.
+
+`sessions.py` tests trend trades by exchange session. `session_chance.py` compares the New York result with random parts of the same setups.

@@ -364,3 +364,12 @@ Question from the owner: does trading only with the trend and only in certain ex
 - Choice: most compounded profit on earlier years, scored on 2023, 2024 and 2025 in turn. The luck check slides positions in time and repeats the search, for the session versions and for all 900 versions so far.
 - The frozen version is replaced only if the best of the 175, chosen this way, makes more over 2023-2025 in both base (+47.5%) and stress (+24.1%), and the luck figure for all 900 is no worse than 0.3685.
 - 2023-2025 have been searched before, so a win here is still weak evidence.
+
+Result (2026-12-24): **SESSIONS DID NOT IMPROVE THE CHOICE. The frozen version stays.** In every fold the search picked the frozen version itself, wave 3 at any time, so the 2023-2025 result is unchanged (+47.5% base, +24.1% stress). The first run printed "REPLACE" because it compared that version with itself and rounding tipped the comparison. The comparison now needs a real difference; no figure changed.
+
+- Faster 1-hour entries: 31 of 168 made money over 2021-2025 in base, and the walk-forward choice lost 58.6% over 2023-2025 (72.0% in stress).
+- Luck: 0.016 for the 175 session versions alone, but 0.368 for all 900 versions, which is the honest count.
+- Lead, seen afterwards and not chosen by the rule: wave 3 in New York hours only made +48.6% over 2023-2025 (+57.0% stress) with a worst drop of 13.0% instead of 44.9%. Over 2021-2025 it made +128.4% against +318.7%, on 242 trades.
+- Follow-up made after seeing that (`session_chance.py`): 400 random, equally small parts of the wave 3 setups made at least as much in 16% of cases for 2023-2025 and 8.5% for 2021-2025. Their return per worst drop was as good in 9% and 2.5%. New York was also the best of six sessions, which these figures do not allow for. On 4-hour bars, New York fills happen only at 16:00 and 20:00 UTC.
+
+Results: `strategy_lab/session_results.csv`, `session_split.csv`, `session_walkforward.csv`, `session_picks.csv`.

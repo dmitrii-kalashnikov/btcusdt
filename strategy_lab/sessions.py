@@ -178,7 +178,7 @@ def main():
     a, z = s[(s.search.str.startswith("all session")) & (s.portfolio == "top 1")].iloc[0], s[s.search.str.startswith("everything") & (s.portfolio == "top 1")].iloc[0]
     n = g.YEARS.index(2023)
     f = [np.expm1(new[k][0, n:].sum()) for k in ("log", "log_stress")]
-    print("frozen version", f, "->", "REPLACE" if a.net_2023_2025 > f[0] and a.stress > f[1] and z.shuffled_p <= 0.3685 else "KEEP")
+    print("frozen version", f, "->", "REPLACE" if a.net_2023_2025 > f[0] + 1e-6 and a.stress > f[1] + 1e-6 and z.shuffled_p <= 0.3685 else "KEEP")
     best = int(np.argmax(np.where(new["trades"].sum(axis=1) >= g.MIN_TRADES, new["log"].sum(axis=1), -np.inf)))
     print("most profit over 2021-2025 among session versions:", GRID[best])
 
