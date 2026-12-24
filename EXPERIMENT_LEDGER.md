@@ -285,3 +285,5 @@ Result on Binance data (2026-12-24): **0 of 3 PASSED / NOT PROMOTED.** Equal mix
 - Per side: 0.055% fee + 0.05% slippage, on longs and shorts, plus funding on both. Stress: 0.10% slippage and a one-hour delay.
 - Pass, in 2021-2023 and 2024-2025, base and stress: net profit; beats 3-month Treasury bills; higher return per unit of worst drop than holding BTC; chance that random coin picks do as well below 0.0349 (sqrt(0.05/41), counting all 41 variants).
 - 2026 not scored. These prices were used by earlier scans, so a pass is a candidate for one validation run.
+
+Result (2026-12-24): **0 of 3 PASSED / NOT PROMOTED.** Base net, 2021-2023 then 2024-2025: S1 -9.5% and +35.5% (random p 0.247, 0.022); S2 -19.9% and +16.2% (0.464, 0.116); S3 -24.3% and +21.6% (0.528, 0.076). The later gain came almost entirely from 2025. 41 variants tried in total, none passed. Results: `strategy_lab/strong_weak_results.csv`, `strong_weak_yearly.csv`.

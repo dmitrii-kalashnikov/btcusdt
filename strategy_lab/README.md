@@ -20,3 +20,5 @@ Data: official Binance archives (`BTCUSDT-1h` klines and `BTCUSDT-fundingRate`, 
 `flush_filters.py` tests five entry filters on that signal across 15 coins. None passed, so the signal is dropped.
 
 `carry_test.py` tests holding the coin and shorting its perpetual to collect funding, on all capital and against Treasury bills. No variant passed.
+
+`strong_weak.py` tests buying the strongest coins and shorting the weakest each week. No variant passed.
