@@ -424,3 +424,14 @@ Result of the search (2026-12-24): **part A PASSED the search, part B FAILED.** 
 - Part B: three checks passed stage 2, none passed the neighbour stage, nothing was traded.
 
 The picks in `strategy_lab/neutral_picks.csv` are frozen in this commit, before any data of the closed coins beyond daily prices is read. The test is `strategy_lab/neutral_closed.py`, run once.
+
+Final test on the 218 closed coins (2026-12-24, run once): **FAILED.** Frozen picks, January 2023 to November 2026: -12.2% base, -33.8% stress, worst drop -40.1%, weekly t -0.05. By year -15.7%, -8.3%, -0.1%, +13.6%. The same script gives +154.1% on the open coins, as in the search. The weekly correlation of the two is 0.12.
+
+Diagnosis afterwards, with no rule changed:
+
+- If the edge on the open coins were real in full, the closed coins should have shown a t of about 1.6. The result is 1.6 standard errors below that. So the test speaks against the edge but does not exclude a smaller one. Before costs the closed coins made a t of 0.58.
+- Funding failed on both lists: -1.3% on open and -54.4% on closed coins.
+- Order flow (buy the coins with the most taker buying in the last 7 to 14 days, short the least) made +306% on open and +62.9% on closed coins, t 1.11 on the closed ones. This split was made after seeing the result, so it is a lead and not a finding.
+- The closed coins are now used up for January 2023 to November 2026. December 2026 was not opened, because the version did not earn it.
+
+Results: `strategy_lab/neutral_funnel.csv`, `neutral_picks.csv`, `neutral_results.csv`, `neutral_closed_results.csv`, `neutral_closed_daily.csv`, `follow_funnel.csv`, `follow_results.csv`, `follow_cells.csv`.

@@ -36,3 +36,7 @@ Data: official Binance archives (`BTCUSDT-1h` klines and `BTCUSDT-fundingRate`, 
 `rolling.py` picks a trend pattern and filter on recent months and trades the next month, from March 2022 to November 2026. `rolling_check.py` compares the engine with the independent 2026 score and checks the New York lead.
 
 `matrix.py` runs the matrix search in `MATRIX_METHOD.md` on the coins listed by `universe.py`. `matrix_diagnosis.py` shows why nothing passed its first stage.
+
+`neutral.py` searches for coins that beat or lag the market by order flow, open interest, positioning, funding and spot (`NEUTRAL_METHOD.md`, data from `neutral_data.py`, coins from `neutral_universe.py`). It passed the search. `neutral_closed.py` tested the frozen picks once on 218 coins kept closed, and they failed.
+
+`follow.py` trades 11 coins with bitcoin as the indicator, on 1-minute to 4-hour bars. Nothing passed.
