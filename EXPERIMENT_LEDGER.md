@@ -263,3 +263,5 @@ Result (2026-12-24): **FAILED / NOT PROMOTED.** Basket -0.5% in 2022-2023 (timin
 - Equal-weight basket of 15 coins (BTC, ETH, SOL and the 12 replication coins). 2022-2023 and 2024-2025; 2026 not scored. Same costs and stress as strategy-lab-signals-v1.
 - Pass, in both periods and in base and stress: net profit; at least 100 trades; higher net profit per trade and a smaller worst drop than no filter; timing p below 0.0378. That level is sqrt(0.05/35), which allows for all 35 variants tried so far.
 - These prices suggested the P3 lead, so a pass is a candidate for one validation run on 2026, not proof. If none passes, P3 is dropped.
+
+Result (2026-12-24): **0 of 5 PASSED. P3 IS DROPPED.** All five missed the timing level in 2022-2023 (best p 0.069, needed 0.0378). Closest was C, high volatility: +9.5% (p 0.126) then +64.8% (p 0.003). All results: `strategy_lab/filter_results.csv`. 2026 remains unscored; 35 variants tried in total.

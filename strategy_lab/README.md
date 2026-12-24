@@ -16,3 +16,5 @@ Data: official Binance archives (`BTCUSDT-1h` klines and `BTCUSDT-fundingRate`, 
 `coin_compare.py` runs the same patterns on 32 coins (`coin_results.csv`). `liquidity.py` measures order book depth and spread.
 
 `signal_scan.py` tests 12 positioning, lead-lag and order-flow signals on BTC, ETH and SOL. `flush_replication.py` repeats the closest one on 12 other coins. Neither passed.
+
+`flush_filters.py` tests five entry filters on that signal across 15 coins. None passed, so the signal is dropped.
