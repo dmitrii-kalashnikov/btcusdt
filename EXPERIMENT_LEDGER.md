@@ -311,3 +311,12 @@ Result (2026-12-24): **FAILED / NOT PROMOTED.** 15-coin basket, base: -28.2% in 
 - Pass for the 32-coin basket, both periods, base and stress: net profit; beats Treasury bills; higher return per unit of worst drop than BTC; at least 100 trades; timing p below 0.0330 (sqrt(0.05/46), counting all 46 variants).
 
 Result (2026-12-24): **0 of 4 PASSED / NOT PROMOTED.** Closest of all 46 variants so far was E1 (wave 3, no filter), base: +21.4% in 2021-2023 (754 trades, timing p 0.192) and +31.3% in 2024-2025 (544 trades, p 0.145). It beat Treasury bills in both periods and under stress, but failed the timing level and returned less per unit of drop than BTC in 2024-2025. The strong-signal filter made E1 worse: net per trade fell from +1.1% to -1.6%, and from +2.0% to +0.6%. E2 lost money in both periods. Results: `strategy_lab/elliott_results.csv`.
+
+## strategy-lab-turtle-v1 — REGISTERED BEFORE SCORING
+
+- Dmitrii asked for a "TT strategy". Assumed to mean Turtle Trading; not confirmed. Code: `strategy_lab/turtle_rules.py`.
+- T1: enter on a 20-day breakout, exit on a 10-day one; skip the breakout if the last one would have won, but always take a 55-day breakout. T2: enter on 55 days, exit on 20. Long and short.
+- N is the 20-day average true range. One unit risks 1% of equity per N. Add a unit every N/2 up to 4 per coin. Stop 2N from the last fill price seen at decision. At most 6 units per side, the classic limit for closely related markets, because crypto coins move together. No leverage: a unit is not opened if it would take exposure above 1x.
+- Each system with and without one strict filter on the first entry: daily volume above 1.5 times its 20-day average and ADX(14) above 25, the same thresholds as strategy-lab-elliott-v1.
+- Channels and N use completed days. Signals are read on hourly closes and filled at the next hourly open. 32 coins, costs and stress as in strategy-lab-signals-v1. 2021-2023 and 2024-2025; 2026 not scored.
+- Pass for 32 coins, both periods, base and stress: net profit; beats Treasury bills; higher return per unit of worst drop than BTC; at least 100 trades; timing p below 0.0316 (sqrt(0.05/50), counting all 50 variants).

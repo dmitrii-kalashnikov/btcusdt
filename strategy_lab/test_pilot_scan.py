@@ -9,6 +9,7 @@ import carry_test as ct
 import strong_weak as sw
 import pilot_model as pm
 import elliott as ew
+import turtle_rules as tt
 from coin_compare import timing_p
 
 
@@ -173,6 +174,55 @@ class PilotScan(unittest.TestCase):
         q.iloc[20:, 3] = 90.0
         pos = ew.positions(q, p.bars(q, "4h"), [(1, 1, 95.0, 120.0, True)])
         self.assertEqual(list(pos[pos != 0].index.hour), list(range(7, 20)))
+
+    def _turtle_panel(self, frames, funds):
+        cols = [tt.coin_inputs(k) for k in frames]
+        M = {n: np.column_stack([c[n].to_numpy() for c in cols]) for n in cols[0]}
+        M["live"] = M["live"] > 0
+        M["f"] = np.column_stack([f.reindex(frames[0].index).fillna(0.0).to_numpy() for f in funds])
+        return M
+
+    def test_turtle(self):
+        frames, funds = zip(*(frame(6000, seed=s) for s in range(1, 9)))
+        cut = 4000
+        later = [k.copy() for k in frames]
+        for j, k in enumerate(later):
+            k.iloc[cut:] *= 1 + .1 * j
+        A, B = self._turtle_panel(frames, funds), self._turtle_panel(later, funds)
+        for name in tt.VARIANTS:
+            for delay in (0, 1):
+                args = (name.split(",")[0], "strong" in name, .0003, delay)
+                eq, w, tr = tt.simulate(A, *args)
+                eq2, w2, _ = tt.simulate(B, *args)
+                np.testing.assert_allclose(w[:cut], w2[:cut], err_msg=name)
+                np.testing.assert_allclose(eq[:cut], eq2[:cut])
+                self.assertLess(np.abs(w).sum(axis=1).max(), 1.35)      # 1x when decided, then prices move
+                if "strong" not in name:
+                    self.assertGreater(len(tr), 5)
+
+    def test_turtle_units_and_stop(self):
+        ix = pd.date_range("2021-01-01", periods=120 * 24, freq="h", tz="UTC")
+        path = np.full(len(ix), 100.0)
+        path[::2] += .5                                 # small range so N exists
+        path[100 * 24:] = np.minimum(100 + np.arange(20 * 24) * .1, 110)
+        path[110 * 24:] = 80.0                          # crash through the stop
+        o = pd.Series(path, ix)
+        k = pd.DataFrame({"o": o, "h": o + .5, "l": o - .5, "c": o, "v": 1.0})
+        M = self._turtle_panel([k], [pd.Series(0.0, ix[:1])])
+        with_gross = tt.MAX_GROSS
+        tt.MAX_GROSS = 10.0
+        try:
+            eq, w, tr = tt.simulate(M, "T2 55-day", False, 0.0, 0)
+        finally:
+            tt.MAX_GROSS = with_gross
+        qty = w[:, 0] * eq / path
+        steps = np.unique(np.round(qty[qty > 1e-9], 9))
+        self.assertEqual(len(steps), tt.PER_COIN)
+        n_at_entry = M["n"][np.flatnonzero(qty > 0)[0] - 1, 0]
+        self.assertAlmostEqual(steps[0], tt.RISK / n_at_entry, places=6)
+        self.assertAlmostEqual(steps[-1], 4 * steps[0], places=6)
+        first_flat = np.flatnonzero((qty[1:] == 0) & (qty[:-1] > 0))[0] + 1
+        self.assertEqual(first_flat, 110 * 24 + 1)       # seen on one close, sold at the next open
 
 
 if __name__ == "__main__":
