@@ -3,6 +3,7 @@ import numpy as np
 import pandas as pd
 sys.path.insert(0, os.path.dirname(__file__))
 import pilot_scan as p
+from coin_compare import timing_p
 
 
 def frame(n=3000, seed=1):
@@ -33,6 +34,13 @@ class PilotScan(unittest.TestCase):
         r = p.simulate(k, f, "1h", pd.Series([0, 1, 1, 0, 0, 0.], ix))
         self.assertEqual(list(r.pos), [0, 0, 1, 1, 0, 0])
         self.assertAlmostEqual(r.net.sum(), -2 * (p.FEE + p.SLIP) - .001)
+
+    def test_timing_p(self):
+        ret = pd.Series(np.random.default_rng(3).normal(0, .01, 4000))
+        self.assertLess(timing_p((ret > 0).astype(float), ret), .01)
+        rng = np.random.default_rng(4)
+        ps = [timing_p(pd.Series(rng.integers(0, 2, 4000) * 1.0), ret) for _ in range(200)]
+        self.assertAlmostEqual(np.mean(ps), .5, delta=.1)
 
 
 if __name__ == "__main__":

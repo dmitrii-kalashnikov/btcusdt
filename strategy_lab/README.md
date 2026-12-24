@@ -12,3 +12,5 @@ Data: official Binance archives (`BTCUSDT-1h` klines and `BTCUSDT-fundingRate`, 
 
 2020-2023 is for selection. 2024-2025 is the check period and has now been seen.
 2026 is locked: `pilot_scan.py` skips those files, and it is to be scored once, for the final candidate.
+
+`coin_compare.py` runs the same patterns on 32 coins (`coin_results.csv`). `liquidity.py` measures order book depth and spread.

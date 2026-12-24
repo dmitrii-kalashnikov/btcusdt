@@ -228,3 +228,14 @@ Status: **COMPLETED / NOT PROMOTED** (2026-12-24)
 - Selection 2020-2023; check 2024-2025. The check period is now consumed for these patterns. 2026 was not scored.
 - 8 of 18 were net positive in both periods. None of 18 beat buy and hold in 2024-2025.
 - Best on selection was 28-day momentum, long only: +76.4%/year in 2020-2023, then +12.2%/year in 2024-2025 against +32.2%/year for buy and hold.
+
+## strategy-lab-coins-v1 — COIN COMPARISON / NO COIN OR PATTERN PROMOTED
+
+Status: **COMPLETED / NOT PROMOTED** (2026-12-24)
+
+- Same 18 untuned patterns on 32 USDT perpetuals chosen by January 2021 volume. Select 2021-2023, check 2024-2025, 2026 not scored. 0.05% fee + 0.05% slippage per side, plus funding.
+- 2 of 576 coin/pattern pairs beat random timing at 5% in both periods; about 1.4 expected by chance.
+- Rank correlation of coin predictability between periods: 0.13.
+- 50-day trend rule profitable in both periods on 3 of 32 coins. Daily RSI dip buying on 18 of 32, but basket timing was not better than random (p 0.28 and 0.37).
+- The random-timing requirement was added after this run because net profit alone passes on rising prices.
+- Coins kept for further work, on liquidity only: BTC, ETH, SOL.
