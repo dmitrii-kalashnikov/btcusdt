@@ -256,3 +256,10 @@ Result (2026-12-24): **0 of 12 PASSED / NOT PROMOTED.** Closest was P3, buying a
 - Pass: equal-weight basket net positive in both periods in base and stress, and basket timing p < 0.05 in both periods.
 
 Result (2026-12-24): **FAILED / NOT PROMOTED.** Basket -0.5% in 2022-2023 (timing p 0.24) and +93.9% in 2024-2025 (timing p 0.006); stress was similar. The signal worked in the later period only. Kept as a lead, not a candidate. Results: `strategy_lab/flush_replication.csv`.
+
+## strategy-lab-filters-v1 — REGISTERED BEFORE SCORING
+
+- Five entry filters, one fixed setting each, on P3 (buy forced-selling flush, 72h): bitcoin above its 50-day average; coin above its 200-day average; 24h volatility z > 1; 24h volume z > 2; mean of last three funding rates <= 0. No combinations.
+- Equal-weight basket of 15 coins (BTC, ETH, SOL and the 12 replication coins). 2022-2023 and 2024-2025; 2026 not scored. Same costs and stress as strategy-lab-signals-v1.
+- Pass, in both periods and in base and stress: net profit; at least 100 trades; higher net profit per trade and a smaller worst drop than no filter; timing p below 0.0378. That level is sqrt(0.05/35), which allows for all 35 variants tried so far.
+- These prices suggested the P3 lead, so a pass is a candidate for one validation run on 2026, not proof. If none passes, P3 is dropped.

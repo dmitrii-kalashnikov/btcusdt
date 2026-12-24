@@ -4,6 +4,7 @@ import pandas as pd
 sys.path.insert(0, os.path.dirname(__file__))
 import pilot_scan as p
 import signal_scan as ss
+import flush_filters as ff
 from coin_compare import timing_p
 
 
@@ -39,6 +40,22 @@ class PilotScan(unittest.TestCase):
         for d in (k2, lead2, x2):
             d.iloc[cut:] *= rng.random((len(d) - cut, 1)) + 1
         a, b = ss.signals(k, lead, x), ss.signals(k2, lead2, x2)
+        for name in a:
+            pd.testing.assert_series_equal(a[name].iloc[:cut], b[name].iloc[:cut], obj=name)
+            self.assertTrue(a[name].iloc[:cut].any(), name)
+
+    def test_filters_no_lookahead(self):
+        k, f = frame(9000)
+        btc, _ = frame(9000, seed=2)
+        rng = np.random.default_rng(6)
+        k["v"] = np.exp(rng.normal(0, 1, len(k)))
+        x = pd.DataFrame({"oi": np.exp(rng.normal(0, .1, len(k)))}, k.index)
+        cut = 8000
+        k2, btc2, x2, f2 = k.copy(), btc.copy(), x.copy(), f.copy()
+        for d in (k2, btc2, x2):
+            d.iloc[cut:] *= rng.random((len(d) - cut, 1)) + 1
+        f2[f2.index >= k.index[cut]] += .01
+        a, b = ff.targets(k, btc, f, x), ff.targets(k2, btc2, f2, x2)
         for name in a:
             pd.testing.assert_series_equal(a[name].iloc[:cut], b[name].iloc[:cut], obj=name)
             self.assertTrue(a[name].iloc[:cut].any(), name)
