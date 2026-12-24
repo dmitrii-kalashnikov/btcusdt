@@ -297,3 +297,15 @@ Result (2026-12-24): **0 of 3 PASSED / NOT PROMOTED.** Base net, 2021-2023 then 
 - Costs and stress as in strategy-lab-signals-v1. 2022-2023 and 2024-2025; 2026 not scored.
 - Pass for the 15-coin basket, both periods, base and stress: net profit; beats Treasury bills; higher return per unit of worst drop than BTC; at least 100 trades; timing p below 0.0345 (sqrt(0.05/42), counting all 42 variants).
 - The inputs were chosen after seeing earlier scans of these prices, so a pass is a candidate for one validation run.
+
+Result (2026-12-24): **FAILED / NOT PROMOTED.** 15-coin basket, base: -28.2% in 2022-2023 (timing p 0.53) and +61.5% in 2024-2025 (timing p 0.081). On BTC, ETH and SOL it lost money in both periods. Rank correlation of prediction and outcome: -0.003 and 0.030. Results: `strategy_lab/model_results.csv`, `model_yearly.csv`.
+
+## strategy-lab-elliott-v1 — REGISTERED BEFORE SCORING
+
+- Requested by Dmitrii after the model was registered, so the search was extended. Code: `strategy_lab/elliott.py`. Four versions: wave 3 and wave 5 entries, each with and without a strong-signal filter.
+- 4-hour bars, swings confirmed by a close 3 ATR(14) from the extreme and usable only from that bar. Trades only in the direction of the 50-day average. Shorts mirror longs.
+- E1 (wave 3): wave 2 retraces 38.2-78.6% of wave 1; buy the first close above the wave 1 high. Stop at the wave 2 low, target 1.618 times wave 1.
+- E2 (wave 5): wave 2 holds the start, wave 3 is higher and at least as long as wave 1, wave 4 stays above the wave 1 high and retraces 23.6-50% of wave 3; buy when wave 4 is confirmed. Stop at the wave 4 low, target one length of wave 1.
+- Exit on an hourly close beyond stop or target, or after 30 days. Strong signal: volume above 1.5 times its 20-bar average and ADX(14) above 25 on the entry bar.
+- 32 coins from strategy-lab-coins-v1, equal capital, 1x. Costs and stress as in strategy-lab-signals-v1. 2021-2023 and 2024-2025; 2026 not scored.
+- Pass for the 32-coin basket, both periods, base and stress: net profit; beats Treasury bills; higher return per unit of worst drop than BTC; at least 100 trades; timing p below 0.0330 (sqrt(0.05/46), counting all 46 variants).

@@ -8,6 +8,7 @@ import flush_filters as ff
 import carry_test as ct
 import strong_weak as sw
 import pilot_model as pm
+import elliott as ew
 from coin_compare import timing_p
 
 
@@ -147,6 +148,31 @@ class PilotScan(unittest.TestCase):
         before_july = ix.get_level_values(0) < pd.Timestamp("2022-07-01", tz="UTC")
         pd.testing.assert_series_equal(a[before_july], b[before_july])
         self.assertGreater(a.corr(X.x), .8)
+
+    def test_elliott(self):
+        k, _ = frame(20000)
+        k["v"] = np.exp(np.random.default_rng(9).normal(0, 1, len(k)))
+        b, cut = p.bars(k, "4h"), 16000
+        k2 = k.copy()
+        k2.iloc[cut:] *= np.linspace(1, 3, len(k) - cut)[:, None]
+        b2 = p.bars(k2, "4h")
+        for wave in (3, 5):
+            a, z = ew.setups(b, wave), ew.setups(b2, wave)
+            self.assertGreater(len(a), 5)
+            self.assertEqual({s[1] for s in a}, {1, -1})
+            self.assertEqual([s for s in a if s[0] < cut // 4], [s for s in z if s[0] < cut // 4])
+            pd.testing.assert_series_equal(ew.positions(k, b, a).iloc[:cut], ew.positions(k2, b2, z).iloc[:cut])
+        # a drawn 0-1-2-3 shape: swings are found at the drawn points, in order
+        path = np.concatenate([np.linspace(*s, 40, endpoint=False) for s in ((100, 120), (120, 110), (110, 150), (150, 140))])
+        sw = ew.swings(path + .1, path - .1, path, np.full(len(path), 1.0))
+        self.assertEqual([round(s[1]) for s in sw], [100, 120, 110, 150])
+        self.assertTrue(all(sw[i][0] < sw[i + 1][0] for i in range(3)))
+        # stop is respected at the next hourly close
+        ix = pd.date_range("2021-01-01", periods=40, freq="h", tz="UTC")
+        q = pd.DataFrame({x: 100.0 for x in "ohlcv"}, ix)
+        q.iloc[20:, 3] = 90.0
+        pos = ew.positions(q, p.bars(q, "4h"), [(1, 1, 95.0, 120.0, True)])
+        self.assertEqual(list(pos[pos != 0].index.hour), list(range(7, 20)))
 
 
 if __name__ == "__main__":

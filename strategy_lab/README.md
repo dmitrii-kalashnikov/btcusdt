@@ -22,3 +22,5 @@ Data: official Binance archives (`BTCUSDT-1h` klines and `BTCUSDT-fundingRate`, 
 `carry_test.py` tests holding the coin and shorting its perpetual to collect funding, on all capital and against Treasury bills. No variant passed.
 
 `strong_weak.py` tests buying the strongest coins and shorting the weakest each week. No variant passed.
+
+`pilot_model.py` trains one small model on all earlier signals, using past data only. It failed. `elliott.py` tests Elliott wave 3 and wave 5 entries with and without a strong-signal filter.
