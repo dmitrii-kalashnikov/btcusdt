@@ -435,3 +435,12 @@ Diagnosis afterwards, with no rule changed:
 - The closed coins are now used up for January 2023 to November 2026. December 2026 was not opened, because the version did not earn it.
 
 Results: `strategy_lab/neutral_funnel.csv`, `neutral_picks.csv`, `neutral_results.csv`, `neutral_closed_results.csv`, `neutral_closed_daily.csv`, `follow_funnel.csv`, `follow_results.csv`, `follow_cells.csv`.
+
+## strategy-lab-flow-early-v1 (registered 2026-12-25 UTC, before scoring)
+
+One test of the order flow lead on days that no search and no test has used for it: every coin from September 2020 to February 2021 (the search had no tradable coins before March 2021), and the 218 closed coins from March 2021 to December 2022 (their test started in January 2023).
+
+- Rule, unchanged: the four order flow versions that the search picked, in equal parts all the time. Buy the coins with the most taker buying: 7 days, held 1 day, larger half, fifths; 14 days, 1 day, larger half, fifths, calm market only; the same always; 14 days, 7 days, all coins, tenths. Costs, bitcoin hedge and limits as in part A; at least 10 coins, as in the closed test.
+- Pass: net profit above zero in base and stress over both parts together, and a weekly t of at least 2 in base.
+- Known limits: these days are older than the ones where the versions were picked, and the open coins of 2021-22 lived through the same market. With 2.3 years, an edge the size of the lead would often miss a t of 2, so a fail does not prove there is nothing.
+- December 2026 stays closed.

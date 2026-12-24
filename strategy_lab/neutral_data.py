@@ -78,13 +78,10 @@ def coin_panel(args):
     return coin, out
 
 
-def main():
-    price, extra, flow, out = sys.argv[1:5]
-    u = pd.read_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), "neutral_universe.csv"), keep_default_na=False)
-    side = int("closed" in sys.argv[5:])
-    coins = ["BTC"] + sorted(set(u.coin[u.closed == side]) - {"BTC"})
+def build(coins, folders, flow, ranks, out):
+    """ranks: table of month, coin and rank of the coins that may be traded. Writes panel.npz."""
     files = {c: collections.defaultdict(list) for c in coins}
-    for d in (price, extra):
+    for d in folders:
         for n in os.listdir(d):
             m = re.match(r"(spot-|prem-|)(.+)USDT-(1d|1h|fundingRate)-(\d{4}-\d\d)\.zip$", n)
             if not m or m[4] >= "2026-12":
@@ -111,7 +108,7 @@ def main():
     p["own"][:, 0] = np.nan                                                # bitcoin is the hedge and is never picked
     p["trend"] = np.nan_to_num((close / close.rolling(50, min_periods=40).mean() - 1).to_numpy())
     month, order = DAYS.strftime("%Y-%m"), np.full(p["close"].shape, 999)
-    look = u.set_index(["month", "coin"])["rank"]
+    look = ranks.set_index(["month", "coin"])["rank"]
     for j, c in enumerate(coins):
         if c in look.index.get_level_values(1):
             order[:, j] = pd.Series(month).map(look.xs(c, level=1)).fillna(999)
@@ -121,7 +118,14 @@ def main():
     np.savez(os.path.join(out, "panel.npz"), days=DAYS.tz_localize(None).to_numpy(), coins=np.array(coins), order=order, listed=listed, place=np.nan_to_num(place, nan=9.0), **p)
     print(p["close"].shape, "listed a day", np.quantile(listed[60:].sum(axis=1), [0, .5, 1]).tolist())
     for k in ("oi", "top", "crowd", "funding", "premium", "spot_volume"):
-        print(k, "known for", np.round([np.isfinite(p[k][DAYS.year == y][listed[DAYS.year == y]]).mean() for y in range(2021, 2027)], 2).tolist())
+        print(k, "known for", np.round([np.isfinite(p[k][DAYS.year == y][listed[DAYS.year == y]]).mean() for y in np.unique(DAYS.year)], 2).tolist())
+
+
+def main():
+    price, extra, flow, out = sys.argv[1:5]
+    u = pd.read_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), "neutral_universe.csv"), keep_default_na=False)
+    side = int("closed" in sys.argv[5:])
+    build(["BTC"] + sorted(set(u.coin[u.closed == side]) - {"BTC"}), (price, extra), flow, u, out)
 
 
 if __name__ == "__main__":
