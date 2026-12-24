@@ -13,6 +13,7 @@ import turtle_rules as tt
 import grid as gr
 import sessions as se
 import rolling as ro
+import matrix as mx
 from coin_compare import timing_p
 
 
@@ -316,6 +317,35 @@ class PilotScan(unittest.TestCase):
         D2[:, cut:] = rng.normal(0, .05, D2[:, cut:].shape)
         self.assertEqual(picks[:21], ro.choose(D2, N, 6, 1)[:21])
         self.assertEqual(ro.choose(D * 0, N, 6, 3), [[]] * len(picks))   # nothing works, so no trading
+
+    def test_matrix_no_lookahead(self):
+        n, cut = 9000, 7000
+        k, _ = frame(n)
+        k.index = pd.date_range(mx.START, periods=n, freq="h")
+        k["v"] = np.exp(np.random.default_rng(9).normal(0, 1, n))
+        fund = pd.Series(1e-4, k.index[::8])
+        k2 = k.copy()
+        k2.iloc[cut:] *= np.linspace(1, 2, n - cut)[:, None]
+        slots, real, got = {m: 0 for m in k.index.strftime("%Y-%m")}, mx.load, []
+        for x in (k, k2):
+            mx.load = lambda d, c, x=x: (x, fund)
+            got.append(mx.coin_part(("", "BTC", slots)))
+        mx.load = real
+        a, b = (g[5][g[5][:, 4] < cut] for g in got)
+        self.assertGreater(len(a), 500)
+        self.assertEqual(sorted(map(tuple, a)), sorted(map(tuple, b)))
+        for f, size in mx.FRAMES.items():                                # results of trades that ended before the change
+            (_, bar, _, x, atr), (_, _, _, y, atr2) = got[0][6][f], got[1][6][f]
+            early = (bar + 1) * size + mx.HOLD[f] + 2 < cut
+            self.assertTrue(np.array_equal(x[early], y[early]) and early.any(), f)
+            self.assertTrue(np.array_equal(atr[(bar + 1) * size <= cut], atr2[(bar + 1) * size <= cut]), f)
+
+    def test_matrix_trade_result(self):
+        o = np.array([100., 100, 101, 103, 107, 110, 111, 111])
+        c = np.array([100., 101, 103, 107, 110, 111, 111, 111])
+        e = mx.trades(c, np.array([0]), np.array([.02]), "1h", [1])[0, :, 0]   # stop 3%, target 6%
+        self.assertEqual(e.tolist(), [3, 2])                             # +7% at hour 3; the short is stopped at +3%
+        self.assertAlmostEqual(mx.gain(o, np.zeros(8), np.array([0]), e[:1])[0], 107 / 100 - 1)
 
 
 if __name__ == "__main__":
