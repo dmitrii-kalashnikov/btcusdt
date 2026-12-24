@@ -401,3 +401,14 @@ Results: `strategy_lab/rolling_results.csv`, `rolling_picks.csv`, `rolling_filte
 ## strategy-lab-matrix-v1 (registered 2026-12-24, before scoring)
 
 A matrix of 273,504 versions on the 40 most liquid coins of each month, delisted contracts included, with early rejection in five stages. The method, thresholds, luck check and pass mark are in `strategy_lab/MATRIX_METHOD.md`. The method and code were reviewed by the Fable model and changed before any real price was scored. 2021-2026 are not clean data; December 2026 stays closed.
+
+Result (2026-12-24): **NOTHING PASSED STAGE 1.** Of 6,985 checks (up to 924 cells at 8 dates, each with enough signals), none reached a t-statistic of 3, so no version was traded and the profit is zero. In the scrambled runs the middle count was also zero.
+
+Diagnosis afterwards, with no threshold changed (`strategy_lab/matrix_diagnosis.py`):
+
+- 1,999 checks had an average return above twice the cost, 1,411 also beat the trend alone by that much, and 45 of those had a t of at least 2. The highest t was 2.55.
+- The gate can only see large edges, because the coins move together. A middle cell needed 1.25% per signal on 1-hour bars, 2.5% on 4-hour bars and 5.2% on daily bars. Smaller edges may exist but cannot be told from luck on this history.
+- Over all years together, the best of 897 cells had a t of 2.68 (RSI pullback, short, 1 hour, both trends, New York). Scrambled data gave a best cell at least that good 21% of the time.
+- 55% of the cells earned less than the round-trip cost.
+
+Results: `strategy_lab/matrix_funnel.csv`, `matrix_results.csv`, `matrix_cells.csv`.

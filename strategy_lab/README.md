@@ -34,3 +34,5 @@ Data: official Binance archives (`BTCUSDT-1h` klines and `BTCUSDT-fundingRate`, 
 `sessions.py` tests trend trades by exchange session. `session_chance.py` compares the New York result with random parts of the same setups.
 
 `rolling.py` picks a trend pattern and filter on recent months and trades the next month, from March 2022 to November 2026. `rolling_check.py` compares the engine with the independent 2026 score and checks the New York lead.
+
+`matrix.py` runs the matrix search in `MATRIX_METHOD.md` on the coins listed by `universe.py`. `matrix_diagnosis.py` shows why nothing passed its first stage.
