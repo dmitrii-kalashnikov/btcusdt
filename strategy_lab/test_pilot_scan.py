@@ -1,0 +1,39 @@
+import os, sys, unittest
+import numpy as np
+import pandas as pd
+sys.path.insert(0, os.path.dirname(__file__))
+import pilot_scan as p
+
+
+def frame(n=3000, seed=1):
+    ix = pd.date_range("2020-01-01", periods=n, freq="h", tz="UTC")
+    o = pd.Series(100 * np.exp(np.random.default_rng(seed).normal(0, .01, n).cumsum()), ix)
+    c = o.shift(-1).fillna(o.iloc[-1])
+    k = pd.DataFrame({"o": o, "h": np.maximum(o, c), "l": np.minimum(o, c), "c": c, "v": 1.0})
+    return k, pd.Series(np.linspace(-1e-4, 1e-4, n)[::8], ix[::8])
+
+
+class PilotScan(unittest.TestCase):
+    def test_no_lookahead(self):
+        k, f = frame()
+        cut = 2000
+        k2, f2 = k.copy(), f.copy()
+        k2.iloc[cut:] *= 3
+        f2[f2.index >= k.index[cut]] += .01
+        a, b = p.signals(k, f), p.signals(k2, f2)
+        for name in a:
+            x = p.simulate(k, f, *a[name]).pos.iloc[:cut + 1]
+            y = p.simulate(k2, f2, *b[name]).pos.iloc[:cut + 1]
+            pd.testing.assert_series_equal(x, y, obj=name)
+
+    def test_costs_and_funding(self):
+        ix = pd.date_range("2020-01-01", periods=6, freq="h", tz="UTC")
+        k = pd.DataFrame({c: 100.0 for c in "ohlcv"}, ix)
+        f = pd.Series([.001], ix[[3]])
+        r = p.simulate(k, f, "1h", pd.Series([0, 1, 1, 0, 0, 0.], ix))
+        self.assertEqual(list(r.pos), [0, 0, 1, 1, 0, 0])
+        self.assertAlmostEqual(r.net.sum(), -2 * (p.FEE + p.SLIP) - .001)
+
+
+if __name__ == "__main__":
+    unittest.main()

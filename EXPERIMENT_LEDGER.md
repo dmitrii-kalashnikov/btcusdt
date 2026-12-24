@@ -218,3 +218,13 @@ Retrospective calendar-DCA audit: earlier calendar_dca_backtest.py searched 672 
 
 Clarification of old ledger governance item 7: four-year cycle may be displayed only as unpromoted descriptive/baseline evidence; it cannot influence a decision-grade regime, sign, ensemble, or price target without its own promotion. Historical failures stay intact.
 
+
+## strategy-lab-pilot-v1 — FIRST PATTERN SCAN / NO PROVEN EDGE
+
+Status: **COMPLETED / NOT PROMOTED** (2026-12-24)
+
+- Code and full results: `strategy_lab/pilot_scan.py`, `strategy_lab/pilot_results.csv`.
+- 18 untuned textbook patterns on BTCUSDT USD-M perpetual, 1x, net of 0.05% taker fee + 0.02% slippage per side and actual funding.
+- Selection 2020-2023; check 2024-2025. The check period is now consumed for these patterns. 2026 was not scored.
+- 8 of 18 were net positive in both periods. None of 18 beat buy and hold in 2024-2025.
+- Best on selection was 28-day momentum, long only: +76.4%/year in 2020-2023, then +12.2%/year in 2024-2025 against +32.2%/year for buy and hold.
