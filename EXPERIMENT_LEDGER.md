@@ -254,3 +254,5 @@ Result (2026-12-24): **0 of 12 PASSED / NOT PROMOTED.** Closest was P3, buying a
 
 - P3 unchanged, on the 12 next-largest coins by January 2021 volume, none of which P3 has been scored on. 2022-2023 and 2024-2025; 2026 not scored. Same costs.
 - Pass: equal-weight basket net positive in both periods in base and stress, and basket timing p < 0.05 in both periods.
+
+Result (2026-12-24): **FAILED / NOT PROMOTED.** Basket -0.5% in 2022-2023 (timing p 0.24) and +93.9% in 2024-2025 (timing p 0.006); stress was similar. The signal worked in the later period only. Kept as a lead, not a candidate. Results: `strategy_lab/flush_replication.csv`.
