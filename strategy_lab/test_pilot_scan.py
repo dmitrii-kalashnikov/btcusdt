@@ -375,6 +375,8 @@ class PilotScan(unittest.TestCase):
             rng = np.random.default_rng(5)
             n = 1000 * 24
             t = pd.date_range(nd.START, periods=n, freq="h")
+            rates = np.random.default_rng(6).normal(.0001, .0001, (n // 8, 25))
+            rates[cut * 3 + 1:] *= 1 + bend
             for c in range(25):
                 r = rng.normal(0, .01, n)
                 r[cut * 24:] += bend * rng.normal(0, .01, n - cut * 24)
@@ -385,7 +387,7 @@ class PilotScan(unittest.TestCase):
                 h = pd.DataFrame({"t": t.as_unit("ms").asi8, "o": o, "h": np.maximum(o, close) * 1.001, "l": np.minimum(o, close) * .999, "c": close, "v": v, "e": 0, "q": v, "n": 100.0, "b": v * rng.random(n), "bq": v * rng.random(n), "i": 0})
                 d = h.groupby(np.arange(n) // 24).agg({"t": "first", "o": "first", "h": "max", "l": "min", "c": "last", "v": "sum", "e": "first", "q": "sum", "n": "sum", "b": "sum", "bq": "sum", "i": "first"})
                 name = "BTC" if c == 0 else f"T{c}"
-                for kind, x in (("1h", h), ("1d", d), ("fundingRate", pd.DataFrame({"t": h.t[::8], "i": 8, "r": .0001}))):
+                for kind, x in (("1h", h), ("1d", d), ("fundingRate", pd.DataFrame({"t": h.t[::8], "i": 8, "r": rates[:, c]}))):
                     with zipfile.ZipFile(f"{folder}/{name}USDT-{kind}-2021-01.zip", "w") as z:
                         z.writestr("a.csv", x.to_csv(index=False))
             files = {c: {k: [f"{folder}/{c}USDT-{k}-2021-01.zip"] for k in ("1h", "1d", "fundingRate")} for c in ["BTC"] + [f"T{c}" for c in range(1, 25)]}
@@ -398,14 +400,18 @@ class PilotScan(unittest.TestCase):
         with tempfile.TemporaryDirectory() as x, tempfile.TemporaryDirectory() as y:
             (a, d), (b, _) = build(x, 0), build(y, 1)
         self.assertAlmostEqual(a["close"][10, 24], d.c.iloc[9])           # row 10 knows the close of day 9
-        self.assertAlmostEqual(a["funding"][10, 3], .0003)
-        for name in ("perp buying", "perp buying not in price", "trade size", "unusual volume", "funding", "funding change", "strength against bitcoin", "own volatility", "largest jump", "age"):
+        self.assertAlmostEqual(a["funding"][10, 3], np.random.default_rng(6).normal(.0001, .0001, (3000, 25))[28:31, 3].sum())
+        for name in ("perp buying", "perp buying not in price", "trade size", "unusual volume", "funding", "funding change", "strength against bitcoin", "own volatility", "largest jump", "correlation with bitcoin", "correlation change", "beta change"):
             for way in range(3):
                 u, v = (nt.weights((name, 7, 3, 0), way, 0, p) for p in (a, b))
-                self.assertGreater(np.abs(u[:cut]).sum(), 0, name)
+                if way != 1:                                             # tenths of 24 coins are too few to trade
+                    self.assertGreater(np.abs(u[:cut]).sum(), 0, name)
                 self.assertTrue(np.allclose(u[:cut + 1], v[:cut + 1]), name)
-        w = nt.weights(("funding", 1, 1, 0), 0, 0, a)
+        same = dict(a, funding=np.ones_like(a["funding"]))
+        self.assertEqual(np.abs(nt.weights(("funding", 1, 1, 0), 0, 0, same)).sum(), 0)   # all equal, so no trade
+        w = nt.weights(("own volatility", 7, 1, 0), 0, 0, a)
         self.assertLessEqual(np.abs(w).sum(axis=1).max(), 1 + 1e-9)
+        self.assertLessEqual(np.abs(w[:, 1:]).max(), nt.MOST_IN_ONE + 1e-9)
 
     def test_follow_no_lookahead(self):
         old = fo.MINUTES, fo.COINS

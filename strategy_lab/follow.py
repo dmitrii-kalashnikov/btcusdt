@@ -7,7 +7,7 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 import pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from neutral import FOLDS, drop, grow, t_weekly
+from neutral import FOLDS, PASS_LUCK, PASS_T, drop, grow, t_weekly
 from pilot_scan import _read
 from sessions import in_session
 
@@ -21,7 +21,8 @@ HOLDS = (3, 12, 48)                                                      # bars
 CELLS = [(k, v, f, h, trend, hedge) for k in range(4) for v in range(2) for f in range(5) for h in range(3) for trend in range(2) for hedge in range(2)]
 FILTERS = ("none", "New York", "London", "Asia", "weekend", "coin volume surge", "bitcoin volume surge", "wild bitcoin", "calm bitcoin")
 EXITS = ((None, None), (1.0, None), (1.0, 2.0), (1.0, 3.0))              # stop in usual moves over the holding time, target in stops
-FEE, SLIP = .00055, {"base": .0005, "stress": .0010}
+FEE, SLIP, BTC_SLIP = .00055, {"base": .0005, "stress": .0010}, {"base": .0002, "stress": .0004}
+TWIN_T, WORTH = 3.0, .3                                                   # a coin alone needs its hedged twin to work; twice the cost over the usual move
 DELAY = {"base": 1, "stress": 5}                                          # whole minutes between the signal bar's close and the fill
 ROUND = 2 * (FEE + SLIP["base"])
 MIN_T, COST_TIMES = 3.0, 2.0
@@ -63,13 +64,19 @@ def bars(c, v, size):
     return c.reshape(n, size)[:, -1], v.reshape(n, size).sum(axis=1)
 
 
+def beta_of(bc, cc):
+    """Beta of the coin to bitcoin over the 500 bars before each bar."""
+    x, y = (pd.Series(np.log(c)).diff() for c in (bc, cc))
+    return (x.rolling(500).cov(y) / x.rolling(500).var()).shift().to_numpy()
+
+
 def raw_signals(kind, level, bc, cc):
     """+1, -1 or 0 at every closed bar. bc, cc: closes of bitcoin and the coin. Uses bars up to and with that one."""
     rb, rc = np.log(bc[1:] / bc[:-1]), np.log(cc[1:] / cc[:-1])
     rb, rc = np.r_[np.nan, rb], np.r_[np.nan, rc]
     before = lambda x: np.r_[np.nan, x[:-1]]
     x, y = pd.Series(rb), pd.Series(rc)
-    beta = before((x.rolling(500).cov(y) / x.rolling(500).var()).to_numpy())
+    beta = beta_of(bc, cc)
     if kind == 0:                                                        # a large bitcoin bar of which the coin has done less than half
         due = beta * rb
         return np.where((np.abs(rb) > level * before(roll(rb, 500, "std"))) & (np.sign(due) * (due - rc) > .5 * np.abs(due)), np.sign(rb), 0)
@@ -105,7 +112,7 @@ def prepared(k, v, f, coin):
     close, cvol = bars(DATA[coin][1], DATA[coin][2], size)
     above = np.sign(bclose / roll(bclose, min(1200, 50 * 1440 // size), "mean") - 1)
     s = np.nan_to_num(raw_signals(k, LEVELS[KINDS[k]][v], bclose, close)).astype(np.int8)
-    return s, close, cvol, bclose, bvol, above
+    return s, close, cvol, bclose, bvol, above, np.clip(np.nan_to_num(beta_of(bclose, close), nan=1.0), 0, 2)
 
 
 def cell_events(i, case="base", extra=False):
@@ -114,7 +121,7 @@ def cell_events(i, case="base", extra=False):
     size, hold, delay = FRAMES[f], HOLDS[h], DELAY[case]
     out = []
     for j, coin in enumerate(COINS):
-        s, close, cvol, bclose, bvol, above = prepared(k, v, f, coin)
+        s, close, cvol, bclose, bvol, above, beta = prepared(k, v, f, coin)
         o, bo = DATA[coin][0], DATA["BTC"][0]
         if trend:
             s = np.where(s == above, s, 0)
@@ -126,13 +133,15 @@ def cell_events(i, case="base", extra=False):
         out_at = (at + 1 + hold) * size + delay
         side = s[at]
         x, b = moved(DATA[coin], fill, out_at), moved(DATA["BTC"], fill, out_at)
-        ret = side * (x - b if hedge else x)
-        row = [fill // 1440, np.full(len(at), j), ret]
+        beta = beta[at] * hedge                                          # bitcoin sold for every unit of the coin
+        ret = side * (x - beta * b)
+        cost = 2 * (FEE + SLIP[case]) + beta * 2 * (FEE + BTC_SLIP[case])
+        row = [fill // 1440, np.full(len(at), j), ret, cost]
         if extra:
             usual = roll(np.diff(np.log(close), prepend=np.nan), 500, "std", 400)[at] * np.sqrt(hold)
             path = (close[at[:, None] + 1 + np.arange(hold)] / o[fill][:, None] - 1)
             if hedge:
-                path = path - (bclose[at[:, None] + 1 + np.arange(hold)] / bo[fill][:, None] - 1)
+                path = path - beta[:, None] * (bclose[at[:, None] + 1 + np.arange(hold)] / bo[fill][:, None] - 1)
             res = [ret]
             for stop, goal in EXITS[1:]:
                 for way in (1, -1):                                       # with the signal, against it
@@ -143,23 +152,37 @@ def cell_events(i, case="base", extra=False):
                     first = np.where(hit.any(axis=1), hit.argmax(axis=1), hold - 1)
                     e = np.minimum((at + 2 + first) * size + delay, MINUTES - 1)
                     y, z = moved(DATA[coin], fill, e), moved(DATA["BTC"], fill, e)
-                    res.append(way * side * (y - z if hedge else y))
+                    res.append(way * side * (y - beta * z))
             when = pd.DatetimeIndex(START + pd.to_timedelta(fill, unit="min"))
             ses = in_session(when.floor("h"))
             wild = roll(np.diff(np.log(bclose), prepend=np.nan), 48, "std") / roll(np.diff(np.log(bclose), prepend=np.nan), 500, "std", 400)
             flags = [np.ones(len(at), bool), ses["New York"], ses["London"], ses["Asia"], ses["weekend"], cvol[at] > 1.5 * roll(cvol, 48, "mean")[at],
                      bvol[at] > 1.5 * roll(bvol, 48, "mean")[at], wild[at] > 1, wild[at] <= 1]
-            row += [np.stack(flags, axis=1), np.stack(res, axis=1)]
+            row += [np.stack(flags, axis=1), np.stack(res, axis=1), beta]
         out.append(row)
     if not out:
-        return [np.zeros(0, int), np.zeros(0, int), np.zeros(0)] + ([np.zeros((0, len(FILTERS)), bool), np.zeros((0, 7))] if extra else [])
+        return [np.zeros(0, int), np.zeros(0, int), np.zeros(0), np.zeros(0)] + ([np.zeros((0, len(FILTERS)), bool), np.zeros((0, 7)), np.zeros(0)] if extra else [])
     return [np.concatenate(z) for z in zip(*out)]
 
 
 def weekly(i):
-    d, j, r = cell_events(i)
+    if not WORTHWHILE[CELLS[i][2], CELLS[i][3]]:
+        return tuple(np.zeros((WEEKS, len(COINS)), t) for t in (np.float32, np.float32, np.int32))
+    d, j, r, c = cell_events(i)
     return (np.bincount(d // 7 * len(COINS) + j, r, WEEKS * len(COINS)).reshape(WEEKS, -1).astype(np.float32),
+            np.bincount(d // 7 * len(COINS) + j, c, WEEKS * len(COINS)).reshape(WEEKS, -1).astype(np.float32),
             np.bincount(d // 7 * len(COINS) + j, minlength=WEEKS * len(COINS)).reshape(WEEKS, -1).astype(np.int32))
+
+
+def worthwhile():
+    """Stage 0, from the size of moves before 2023 only: holding times whose usual move is too small for the cost."""
+    end = int((FOLDS[0] - START) / pd.Timedelta("1min"))
+    out = np.zeros((len(FRAMES), len(HOLDS)), bool)
+    for f, size in enumerate(FRAMES):
+        for h, hold in enumerate(HOLDS):
+            usual = np.median([np.std(np.diff(np.log(DATA[c][1][131040:end][::size * hold]))) for c in COINS])
+            out[f, h] = 2 * ROUND <= WORTH * usual
+    return out
 
 
 def neighbours(i):
@@ -181,7 +204,8 @@ def full(i):
 
 def funnel(sign):
     """The whole search with every week's returns before costs multiplied by sign."""
-    pay = ROUND * (1 + np.array([c[5] for c in CELLS]))                    # a hedge is a second trade
+    hedged = np.array([c[5] for c in CELLS])
+    twin = np.array([CELLS.index((*c[:5], 1)) for c in CELLS])
     counts, chosen_all, series = [], [], np.zeros(DAYS)
     G = SUMS * sign[None, :, None]
     at = [(x - START).days for x in FOLDS] + [DAYS]
@@ -190,14 +214,15 @@ def funnel(sign):
         g, n = G[:, 13:w], NUMS[:, 13:w]                                  # from March 2021
         per_week, num = g.sum(axis=2, dtype=float), n.sum(axis=2)
         total, count = per_week.sum(axis=1), num.sum(axis=1)
-        mean = total / np.maximum(count, 1)
+        mean, pay = total / np.maximum(count, 1), PAID[:, 13:w].sum(axis=(1, 2), dtype=float) / np.maximum(count, 1)
+        t = t_weekly(per_week)
         enough = count >= MIN_N
-        one = enough & (np.abs(t_weekly(per_week)) >= MIN_T) & (np.abs(mean) >= COST_TIMES * pay)
+        one = enough & (np.abs(t) >= MIN_T) & ((hedged == 1) | (np.sign(total) * t[twin] >= TWIN_T)) & (np.abs(mean) >= COST_TIMES * pay)
         two, three, four = [], [], []
         for i in np.flatnonzero(one):
             d = 1 if total[i] > 0 else -1
-            net = d * per_week[i] - pay[i] * num[i]
-            half, coin = len(net) // 2, d * g[i].sum(axis=0, dtype=float) - pay[i] * n[i].sum(axis=0)
+            net = d * per_week[i] - PAID[i, 13:w].sum(axis=1)
+            half, coin = len(net) // 2, d * g[i].sum(axis=0, dtype=float) - PAID[i, 13:w].sum(axis=0)
             if net[:half].sum() <= 0 or net[half:].sum() <= 0 or np.sort(net)[:-BEST_WEEKS].sum() <= 0 or (coin[n[i].sum(axis=0) > 0] > 0).mean() < COIN_SHARE:
                 continue
             two.append(i)
@@ -205,11 +230,11 @@ def funnel(sign):
             if len(votes) < 2 or np.mean(votes) < NEIGHBOURS - 1e-9:
                 continue
             three.append(i)
-            day, _, _, flag, res = full(i)
+            day, _, _, cost, flag, res, _ = full(i)
             m = (day // 7 >= 13) & (day // 7 < w)
             s, mid, best = sign[day[m] // 7], day[m] // 7 < 13 + half, None
             for e in range(len(EXITS)):
-                x = (d * res[m, 0] if e == 0 else res[m, 2 * e - 1 + (d < 0)]) * s - pay[i]
+                x = (d * res[m, 0] if e == 0 else res[m, 2 * e - 1 + (d < 0)]) * s - cost[m]
                 win = x > 0
                 for q in range(len(FILTERS)):
                     on = flag[m, q]
@@ -236,12 +261,11 @@ def funnel(sign):
 
 
 def version(x, sign, case="base"):
-    """Day and net return of every trade of a chosen version. Exposure is one twelfth of equity a coin, halves for coin and hedge."""
+    """Day and net return of every trade of a chosen version, as a share of the equity set aside for that coin. The hedge comes out of the same share."""
     _, i, d, e, q = x
-    day, _, _, flag, res = full(i) if case == "base" else cell_events(i, case, True)
-    hedge = CELLS[i][5]
-    r = (d * res[:, 0] if e == 0 else res[:, 2 * e - 1 + (d < 0)]) * sign[day // 7] - 2 * (FEE + SLIP[case]) * (1 + hedge)
-    return day[flag[:, q]], r[flag[:, q]] / (1 + hedge)
+    day, _, _, cost, flag, res, beta = full(i) if case == "base" else cell_events(i, case, True)
+    r = (d * res[:, 0] if e == 0 else res[:, 2 * e - 1 + (d < 0)]) * sign[day // 7] - cost
+    return day[flag[:, q]], r[flag[:, q]] / (1 + beta[flag[:, q]])
 
 
 def run(seed):
@@ -256,14 +280,17 @@ def load(folder, rates):
 
 
 def main():
-    global SUMS, NUMS
+    global SUMS, PAID, NUMS, WORTHWHILE
     folder, rates, out = sys.argv[1:4]
     if not globals().get("DATA"):
         load(folder, rates)
+    WORTHWHILE = worthwhile()
+    kept = [f"{size} min x {h}" for f, size in enumerate(FRAMES) for q, h in enumerate(HOLDS) if WORTHWHILE[f, q]]
+    print("stage 0 keeps", len(kept), "of", WORTHWHILE.size, "bar and holding pairs:", kept, "| cells", sum(bool(WORTHWHILE[c[2], c[3]]) for c in CELLS), flush=True)
     ctx = multiprocessing.get_context("fork")
     with ProcessPoolExecutor(4, ctx) as ex:
         got = list(ex.map(weekly, range(len(CELLS)), chunksize=12))
-    SUMS, NUMS = (np.stack([g[i] for g in got]) for i in (0, 1))
+    SUMS, PAID, NUMS = (np.stack([g[i] for g in got]) for i in range(3))
     print("trades", int(NUMS.sum()), "| cells", len(CELLS), "| full versions", len(CELLS) * 2 * len(FILTERS) * len(EXITS), flush=True)
     counts, chosen, series = funnel(np.ones(WEEKS))
     total = grow(series)
@@ -281,27 +308,31 @@ def main():
     all_ = pd.DataFrame([{"signal": KINDS[k], "level": LEVELS[KINDS[k]][v], "bar_minutes": FRAMES[f], "hold_bars": HOLDS[h], "with_bitcoin_trend": trend, "hedged": hedge}
                          for k, v, f, h, trend, hedge in CELLS])
     all_["trades"], all_["average_before_costs"], all_["t"] = n, SUMS[:, 13:].sum(axis=(1, 2), dtype=float) / np.maximum(n, 1), t_weekly(SUMS[:, 13:].sum(axis=2, dtype=float))
-    all_["cost"] = ROUND * (1 + all_.hedged)
+    all_["cost"] = PAID[:, 13:].sum(axis=(1, 2), dtype=float) / np.maximum(n, 1)
+    all_ = all_[all_.trades > 0]
     all_.round(6).to_csv(os.path.join(out, "follow_cells.csv"), index=False)
     res, on = [], (FOLDS[0] - START).days
     year = pd.date_range(START, periods=DAYS, freq="D").year.to_numpy()
     at = [(x - START).days for x in FOLDS] + [DAYS]
     for case in SLIP:
-        x = np.zeros(DAYS)
+        x, used = np.zeros(DAYS), 0.0
         for b, z, c in zip(at, at[1:], chosen):
             for v in c:
                 day, r = version(v, np.ones(WEEKS), case)
                 m = (day >= b) & (day < z)
                 x += np.bincount(day[m], r[m], DAYS) / len(COINS) / len(c)
-        res.append({"case": case, "net": grow(x[on:]), "worst_drop": drop(x[on:]), **{str(y): grow(x[year == y]) for y in range(2023, 2027)}})
+                used += m.sum() * HOLDS[CELLS[v[1]][3]] * FRAMES[CELLS[v[1]][2]] / 1440 / len(COINS) / len(c) / (DAYS - on)
+        steady = float(t_weekly(np.add.reduceat(x[on:], np.arange(0, DAYS - on, 7))))
+        res.append({"case": case, "net": grow(x[on:]), "worst_drop": drop(x[on:]), **{str(y): grow(x[year == y]) for y in range(2023, 2027)}, "most_exposure": used, "weekly_t": steady})
     r = pd.DataFrame(res)
     r.round(4).to_csv(os.path.join(out, "follow_results.csv"), index=False)
     print(r.round(3).to_string(index=False))
-    rows = [{"scored_from": FOLDS[f].strftime("%Y-%m"), **all_.iloc[i][["signal", "level", "bar_minutes", "hold_bars", "with_bitcoin_trend", "hedged"]], "direction": "with the signal" if d > 0 else "against it",
+    rows = [{"scored_from": FOLDS[f].strftime("%Y-%m"), **all_.loc[i][["signal", "level", "bar_minutes", "hold_bars", "with_bitcoin_trend", "hedged"]], "direction": "with the signal" if d > 0 else "against it",
              "exit": str(EXITS[e]), "filter": FILTERS[q], "sum_when_chosen": was} for f, c in enumerate(chosen) for was, i, d, e, q in c]
     pd.DataFrame(rows, columns=["scored_from", "signal", "level", "bar_minutes", "hold_bars", "with_bitcoin_trend", "hedged", "direction", "exit", "filter", "sum_when_chosen"]).round(4).to_csv(os.path.join(out, "follow_picks.csv"), index=False)
     print(pd.DataFrame(rows).to_string(index=False) if rows else "nothing chosen")
-    print("PASS" if (r.net > .194).all() and luck < .025 else "FAIL")
+    checks = {"profit": bool((r.net > 0).all()), "beats bills on money in use": bool((r.net > .194 * r.most_exposure).all()), "not luck": luck < PASS_LUCK, "steady": bool(r.weekly_t[0] >= PASS_T)}
+    print("PASS" if all(checks.values()) else "FAIL", checks)
 
 
 if __name__ == "__main__":

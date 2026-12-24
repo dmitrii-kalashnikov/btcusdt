@@ -412,3 +412,7 @@ Diagnosis afterwards, with no threshold changed (`strategy_lab/matrix_diagnosis.
 - 55% of the cells earned less than the round-trip cost.
 
 Results: `strategy_lab/matrix_funnel.csv`, `matrix_results.csv`, `matrix_cells.csv`.
+
+## strategy-lab-neutral-v1 (registered 2026-12-24, before scoring)
+
+Two searches with more information than candles. Part A buys the strongest and shorts the weakest coins by order flow, open interest, positioning, funding and spot, neutral to bitcoin (27,972 versions). Part B trades 11 coins with bitcoin as the indicator on 1-minute to 4-hour bars (34,560 versions). Method, thresholds, luck check, pass mark and the rules of the final test are in `strategy_lab/NEUTRAL_METHOD.md`. The Fable model reviewed method and code, and both were changed before any real result. 218 coins and December 2026 stay closed. 2021-2026 on the other coins are not clean data.

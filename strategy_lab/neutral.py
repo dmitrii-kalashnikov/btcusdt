@@ -24,6 +24,8 @@ FEE, MAKER, BIG = .00055, .0002, 40
 SLIP = {"base": (.0005, .0010), "stress": (.0010, .0020)}               # 40 largest coins, the rest
 FOLDS = [pd.Timestamp(f"{y}-{m:02d}-01", tz="UTC") for y in range(2023, 2027) for m in (1, 7)]
 MIN_DAYS, MIN_COINS = 365, 20
+MOST_IN_ONE, LEAST_A_SIDE = .10, 3                                       # share of equity in one coin; coins needed on each side
+PASS_LUCK, PASS_T = .025, 2.0                                            # two parts share 5%; weekly t of the net profit on new half-years
 MIN_T, COST_TIMES = 3.0, 2.0                                             # stage 1
 BEST_WEEKS, BEST_COINS = 5, 5                                            # stage 2
 NEIGHBOURS = 2 / 3                                                       # stage 3
@@ -103,11 +105,14 @@ def picks(score, allowed, way):
     """+0.5 across the highest scores and -0.5 across the lowest, one row a day."""
     s = np.where(allowed, score, np.nan)
     n = np.isfinite(s).sum(axis=1)
-    rank = np.argsort(np.argsort(np.where(np.isfinite(s), s, np.inf), axis=1, kind="stable"), axis=1, kind="stable")
-    size = np.maximum(n // (10 if way == 1 else 5), 1)[:, None]
-    ok = (np.isfinite(s) & (n >= MIN_COINS)[:, None])
-    high, low = ok & (rank >= n[:, None] - size), ok & (rank < size)
-    return high, low
+    size = np.maximum(n // (10 if way == 1 else 5), 1)
+    line, row, ok = np.sort(np.where(np.isfinite(s), s, np.inf), axis=1), np.arange(len(s)), n >= MIN_COINS
+    out = []
+    for edge, side in ((line[row, np.maximum(n - size, 0)], 1), (line[row, size - 1], -1)):
+        with np.errstate(invalid="ignore"):
+            pick = np.isfinite(s) & (side * (s - np.where(np.isfinite(edge), edge, 0)[:, None]) >= 0) & ok[:, None]
+        out.append(pick & (pick.sum(axis=1) <= 2 * size)[:, None])       # equal scores enter together; too many of them say nothing
+    return out
 
 
 def weights(cell, way, flip, p):
@@ -120,9 +125,9 @@ def weights(cell, way, flip, p):
     if way == 2:                                                         # buy only above the coin's trend, sell only below it
         high, low = high & (p["trend"] > 0), low & (p["trend"] < 0)
     a, b = high.sum(axis=1, keepdims=True), low.sum(axis=1, keepdims=True)
-    w = (.5 * high / np.maximum(a, 1) - .5 * low / np.maximum(b, 1)) * ((a > 0) & (b > 0))
+    w = (.5 * high / np.maximum(a, 1) - .5 * low / np.maximum(b, 1)) * ((a >= LEAST_A_SIDE) & (b >= LEAST_A_SIDE))
     w = np.stack([np.vstack([np.zeros((j, w.shape[1])), w[:len(w) - j]]) for j in range(h)]).mean(axis=0)
-    w[~p["alive"]] = 0.0
+    w = np.where(p["alive"], np.clip(w, -MOST_IN_ONE, MOST_IN_ONE), 0.0)
     w[:, 0] -= (w * p["beta"]).sum(axis=1)                               # column 0 is bitcoin
     return w / np.maximum(np.abs(w).sum(axis=1, keepdims=True), 1.0)
 
@@ -266,7 +271,7 @@ def setup(p):
     WEEK_OF = np.searchsorted(WEEKS, np.arange(len(days)), side="right") - 1
     HALF = np.array([sum(c.encode()) % 2 for c in p["coins"]])
     STATE = states(p)
-    SWITCH = np.abs(np.diff(STATE.astype(float), axis=1, prepend=STATE[:, :1])) * (FEE + SLIP["base"][0])
+    SWITCH = np.abs(np.diff(STATE.astype(float), axis=1, prepend=STATE[:, :1])) * (FEE + SLIP["base"][1])
     at = [int(days.searchsorted(f)) for f in FOLDS] + [len(days)]
     SPANS, NEXT = [(0, b) for b in at[:-1]], list(zip(at, at[1:]))
     with ProcessPoolExecutor(4, multiprocessing.get_context("fork")) as ex:
@@ -324,7 +329,10 @@ def main():
     r = pd.DataFrame(res)
     r.round(4).to_csv(os.path.join(out, "neutral_results.csv"), index=False)
     print(r.round(3).to_string(index=False))
-    checks = {"profit": bool((r.net[:2] > 0).all()), "beats bills": bool((r.net[:2] > r.net.iloc[-1]).all()), "not luck": bool(luck < .05)}
+    steady = float(t_weekly(np.add.reduceat(position(chosen, "base")[0][on], np.arange(0, on.sum(), 7))))
+    bar = r.net.iloc[-1] * r.average_exposure[0]                         # Treasury bills on the money in use
+    print("weekly t of the net profit", round(steady, 2), "| Treasury bills on the money in use", round(bar, 4))
+    checks = {"profit": bool((r.net[:2] > 0).all()), "beats bills on money in use": bool((r.net[:2] > bar).all()), "not luck": luck < PASS_LUCK, "steady": steady >= PASS_T}
     print("PASS" if all(checks.values()) else "FAIL", checks)
 
 

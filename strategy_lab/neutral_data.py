@@ -14,7 +14,7 @@ from pilot_scan import _read
 START, END = pd.Timestamp("2021-01-01", tz="UTC"), pd.Timestamp("2026-12-01", tz="UTC")
 DAYS = pd.date_range(START, END, freq="D", inclusive="left")
 HOURS = pd.date_range(START, END, freq="h", inclusive="left")
-FEE, MAKER, THROUGH = .00055, .0002, .0005
+FEE, MAKER, THROUGH, MISSED = .00055, .0002, .0005, .0005         # MISSED: slippage when the limit order did not fill
 
 
 def stack(files, cols, names):
@@ -73,8 +73,8 @@ def coin_panel(args):
     out["alive"] = (HOURS[a] >= first) & (HOURS[a] <= last)
     low, high = h.l.to_numpy()[a], h.h.to_numpy()[a]
     # a limit order at the 01:00 price fills if the hour trades 0.05% through it, otherwise the order crosses the spread at 02:00
-    out["maker_buy"] = np.where(low < o[a] * (1 - THROUGH), MAKER, o[a + 1] / o[a] - 1 + FEE)
-    out["maker_sell"] = np.where(high > o[a] * (1 + THROUGH), MAKER, 1 - o[a + 1] / o[a] + FEE)
+    out["maker_buy"] = np.where(low < o[a] * (1 - THROUGH), MAKER, o[a + 1] / o[a] - 1 + FEE + MISSED)
+    out["maker_sell"] = np.where(high > o[a] * (1 + THROUGH), MAKER, 1 - o[a + 1] / o[a] + FEE + MISSED)
     return coin, out
 
 
@@ -99,7 +99,7 @@ def main():
     with ProcessPoolExecutor(4) as ex:
         got = dict(ex.map(coin_panel, [(c, dict(files[c]), os.path.join(flow, f"{c}.csv")) for c in coins], chunksize=4))
     p = {k: np.stack([got[c][k] for c in coins], axis=1) for k in got["BTC"]}
-    p["maker_buy"], p["maker_sell"] = (np.where(np.isfinite(p[k]), p[k], FEE) for k in ("maker_buy", "maker_sell"))
+    p["maker_buy"], p["maker_sell"] = (np.where(np.isfinite(p[k]), p[k], FEE + MISSED) for k in ("maker_buy", "maker_sell"))
     p["ret"], p["late"] = (np.nan_to_num(np.where(p["alive"], p[k], 0.0)) for k in ("ret", "late"))
     close = pd.DataFrame(p["close"])
     day = close / close.shift() - 1
