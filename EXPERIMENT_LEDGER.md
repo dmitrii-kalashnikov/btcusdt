@@ -265,3 +265,13 @@ Result (2026-12-24): **FAILED / NOT PROMOTED.** Basket -0.5% in 2022-2023 (timin
 - These prices suggested the P3 lead, so a pass is a candidate for one validation run on 2026, not proof. If none passes, P3 is dropped.
 
 Result (2026-12-24): **0 of 5 PASSED. P3 IS DROPPED.** All five missed the timing level in 2022-2023 (best p 0.069, needed 0.0378). Closest was C, high volatility: +9.5% (p 0.126) then +64.8% (p 0.003). All results: `strategy_lab/filter_results.csv`. 2026 remains unscored; 35 variants tried in total.
+
+## strategy-lab-carry-v1 — REGISTERED BEFORE SCORING
+
+- Long coin, short the same amount of its USDT perpetual, collect funding. BTC, ETH, SOL and an equal mix; `strategy_lab/carry_test.py`.
+- K1: 2/3 of capital in coin, 1/3 collateral, always on. K2: 1/2 and 1/2, always on. K3: as K1, but opened when trailing 7-day funding is above 10% a year and closed below 2%; idle cash earns nothing.
+- Return on all capital. Per side: spot 0.10%, futures 0.055%, slippage 0.03% (stress 0.05% and a one-hour delay). Rebalance when collateral/short leaves 0.20-0.70 (K1, K3) or 0.50-2.00 (K2). Liquidation at 2%, checked on hourly highs, loses all collateral.
+- Compared with 3-month US Treasury bills: 0.04, 2.09, 5.28, 5.18, 4.21% for 2021-2025 (FRED RIFLGFCM03NA).
+- Pass, for the equal mix, in 2021-2023 and 2024-2025, base and stress: beats cash; p < 0.036 that it does not (sqrt(0.05/38)); no losing calendar year; worst drop under 10%; no liquidation on any coin.
+- Seen beforehand: yearly funding totals per coin for 2021-2025 (gross, on futures size). No net result was seen. 2026 not scored.
+- Not modelled: exchange failure, stablecoin losing its peg, forced deleveraging.

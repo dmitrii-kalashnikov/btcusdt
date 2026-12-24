@@ -5,6 +5,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import pilot_scan as p
 import signal_scan as ss
 import flush_filters as ff
+import carry_test as ct
 from coin_compare import timing_p
 
 
@@ -74,6 +75,24 @@ class PilotScan(unittest.TestCase):
         rng = np.random.default_rng(4)
         ps = [timing_p(pd.Series(rng.integers(0, 2, 4000) * 1.0), ret) for _ in range(200)]
         self.assertAlmostEqual(np.mean(ps), .5, delta=.1)
+
+    def test_carry(self):
+        n, flat = 10, np.full(10, 100.0)
+        rate = np.zeros(n)
+        rate[5] = .001
+        kw = dict(share=.5, low=.5, high=2.0, slip=0.0, delay=0)
+        eq, inf = ct.carry(flat, flat, flat, rate, np.ones(n, bool), **kw)
+        cost = .5 * (ct.SPOT_FEE + ct.PERP_FEE)
+        self.assertAlmostEqual(eq[4], 1 - cost)
+        self.assertAlmostEqual(eq[-1], 1 - cost + .5 * .001)
+        path = 100 * np.linspace(1, 1.2, n)             # same move on both legs cancels out
+        eq, inf = ct.carry(path, path, path, np.zeros(n), np.ones(n, bool), **kw)
+        self.assertAlmostEqual(eq[-1], 1 - cost)
+        spike = flat.copy()
+        spike[6] = 300
+        eq, inf = ct.carry(flat, flat, spike, np.zeros(n), np.ones(n, bool), **kw)
+        self.assertEqual(inf["liquidations"], 1)
+        self.assertLess(eq[-1], .51)
 
 
 if __name__ == "__main__":
