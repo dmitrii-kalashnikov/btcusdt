@@ -131,7 +131,7 @@ def main():
         for case in ss.CASES:
             net, pos = (pd.DataFrame({c: s[name, case][col] for c, _, s, _ in res}).reindex(idx).fillna(0.0) for col in ("net", "pos"))
             for group, cs in {"32 coins": COINS, "BTC ETH SOL": ss.COINS}.items():
-                tr = pd.concat([t[name, case] for c, _, _, t in res if c in cs])
+                tr = pd.concat([t[name, case] for c, _, _, t in res if c in cs and len(t[name, case])])
                 port = pd.DataFrame({"net": net[cs].mean(axis=1), "gross": 0.0, "pos": 1.0})
                 for label, (a, z) in SPANS.items():
                     s, e = p.score(port, (a, z)), btc.loc[a:z]

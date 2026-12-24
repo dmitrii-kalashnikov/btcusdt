@@ -309,3 +309,5 @@ Result (2026-12-24): **FAILED / NOT PROMOTED.** 15-coin basket, base: -28.2% in 
 - Exit on an hourly close beyond stop or target, or after 30 days. Strong signal: volume above 1.5 times its 20-bar average and ADX(14) above 25 on the entry bar.
 - 32 coins from strategy-lab-coins-v1, equal capital, 1x. Costs and stress as in strategy-lab-signals-v1. 2021-2023 and 2024-2025; 2026 not scored.
 - Pass for the 32-coin basket, both periods, base and stress: net profit; beats Treasury bills; higher return per unit of worst drop than BTC; at least 100 trades; timing p below 0.0330 (sqrt(0.05/46), counting all 46 variants).
+
+Result (2026-12-24): **0 of 4 PASSED / NOT PROMOTED.** Closest of all 46 variants so far was E1 (wave 3, no filter), base: +21.4% in 2021-2023 (754 trades, timing p 0.192) and +31.3% in 2024-2025 (544 trades, p 0.145). It beat Treasury bills in both periods and under stress, but failed the timing level and returned less per unit of drop than BTC in 2024-2025. The strong-signal filter made E1 worse: net per trade fell from +1.1% to -1.6%, and from +2.0% to +0.6%. E2 lost money in both periods. Results: `strategy_lab/elliott_results.csv`.
