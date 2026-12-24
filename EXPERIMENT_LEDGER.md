@@ -322,3 +322,16 @@ Result (2026-12-24): **0 of 4 PASSED / NOT PROMOTED.** Closest of all 46 variant
 - Pass for 32 coins, both periods, base and stress: net profit; beats Treasury bills; higher return per unit of worst drop than BTC; at least 100 trades; timing p below 0.0316 (sqrt(0.05/50), counting all 50 variants).
 
 Result (2026-12-24): **0 of 4 PASSED / NOT PROMOTED.** 32 coins, base, 2021-2023 then 2024-2025: T1 -5.5% and -55.4%; T1 strong only -25.4% and +606.7%; T2 -59.3% and +14.6%; T2 strong only -49.7% and +376.3%. Worst drops were 52% to 88%. No timing p was below 0.07 on 32 coins. The filter helped in 2024-2025 for both systems, and in 2021-2023 only for T2. The large 2024-2025 gains rest on 73 and 50 trades. One equity curve was rebuilt independently from its positions and matched. Results: `strategy_lab/turtle_results.csv`. 50 variants tried in total, none passed.
+
+## strategy-lab-grid-v1 — REGISTERED BEFORE SCORING
+
+- Dmitrii asked for long and short, several risk-to-reward ratios and filters, ranked by total profit. Code: `strategy_lab/grid.py`. The full grid is 720 versions and is fixed here:
+  - 6 entries on 4-hour closes: Elliott wave 3, wave 5, 20-day breakout, 55-day breakout, RSI(14) reversal at 30/70, squeeze breakout.
+  - 3 directions: long only, short only, both.
+  - Stop at 2 or 5 ATR(14); target at 1, 2, 3 or 5 times the stop. Exit on an hourly close beyond either, or after 30 days.
+  - 5 filters: none; coin on the right side of its 50-day average; strong signal (volume and ADX as before); ATR above its 90-day median; bitcoin on the right side of its 50-day average.
+- 32 coins. Each trade risks 1% of equity, at most 25% of equity per trade and 1x in total. Costs and stress as in strategy-lab-signals-v1.
+- Walk-forward: choose by total net profit on 2021-2022 and score 2023; choose on 2021-2023 and score 2024; choose on 2021-2024 and score 2025. At least 100 trades in the years used to choose. Two portfolios: the single best version, and the five best in equal parts.
+- Luck: the whole search, selection included, is repeated 2,000 times with all positions slid to another start time.
+- Pass, on 2023-2025, base and stress: net profit; beats Treasury bills; the shuffled search does as well less than 1% of the time (stricter than 5% because of the 50 earlier versions on the same years). Total profit is reported first, with the worst drop and holding BTC beside it.
+- 2026 not scored. Wave rules are unchanged, except that the trend condition is now one of the filters.

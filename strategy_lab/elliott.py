@@ -52,7 +52,7 @@ def swings(h, l, c, atr):
     return out
 
 
-def setups(b, wave):
+def setups(b, wave, with_trend=True):
     """[(bar, side, stop, target, strong)] decided at the close of that 4-hour bar."""
     atr, gap, strong = indicators(b)
     h, l, c = b.h.to_numpy(), b.l.to_numpy(), b.c.to_numpy()
@@ -62,7 +62,7 @@ def setups(b, wave):
         for i in range(TREND, len(c)):
             while n < len(sw) and sw[n][0] <= i:
                 n += 1
-            if n < (3 if wave == 3 else 5) or sw[n - 1][2] != -side or side * gap[i] <= 0:
+            if n < (3 if wave == 3 else 5) or sw[n - 1][2] != -side or (with_trend and side * gap[i] <= 0):
                 continue
             q = [side * s[1] for s in sw[max(0, n - 5):n]]
             x = side * c[i]

@@ -10,6 +10,7 @@ import strong_weak as sw
 import pilot_model as pm
 import elliott as ew
 import turtle_rules as tt
+import grid as gr
 from coin_compare import timing_p
 
 
@@ -223,6 +224,44 @@ class PilotScan(unittest.TestCase):
         self.assertAlmostEqual(steps[-1], 4 * steps[0], places=6)
         first_flat = np.flatnonzero((qty[1:] == 0) & (qty[:-1] > 0))[0] + 1
         self.assertEqual(first_flat, 110 * 24 + 1)       # seen on one close, sold at the next open
+
+    def test_grid(self):
+        n, cut = 12000, 9000
+        k, _ = frame(n)
+        k["v"] = np.exp(np.random.default_rng(9).normal(0, 1, n))
+        k2 = k.copy()
+        k2.iloc[cut:] *= np.linspace(1, 2, n - cut)[:, None]
+        gap = lambda x: (lambda b: b.c - b.c.rolling(300).mean())(p.bars(x, "4h"))
+        a, b = gr.coin_trades(k, gap(k)), gr.coin_trades(k2, gap(k2))
+        coins, gr.COINS = gr.COINS, ["X"]
+        try:
+            held = (k.o.shift(-1) / k.o - 1).fillna(0.0).to_numpy()[:, None]
+            for cfg in gr.GRID:
+                wa, sa = gr.exposure({"X": a}, cfg, n)
+                wb, _ = gr.exposure({"X": b}, cfg, n)
+                np.testing.assert_array_equal(wa[:cut], wb[:cut], err_msg=str(cfg))
+                self.assertLessEqual(np.abs(wa).max(), gr.MAX_TRADE + 1e-6)
+                if cfg[1] != "both":
+                    self.assertTrue((wa * gr.SIDES[cfg[1]][0] >= 0).all())
+            self.assertTrue(all(a[e] for e in gr.ENTRIES))
+            W = np.zeros((n, 1), np.float32)
+            W[100:200] = .2
+            net, H, _ = gr.net_returns(W, held, slip=.0003, delay=0)
+            self.assertEqual((np.flatnonzero(H)[0], np.flatnonzero(H)[-1]), (101, 200))
+            want = .2 * held[101:201].sum() - .4 * (gr.ss.FEE + .0003)
+            self.assertAlmostEqual(net.sum(), want, places=6)
+        finally:
+            gr.COINS = coins
+
+    def test_grid_picks_use_earlier_years_only(self):
+        rng = np.random.default_rng(3)
+        profit, trades = rng.normal(size=(50, 5)), np.full((50, 5), 200)
+        later = profit.copy()
+        later[:, 2:] = rng.normal(size=(50, 3))
+        np.testing.assert_array_equal(gr.pick(profit, trades, [2021, 2022]), gr.pick(later, trades, [2021, 2022]))
+        self.assertEqual(gr.pick(profit, trades, [2021, 2022])[0], profit[:, :2].sum(axis=1).argmax())
+        trades[profit[:, :2].sum(axis=1).argmax()] = 10
+        self.assertNotEqual(gr.pick(profit, trades, [2021, 2022])[0], profit[:, :2].sum(axis=1).argmax())
 
 
 if __name__ == "__main__":
