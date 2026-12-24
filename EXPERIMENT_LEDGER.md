@@ -275,3 +275,5 @@ Result (2026-12-24): **0 of 5 PASSED. P3 IS DROPPED.** All five missed the timin
 - Pass, for the equal mix, in 2021-2023 and 2024-2025, base and stress: beats cash; p < 0.036 that it does not (sqrt(0.05/38)); no losing calendar year; worst drop under 10%; no liquidation on any coin.
 - Seen beforehand: yearly funding totals per coin for 2021-2025 (gross, on futures size). No net result was seen. 2026 not scored.
 - Not modelled: exchange failure, stablecoin losing its peg, forced deleveraging.
+
+Result on Binance data (2026-12-24): **0 of 3 PASSED / NOT PROMOTED.** Equal mix, base, per year in 2021-2023 then 2024-2025, against cash at 2.5% and 4.8%: K1 -1.1% and +5.9%; K2 +4.3% and +4.4%; K3 +7.9% and +4.3%. All three lost money in 2022 and earned less than cash in 2025. K1 was liquidated on SOL three times and on BTC once. The BTC event (2021-07-26) was a last-price spike; exchanges liquidate on mark price, so it is probably overstated and K1 fails without it. Bybit data not yet available here. Results: `strategy_lab/carry_results.csv`, `carry_yearly.csv`.

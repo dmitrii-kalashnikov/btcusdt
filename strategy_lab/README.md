@@ -18,3 +18,5 @@ Data: official Binance archives (`BTCUSDT-1h` klines and `BTCUSDT-fundingRate`, 
 `signal_scan.py` tests 12 positioning, lead-lag and order-flow signals on BTC, ETH and SOL. `flush_replication.py` repeats the closest one on 12 other coins. Neither passed.
 
 `flush_filters.py` tests five entry filters on that signal across 15 coins. None passed, so the signal is dropped.
+
+`carry_test.py` tests holding the coin and shorting its perpetual to collect funding, on all capital and against Treasury bills. No variant passed.

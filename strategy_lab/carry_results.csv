@@ -1,0 +1,49 @@
+variant,case,coin,period,net_total,net_per_year,cash_per_year,max_drawdown,p_not_better_than_cash,liquidations,rebalances,cost,funding,on
+"K1 always on, 3x short",base,BTC,select,0.09954,0.03214,0.02501,-0.18586,0.354,1.0,55.0,0.01823,0.46911,1.0
+"K1 always on, 3x short",base,BTC,check,0.12749,0.06175,0.04807,-0.00166,0.0525,1.0,55.0,0.01823,0.46911,1.0
+"K1 always on, 3x short",base,ETH,select,0.35742,0.10723,0.02501,-0.01892,0.0005,0.0,94.0,0.03329,0.57141,1.0
+"K1 always on, 3x short",base,ETH,check,0.12672,0.06139,0.04807,-0.00198,0.076,0.0,94.0,0.03329,0.57141,1.0
+"K1 always on, 3x short",base,SOL,select,-0.55196,-0.23481,0.02501,-0.57925,0.9515,3.0,206.0,0.0399,0.0155,1.0
+"K1 always on, 3x short",base,SOL,check,0.09337,0.04558,0.04807,-0.01669,0.5905,3.0,206.0,0.0399,0.0155,1.0
+"K1 always on, 3x short",base,MIX,select,-0.03167,-0.01067,0.02501,-0.13207,0.7055,,,,,
+"K1 always on, 3x short",base,MIX,check,0.12187,0.0591,0.04807,-0.00339,0.136,,,,,
+"K1 always on, 3x short",stress,BTC,select,0.03446,0.01136,0.02501,-0.23115,0.485,1.0,89.0,0.02038,0.44814,1.0
+"K1 always on, 3x short",stress,BTC,check,0.12391,0.06006,0.04807,-0.00172,0.096,1.0,89.0,0.02038,0.44814,1.0
+"K1 always on, 3x short",stress,ETH,select,0.36216,0.10852,0.02501,-0.01674,0.0005,0.0,161.0,0.04156,0.57868,1.0
+"K1 always on, 3x short",stress,ETH,check,0.1233,0.05978,0.04807,-0.00159,0.106,0.0,161.0,0.04156,0.57868,1.0
+"K1 always on, 3x short",stress,SOL,select,-0.49554,-0.20395,0.02501,-0.51919,0.9525,2.0,346.0,0.05524,0.01427,1.0
+"K1 always on, 3x short",stress,SOL,check,0.0912,0.04454,0.04807,-0.01697,0.623,2.0,346.0,0.05524,0.01427,1.0
+"K1 always on, 3x short",stress,MIX,select,-0.03297,-0.01111,0.02501,-0.14327,0.7185,,,,,
+"K1 always on, 3x short",stress,MIX,check,0.11794,0.05724,0.04807,-0.00366,0.1835,,,,,
+"K2 always on, 1x short",base,BTC,select,0.24012,0.07437,0.02501,-0.00998,0.0,0.0,13.0,0.00671,0.36638,1.0
+"K2 always on, 1x short",base,BTC,check,0.09403,0.04589,0.04807,-0.00126,0.653,0.0,13.0,0.00671,0.36638,1.0
+"K2 always on, 1x short",base,ETH,select,0.27032,0.08302,0.02501,-0.01366,0.002,0.0,21.0,0.0107,0.40877,1.0
+"K2 always on, 1x short",base,ETH,check,0.09597,0.04682,0.04807,-0.00109,0.5905,0.0,21.0,0.0107,0.40877,1.0
+"K2 always on, 1x short",base,SOL,select,-0.1022,-0.0353,0.02501,-0.28933,0.7725,0.0,55.0,0.02224,0.04811,1.0
+"K2 always on, 1x short",base,SOL,check,0.07417,0.03637,0.04807,-0.01286,0.862,0.0,55.0,0.02224,0.04811,1.0
+"K2 always on, 1x short",base,MIX,select,0.13608,0.04345,0.02501,-0.09459,0.229,,,,,
+"K2 always on, 1x short",base,MIX,check,0.08952,0.04374,0.04807,-0.00384,0.7225,,,,,
+"K2 always on, 1x short",stress,BTC,select,0.23358,0.07248,0.02501,-0.01174,0.0,0.0,22.0,0.00799,0.36328,1.0
+"K2 always on, 1x short",stress,BTC,check,0.09657,0.04711,0.04807,-0.00172,0.586,0.0,22.0,0.00799,0.36328,1.0
+"K2 always on, 1x short",stress,ETH,select,0.26525,0.08158,0.02501,-0.01414,0.002,0.0,50.0,0.01734,0.40016,1.0
+"K2 always on, 1x short",stress,ETH,check,0.0899,0.04392,0.04807,-0.00112,0.7415,0.0,50.0,0.01734,0.40016,1.0
+"K2 always on, 1x short",stress,SOL,select,-0.09324,-0.0321,0.02501,-0.29517,0.7335,0.0,92.0,0.02719,0.05652,1.0
+"K2 always on, 1x short",stress,SOL,check,0.07423,0.0364,0.04807,-0.01285,0.859,0.0,92.0,0.02719,0.05652,1.0
+"K2 always on, 1x short",stress,MIX,select,0.1352,0.04318,0.02501,-0.09825,0.2315,,,,,
+"K2 always on, 1x short",stress,MIX,check,0.08815,0.04308,0.04807,-0.00378,0.747,,,,,
+"K3 only when funding is high, 3x short",base,BTC,select,0.25226,0.07787,0.02501,-0.01475,0.005,0.0,27.0,0.04379,0.41111,0.54436
+"K3 only when funding is high, 3x short",base,BTC,check,0.09416,0.04596,0.04807,-0.00373,0.609,0.0,27.0,0.04379,0.41111,0.54436
+"K3 only when funding is high, 3x short",base,ETH,select,0.29904,0.09112,0.02501,-0.01863,0.002,0.0,45.0,0.04839,0.46159,0.5241
+"K3 only when funding is high, 3x short",base,ETH,check,0.08803,0.04303,0.04807,-0.00398,0.703,0.0,45.0,0.04839,0.46159,0.5241
+"K3 only when funding is high, 3x short",base,SOL,select,0.22035,0.06863,0.02501,-0.11008,0.0595,0.0,113.0,0.08509,0.43018,0.47298
+"K3 only when funding is high, 3x short",base,SOL,check,0.08068,0.0395,0.04807,-0.00376,0.7605,0.0,113.0,0.08509,0.43018,0.47298
+"K3 only when funding is high, 3x short",base,MIX,select,0.25722,0.07929,0.02501,-0.03833,0.0095,,,,,
+"K3 only when funding is high, 3x short",base,MIX,check,0.08769,0.04286,0.04807,-0.00254,0.701,,,,,
+"K3 only when funding is high, 3x short",stress,BTC,select,0.24221,0.07498,0.02501,-0.01537,0.0055,0.0,54.0,0.05323,0.40753,0.54436
+"K3 only when funding is high, 3x short",stress,BTC,check,0.09285,0.04533,0.04807,-0.0044,0.6255,0.0,54.0,0.05323,0.40753,0.54436
+"K3 only when funding is high, 3x short",stress,ETH,select,0.29863,0.09101,0.02501,-0.01846,0.002,0.0,77.0,0.05725,0.46898,0.5241
+"K3 only when funding is high, 3x short",stress,ETH,check,0.08696,0.04252,0.04807,-0.00481,0.712,0.0,77.0,0.05725,0.46898,0.5241
+"K3 only when funding is high, 3x short",stress,SOL,select,0.2283,0.07095,0.02501,-0.1143,0.03,0.0,185.0,0.10244,0.42761,0.47298
+"K3 only when funding is high, 3x short",stress,SOL,check,0.0794,0.03889,0.04807,-0.00426,0.7765,0.0,185.0,0.10244,0.42761,0.47298
+"K3 only when funding is high, 3x short",stress,MIX,select,0.25638,0.07905,0.02501,-0.04005,0.008,,,,,
+"K3 only when funding is high, 3x short",stress,MIX,check,0.08644,0.04226,0.04807,-0.00289,0.7145,,,,,
