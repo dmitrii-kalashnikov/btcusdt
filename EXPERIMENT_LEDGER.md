@@ -247,3 +247,10 @@ Status: **COMPLETED / NOT PROMOTED** (2026-12-24)
 - Base costs: 0.055% taker fee (Bybit, the dearer of Bybit and Binance) + 0.03% slippage per side + funding. Stress: 0.05% slippage and a one-hour delay.
 - Pass: net profit in both periods on at least 2 of 3 coins in base and in stress, and three-coin timing better than random entry at p < 0.05 in both periods.
 - 2024-2025 prices have been used by two earlier scans, so a pass here is a candidate, not proof.
+
+Result (2026-12-24): **0 of 12 PASSED / NOT PROMOTED.** Closest was P3, buying after forced selling: net positive on 3 of 3 coins in both periods, 2 of 3 under stress, but timing p 0.20 in both periods. P4 (p 0.008) and L3 (p 0.014) each looked good in one period only. All results: `strategy_lab/signal_results.csv`, `signal_summary.csv`.
+
+## strategy-lab-flush-v1 — REGISTERED BEFORE SCORING
+
+- P3 unchanged, on the 12 next-largest coins by January 2021 volume, none of which P3 has been scored on. 2022-2023 and 2024-2025; 2026 not scored. Same costs.
+- Pass: equal-weight basket net positive in both periods in base and stress, and basket timing p < 0.05 in both periods.

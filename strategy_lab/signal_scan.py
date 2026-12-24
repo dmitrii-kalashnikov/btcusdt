@@ -34,7 +34,7 @@ def held_for(long, short, hours):
     return s.ffill(limit=hours - 1).fillna(0.0)
 
 
-def load_position(d, coin, index):
+def load_position(d, coin, index, premium=True):
     """Metrics known five minutes before each hourly bar closes; stale after two hours."""
     m = pd.concat([p._read(f) for f in sorted(glob.glob(f"{d}/met/{coin}USDT-metrics-*.zip"))])
     m.index = pd.to_datetime(m.create_time, utc=True) + pd.Timedelta("5min")
@@ -42,11 +42,14 @@ def load_position(d, coin, index):
     m = m[~m.index.duplicated()].iloc[:, 2:].astype(float).replace(0, np.nan)
     m = m.reindex(index + pd.Timedelta("1h"), method="ffill", tolerance=pd.Timedelta("2h"))
     m.index = index
+    out = pd.DataFrame({"oi": m.sum_open_interest, "crowd": m.count_long_short_ratio,
+                        "top": m.sum_toptrader_long_short_ratio, "prem": np.nan})
+    if not premium:
+        return out
     q = pd.concat([p._read(f).iloc[:, [0, 4]].set_axis(["t", "c"], axis=1)
                    for f in sorted(glob.glob(f"{d}/prem/{coin}USDT-1h-*.zip"))])
     prem = pd.Series(q.c.to_numpy(float), pd.to_datetime(q.t, unit="ms", utc=True))
-    return pd.DataFrame({"oi": m.sum_open_interest, "crowd": m.count_long_short_ratio,
-                         "top": m.sum_toptrader_long_short_ratio, "prem": prem.reindex(index)})
+    return out.assign(prem=prem.reindex(index))
 
 
 def signals(k, lead, x):

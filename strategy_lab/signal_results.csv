@@ -1,0 +1,145 @@
+signal,coin,case,period,start,trades,in_market,gross_total,net_total,net_per_year,max_drawdown,sharpe,p_mean_le_0,gross_bp_per_trade
+"P1 fade futures premium, 72h",BTC,base,select,2021,73,0.3026,0.7101,0.6148,0.1732,-0.5608,0.643,0.146,100.544
+"P1 fade futures premium, 72h",BTC,base,check,2024,44,0.3056,-0.0326,-0.0768,-0.0391,-0.4121,-0.0319,0.507,9.6259
+"P1 fade futures premium, 72h",BTC,stress,select,2021,73,0.3026,0.68,0.5374,0.1541,-0.5478,0.595,0.145,98.0044
+"P1 fade futures premium, 72h",BTC,stress,check,2024,44,0.3056,-0.0476,-0.107,-0.0549,-0.4075,-0.0957,0.545,6.0506
+"P2 fade crowded build-up, 72h",BTC,base,select,2022-01-01,53,0.264,-0.4773,-0.5107,-0.3005,-0.6161,-1.0778,0.911,-106.5981
+"P2 fade crowded build-up, 72h",BTC,base,check,2024,64,0.2787,-0.1633,-0.2272,-0.1208,-0.3335,-0.4228,0.717,-18.0654
+"P2 fade crowded build-up, 72h",BTC,stress,select,2022-01-01,53,0.264,-0.4279,-0.4758,-0.276,-0.5805,-0.9375,0.872,-89.7986
+"P2 fade crowded build-up, 72h",BTC,stress,check,2024,64,0.2786,-0.1451,-0.2302,-0.1224,-0.3648,-0.4269,0.721,-14.6183
+"P3 buy forced-selling flush, 72h",BTC,base,select,2022-01-01,38,0.1899,0.1526,0.0654,0.0322,-0.3137,0.2521,0.403,56.0335
+"P3 buy forced-selling flush, 72h",BTC,base,check,2024,43,0.2207,0.5561,0.4043,0.1848,-0.2721,0.8435,0.062,117.6114
+"P3 buy forced-selling flush, 72h",BTC,stress,select,2022-01-01,38,0.1899,0.1635,0.0592,0.0292,-0.2756,0.241,0.398,58.6517
+"P3 buy forced-selling flush, 72h",BTC,stress,check,2024,43,0.2207,0.6336,0.4493,0.2036,-0.2614,0.9347,0.055,128.5935
+"P4 fade retail accounts, 72h",BTC,base,select,2022-01-01,48,0.3364,1.8702,1.6387,0.6244,-0.2356,1.5662,0.006,243.2932
+"P4 fade retail accounts, 72h",BTC,base,check,2024,45,0.3033,-0.2189,-0.2631,-0.1414,-0.4521,-0.4551,0.753,-37.8489
+"P4 fade retail accounts, 72h",BTC,stress,select,2022-01-01,48,0.3363,1.4567,1.2158,0.4885,-0.2689,1.3144,0.018,210.7261
+"P4 fade retail accounts, 72h",BTC,stress,check,2024,45,0.3033,-0.1803,-0.2403,-0.1282,-0.4336,-0.4002,0.732,-27.1658
+"P5 follow top traders, 72h",BTC,base,select,2022-01-01,24,0.1934,-0.0965,-0.1454,-0.0755,-0.2998,-0.2369,0.617,-23.0576
+"P5 follow top traders, 72h",BTC,base,check,2024,44,0.3413,-0.2285,-0.3062,-0.1668,-0.4455,-0.4857,0.751,-38.1692
+"P5 follow top traders, 72h",BTC,stress,select,2022-01-01,24,0.1934,-0.0632,-0.1223,-0.0631,-0.2722,-0.184,0.591,-8.0608
+"P5 follow top traders, 72h",BTC,stress,check,2024,44,0.3412,-0.142,-0.2404,-0.1283,-0.4222,-0.3319,0.688,-14.1984
+"L1 catch up with leader, 1h move, 4h",BTC,base,select,2021,228,0.0359,0.468,-0.0035,-0.0012,-0.2601,0.0819,0.463,19.3156
+"L1 catch up with leader, 1h move, 4h",BTC,base,check,2024,152,0.0349,-0.089,-0.2982,-0.162,-0.3217,-1.5024,0.99,-5.122
+"L1 catch up with leader, 1h move, 4h",BTC,stress,select,2021,228,0.0359,0.1906,-0.2623,-0.0964,-0.3343,-0.6646,0.909,9.8456
+"L1 catch up with leader, 1h move, 4h",BTC,stress,check,2024,152,0.0349,-0.0878,-0.3388,-0.1866,-0.3485,-2.1448,1.0,-5.1306
+"L2 catch up with leader, 24h move, 24h",BTC,base,select,2021,355,0.4892,-0.6595,-0.8217,-0.4372,-0.8658,-0.9708,0.972,-20.9077
+"L2 catch up with leader, 24h move, 24h",BTC,base,check,2024,226,0.4686,-0.0589,-0.3534,-0.1956,-0.4832,-0.4777,0.815,3.1435
+"L2 catch up with leader, 24h move, 24h",BTC,stress,select,2021,355,0.4892,-0.62,-0.8275,-0.4434,-0.875,-0.9431,0.965,-17.658
+"L2 catch up with leader, 24h move, 24h",BTC,stress,check,2024,226,0.4686,-0.0852,-0.4254,-0.2417,-0.5682,-0.612,0.873,1.9386
+"L3 follow leader's 1h move, 4h",BTC,base,select,2021,400,0.0635,0.6934,-0.1418,-0.0497,-0.4136,-0.1022,0.579,15.7413
+"L3 follow leader's 1h move, 4h",BTC,base,check,2024,276,0.0634,0.1619,-0.2737,-0.1476,-0.3776,-1.0163,0.945,6.6776
+"L3 follow leader's 1h move, 4h",BTC,stress,select,2021,400,0.0635,0.2154,-0.4766,-0.1941,-0.5371,-1.0205,0.976,7.0632
+"L3 follow leader's 1h move, 4h",BTC,stress,check,2024,276,0.0634,-0.0011,-0.4416,-0.2524,-0.4516,-2.0138,0.999,1.02
+"F1 follow 24h buying pressure, 24h",BTC,base,select,2021,151,0.1978,1.238,0.7326,0.2011,-0.4146,0.7698,0.071,63.5115
+"F1 follow 24h buying pressure, 24h",BTC,base,check,2024,111,0.2214,0.5122,0.2454,0.1158,-0.296,0.5874,0.153,42.2726
+"F1 follow 24h buying pressure, 24h",BTC,stress,select,2021,151,0.1978,1.1056,0.536,0.1538,-0.4109,0.6301,0.113,59.3947
+"F1 follow 24h buying pressure, 24h",BTC,stress,check,2024,111,0.2214,0.548,0.2192,0.104,-0.2523,0.5379,0.166,44.2595
+"F2 fade 24h buying pressure, 24h",BTC,base,select,2021,151,0.1978,-0.6715,-0.7462,-0.3668,-0.8244,-1.4255,0.995,-63.5115
+"F2 fade 24h buying pressure, 24h",BTC,base,check,2024,111,0.2214,-0.4084,-0.5075,-0.2979,-0.5234,-1.4158,0.996,-42.2726
+"F2 fade 24h buying pressure, 24h",BTC,stress,select,2021,151,0.1978,-0.65,-0.7457,-0.3664,-0.8204,-1.3957,0.994,-59.3947
+"F2 fade 24h buying pressure, 24h",BTC,stress,check,2024,111,0.2214,-0.4205,-0.5385,-0.3203,-0.5609,-1.5296,0.999,-44.2595
+"F3 absorbed pressure, 24h",BTC,base,select,2021,5,0.0051,-0.0241,-0.0322,-0.0108,-0.1228,-0.246,0.681,-39.8263
+"F3 absorbed pressure, 24h",BTC,base,check,2024,8,0.0121,-0.0296,-0.0432,-0.0218,-0.069,-0.5856,0.844,-36.4942
+"F3 absorbed pressure, 24h",BTC,stress,select,2021,5,0.0051,-0.0269,-0.0367,-0.0124,-0.127,-0.2898,0.683,-45.6147
+"F3 absorbed pressure, 24h",BTC,stress,check,2024,8,0.0121,-0.0482,-0.0644,-0.0327,-0.0814,-0.9374,0.947,-60.5768
+"F4 follow 1h buying burst, 4h",BTC,base,select,2021,81,0.0124,0.0212,-0.1084,-0.0375,-0.1236,-0.7062,0.894,3.0729
+"F4 follow 1h buying burst, 4h",BTC,base,check,2024,63,0.0145,-0.0945,-0.1866,-0.098,-0.187,-2.1137,1.0,-15.4907
+"F4 follow 1h buying burst, 4h",BTC,stress,select,2021,81,0.0124,0.1192,-0.0553,-0.0188,-0.126,-0.3151,0.744,14.3722
+"F4 follow 1h buying burst, 4h",BTC,stress,check,2024,63,0.0145,-0.0794,-0.1939,-0.102,-0.1942,-2.1653,1.0,-12.8475
+"P1 fade futures premium, 72h",ETH,base,select,2021,73,0.3099,0.9337,0.9174,0.2423,-0.4799,0.6816,0.087,144.4218
+"P1 fade futures premium, 72h",ETH,base,check,2024,48,0.3205,0.0324,-0.0247,-0.0124,-0.4835,0.1666,0.436,43.801
+"P1 fade futures premium, 72h",ETH,stress,select,2021,73,0.3099,1.2228,1.1402,0.2887,-0.4763,0.7527,0.07,163.1381
+"P1 fade futures premium, 72h",ETH,stress,check,2024,48,0.3205,0.0068,-0.067,-0.0341,-0.4653,0.1122,0.456,38.8651
+"P2 fade crowded build-up, 72h",ETH,base,select,2022-01-01,58,0.3118,-0.5365,-0.5646,-0.3401,-0.6251,-0.8818,0.916,-101.7713
+"P2 fade crowded build-up, 72h",ETH,base,check,2024,67,0.2582,-0.1744,-0.2416,-0.129,-0.4954,-0.1237,0.587,-5.3727
+"P2 fade crowded build-up, 72h",ETH,stress,select,2022-01-01,58,0.3118,-0.4597,-0.5044,-0.296,-0.5917,-0.7053,0.845,-75.4086
+"P2 fade crowded build-up, 72h",ETH,stress,check,2024,67,0.2582,-0.0776,-0.1748,-0.0915,-0.4779,-0.0209,0.536,11.1061
+"P3 buy forced-selling flush, 72h",ETH,base,select,2022-01-01,38,0.1766,0.2075,0.1206,0.0586,-0.2841,0.3363,0.28,83.9298
+"P3 buy forced-selling flush, 72h",ETH,base,check,2024,50,0.2358,0.1399,0.0185,0.0092,-0.3406,0.1961,0.379,54.3241
+"P3 buy forced-selling flush, 72h",ETH,stress,select,2022-01-01,38,0.1765,0.1872,0.0855,0.0419,-0.2871,0.2917,0.297,79.0346
+"P3 buy forced-selling flush, 72h",ETH,stress,check,2024,50,0.2359,0.1065,-0.0307,-0.0154,-0.3242,0.1223,0.419,48.0864
+"P4 fade retail accounts, 72h",ETH,base,select,2022-01-01,41,0.312,2.0272,1.8179,0.6787,-0.3286,1.3885,0.015,321.6336
+"P4 fade retail accounts, 72h",ETH,base,check,2024,61,0.3743,-0.3003,-0.3684,-0.205,-0.6817,-0.311,0.65,-25.4629
+"P4 fade retail accounts, 72h",ETH,stress,select,2022-01-01,41,0.3121,2.3027,2.0254,0.7394,-0.3326,1.477,0.015,341.6361
+"P4 fade retail accounts, 72h",ETH,stress,check,2024,61,0.3743,-0.3164,-0.3981,-0.2239,-0.6862,-0.3767,0.673,-29.4795
+"P5 follow top traders, 72h",ETH,base,select,2022-01-01,25,0.2021,-0.5856,-0.6104,-0.3758,-0.6254,-1.9219,1.0,-328.145
+"P5 follow top traders, 72h",ETH,base,check,2024,46,0.3983,-0.6883,-0.726,-0.4761,-0.7425,-1.1168,0.929,-206.0285
+"P5 follow top traders, 72h",ETH,stress,select,2022-01-01,25,0.2021,-0.543,-0.5745,-0.3477,-0.5983,-1.7173,0.998,-289.3718
+"P5 follow top traders, 72h",ETH,stress,check,2024,46,0.3983,-0.6632,-0.7092,-0.4603,-0.7241,-1.0957,0.929,-189.1948
+"L1 catch up with leader, 1h move, 4h",ETH,base,select,2021,253,0.0387,0.1274,-0.27,-0.0996,-0.311,-0.3769,0.8,8.3712
+"L1 catch up with leader, 1h move, 4h",ETH,base,check,2024,190,0.0431,0.7445,0.2612,0.1229,-0.2524,0.6261,0.174,31.7292
+"L1 catch up with leader, 1h move, 4h",ETH,stress,select,2021,253,0.0387,-0.2962,-0.5911,-0.2578,-0.6378,-1.4092,0.981,-10.6689
+"L1 catch up with leader, 1h move, 4h",ETH,stress,check,2024,190,0.0431,0.5384,0.0307,0.0152,-0.2287,0.1726,0.384,24.5742
+"L2 catch up with leader, 24h move, 24h",ETH,base,select,2021,310,0.429,-0.7567,-0.8652,-0.4873,-0.883,-0.897,0.965,-28.7407
+"L2 catch up with leader, 24h move, 24h",ETH,base,check,2024,246,0.5108,0.1065,-0.2806,-0.1516,-0.6121,-0.0457,0.517,14.2036
+"L2 catch up with leader, 24h move, 24h",ETH,stress,select,2021,310,0.429,-0.7741,-0.8894,-0.52,-0.9131,-0.9868,0.97,-31.1287
+"L2 catch up with leader, 24h move, 24h",ETH,stress,check,2024,246,0.5108,0.355,-0.2004,-0.1056,-0.5564,0.0418,0.472,22.2354
+"L3 follow leader's 1h move, 4h",ETH,base,select,2021,400,0.062,-0.3545,-0.6738,-0.3116,-0.6864,-1.1078,0.986,-6.8371
+"L3 follow leader's 1h move, 4h",ETH,base,check,2024,300,0.07,1.3996,0.4405,0.1999,-0.2491,0.8015,0.101,31.8449
+"L3 follow leader's 1h move, 4h",ETH,stress,select,2021,400,0.062,-0.5877,-0.8249,-0.4406,-0.859,-1.7787,0.998,-18.5948
+"L3 follow leader's 1h move, 4h",ETH,stress,check,2024,300,0.07,1.0444,0.0879,0.043,-0.2706,0.2948,0.357,25.9774
+"F1 follow 24h buying pressure, 24h",ETH,base,select,2021,174,0.2282,0.2792,-0.0529,-0.018,-0.4306,0.1152,0.42,25.8657
+"F1 follow 24h buying pressure, 24h",ETH,base,check,2024,114,0.22,0.5367,0.2538,0.1196,-0.3366,0.5017,0.212,48.3133
+"F1 follow 24h buying pressure, 24h",ETH,stress,select,2021,174,0.2282,0.3455,-0.0726,-0.0248,-0.4388,0.0942,0.435,28.8005
+"F1 follow 24h buying pressure, 24h",ETH,stress,check,2024,114,0.22,0.502,0.171,0.082,-0.3291,0.4048,0.238,46.1867
+"F2 fade 24h buying pressure, 24h",ETH,base,select,2021,174,0.2282,-0.4806,-0.6118,-0.2705,-0.6764,-0.7574,0.904,-25.8657
+"F2 fade 24h buying pressure, 24h",ETH,base,check,2024,114,0.22,-0.4904,-0.5762,-0.3486,-0.6771,-1.1281,0.959,-48.3133
+"F2 fade 24h buying pressure, 24h",ETH,stress,select,2021,174,0.2282,-0.5067,-0.6554,-0.2989,-0.7005,-0.8782,0.943,-28.8005
+"F2 fade 24h buying pressure, 24h",ETH,stress,check,2024,114,0.22,-0.4772,-0.5847,-0.3552,-0.6689,-1.2398,0.975,-46.1867
+"F3 absorbed pressure, 24h",ETH,base,select,2021,8,0.0094,-0.098,-0.115,-0.0399,-0.2272,-0.3305,0.716,-106.4364
+"F3 absorbed pressure, 24h",ETH,base,check,2024,4,0.0056,0.046,0.0379,0.0188,-0.0533,0.4034,0.302,118.2978
+"F3 absorbed pressure, 24h",ETH,stress,select,2021,8,0.0094,-0.0793,-0.1001,-0.0345,-0.2079,-0.3033,0.706,-80.2555
+"F3 absorbed pressure, 24h",ETH,stress,check,2024,4,0.0056,0.0708,0.0608,0.0299,-0.0442,0.6501,0.197,176.4747
+"F4 follow 1h buying burst, 4h",ETH,base,select,2021,71,0.0107,0.0204,-0.0967,-0.0333,-0.1342,-0.6229,0.823,3.5998
+"F4 follow 1h buying burst, 4h",ETH,base,check,2024,73,0.0165,-0.0534,-0.165,-0.0861,-0.1756,-1.6191,0.992,-7.0431
+"F4 follow 1h buying burst, 4h",ETH,stress,select,2021,71,0.0107,-0.0978,-0.2241,-0.0811,-0.2292,-1.7681,1.0,-13.8293
+"F4 follow 1h buying burst, 4h",ETH,stress,check,2024,73,0.0165,-0.0554,-0.1909,-0.1004,-0.1909,-2.1263,0.999,-7.3938
+"P1 fade futures premium, 72h",SOL,base,select,2021,55,0.2616,-0.7986,-0.7214,-0.3469,-0.9026,-0.0881,0.565,-113.3267
+"P1 fade futures premium, 72h",SOL,base,check,2024,42,0.292,-0.0039,-0.0236,-0.0118,-0.5743,0.2229,0.342,63.6169
+"P1 fade futures premium, 72h",SOL,stress,select,2021,55,0.2615,-0.8228,-0.7606,-0.3791,-0.9121,-0.1485,0.608,-135.3227
+"P1 fade futures premium, 72h",SOL,stress,check,2024,42,0.292,0.1404,0.0983,0.0479,-0.5519,0.3398,0.26,95.4529
+"P2 fade crowded build-up, 72h",SOL,base,select,2022-01-01,56,0.2438,-0.751,-0.7069,-0.4586,-0.7478,-0.3802,0.808,-149.7044
+"P2 fade crowded build-up, 72h",SOL,base,check,2024,51,0.2462,-0.3782,-0.407,-0.2297,-0.6614,-0.2932,0.717,-45.4123
+"P2 fade crowded build-up, 72h",SOL,stress,select,2022-01-01,56,0.2438,-0.8359,-0.811,-0.5653,-0.8339,-0.6379,0.912,-224.6458
+"P2 fade crowded build-up, 72h",SOL,stress,check,2024,51,0.2462,-0.3044,-0.3513,-0.1943,-0.6793,-0.2062,0.666,-23.4386
+"P3 buy forced-selling flush, 72h",SOL,base,select,2022-01-01,37,0.1808,0.1798,0.1105,0.0538,-0.4985,0.3422,0.296,117.7906
+"P3 buy forced-selling flush, 72h",SOL,base,check,2024,41,0.2171,0.1478,0.0531,0.0262,-0.5913,0.2841,0.341,94.3251
+"P3 buy forced-selling flush, 72h",SOL,stress,select,2022-01-01,37,0.1808,0.2857,0.1928,0.0921,-0.497,0.423,0.29,142.4295
+"P3 buy forced-selling flush, 72h",SOL,stress,check,2024,41,0.2171,0.2314,0.1084,0.0527,-0.5984,0.3393,0.311,110.2004
+"P4 fade retail accounts, 72h",SOL,base,select,2022-01-01,35,0.266,0.3737,0.8274,0.3518,-0.7756,0.7272,0.137,269.3514
+"P4 fade retail accounts, 72h",SOL,base,check,2024,48,0.3571,0.5802,0.4387,0.1992,-0.3355,0.6079,0.095,152.503
+"P4 fade retail accounts, 72h",SOL,stress,select,2022-01-01,35,0.266,0.3269,0.741,0.3195,-0.804,0.6994,0.155,261.663
+"P4 fade retail accounts, 72h",SOL,stress,check,2024,48,0.3571,0.5539,0.3876,0.1777,-0.3695,0.5742,0.116,148.5868
+"P5 follow top traders, 72h",SOL,base,select,2022-01-01,28,0.2418,-0.4468,-0.4911,-0.2866,-0.7049,-0.418,0.725,-125.856
+"P5 follow top traders, 72h",SOL,base,check,2024,42,0.3502,0.125,-0.005,-0.0025,-0.5596,0.2426,0.375,101.8265
+"P5 follow top traders, 72h",SOL,stress,select,2022-01-01,28,0.2419,-0.4095,-0.4623,-0.2667,-0.6717,-0.3689,0.704,-103.2358
+"P5 follow top traders, 72h",SOL,stress,check,2024,42,0.3501,0.0917,-0.0499,-0.0253,-0.5812,0.194,0.403,94.4085
+"L1 catch up with leader, 1h move, 4h",SOL,base,select,2021,282,0.0428,-0.8344,-0.8983,-0.5333,-0.9162,-1.5968,0.997,-53.7888
+"L1 catch up with leader, 1h move, 4h",SOL,base,check,2024,200,0.0457,0.0273,-0.2706,-0.1458,-0.4489,-0.4538,0.755,5.4337
+"L1 catch up with leader, 1h move, 4h",SOL,stress,select,2021,282,0.0428,-0.8377,-0.9116,-0.5545,-0.9176,-1.9607,0.999,-56.3559
+"L1 catch up with leader, 1h move, 4h",SOL,stress,check,2024,200,0.0457,0.4679,-0.0366,-0.0184,-0.3269,0.0362,0.488,22.5057
+"L2 catch up with leader, 24h move, 24h",SOL,base,select,2021,337,0.4544,-0.9539,-0.9783,-0.7211,-0.9836,-1.0781,0.973,-48.5723
+"L2 catch up with leader, 24h move, 24h",SOL,base,check,2024,243,0.4925,-0.7155,-0.816,-0.5705,-0.8456,-1.0074,0.946,-33.1372
+"L2 catch up with leader, 24h move, 24h",SOL,stress,select,2021,337,0.4544,-0.9296,-0.9709,-0.6924,-0.9779,-0.9691,0.951,-36.5197
+"L2 catch up with leader, 24h move, 24h",SOL,stress,check,2024,243,0.4925,-0.712,-0.8308,-0.5882,-0.8521,-1.0226,0.949,-32.9178
+"L3 follow leader's 1h move, 4h",SOL,base,select,2021,400,0.062,-0.9514,-0.976,-0.7115,-0.9787,-1.9224,1.0,-61.8193
+"L3 follow leader's 1h move, 4h",SOL,base,check,2024,300,0.07,0.1858,-0.2918,-0.1583,-0.5564,-0.3581,0.69,9.9367
+"L3 follow leader's 1h move, 4h",SOL,stress,select,2021,400,0.062,-0.8636,-0.9417,-0.6123,-0.9587,-1.6907,0.996,-39.3487
+"L3 follow leader's 1h move, 4h",SOL,stress,check,2024,300,0.07,0.2051,-0.3609,-0.2003,-0.5383,-0.6404,0.793,9.9883
+"F1 follow 24h buying pressure, 24h",SOL,base,select,2021,159,0.2081,-0.3713,-0.4866,-0.1993,-0.687,-0.1817,0.611,1.264
+"F1 follow 24h buying pressure, 24h",SOL,base,check,2024,104,0.2179,0.0408,-0.1299,-0.0671,-0.5169,0.0002,0.518,19.4993
+"F1 follow 24h buying pressure, 24h",SOL,stress,select,2021,159,0.2081,-0.6416,-0.7263,-0.3507,-0.8118,-0.4918,0.775,-30.907
+"F1 follow 24h buying pressure, 24h",SOL,stress,check,2024,104,0.2179,0.0831,-0.1315,-0.068,-0.5407,-0.0035,0.495,23.0345
+"F2 fade 24h buying pressure, 24h",SOL,base,select,2021,159,0.2081,-0.3948,-0.5689,-0.2446,-0.687,-0.3166,0.708,-1.264
+"F2 fade 24h buying pressure, 24h",SOL,base,check,2024,104,0.2179,-0.307,-0.418,-0.2368,-0.5815,-0.532,0.791,-19.4993
+"F2 fade 24h buying pressure, 24h",SOL,stress,select,2021,159,0.2081,-0.0244,-0.3456,-0.1318,-0.6504,0.0226,0.502,30.907
+"F2 fade 24h buying pressure, 24h",SOL,stress,check,2024,104,0.2179,-0.3296,-0.4599,-0.2648,-0.623,-0.6354,0.783,-23.0345
+"F3 absorbed pressure, 24h",SOL,base,select,2021,18,0.0225,-0.1945,-0.2472,-0.0903,-0.3999,-0.2464,0.709,-46.8497
+"F3 absorbed pressure, 24h",SOL,base,check,2024,13,0.0213,0.225,0.1981,0.0945,-0.0804,1.0464,0.078,162.9775
+"F3 absorbed pressure, 24h",SOL,stress,select,2021,18,0.0225,-0.0941,-0.1606,-0.0567,-0.3501,-0.1677,0.632,17.2073
+"F3 absorbed pressure, 24h",SOL,stress,check,2024,13,0.0213,0.2411,0.2077,0.0988,-0.0787,1.0467,0.082,173.2006
+"F4 follow 1h buying burst, 4h",SOL,base,select,2021,149,0.0238,0.2817,0.0098,0.0033,-0.1549,0.0925,0.439,19.0797
+"F4 follow 1h buying burst, 4h",SOL,base,check,2024,72,0.0165,0.1696,0.0334,0.0165,-0.0776,0.2497,0.341,22.8267
+"F4 follow 1h buying burst, 4h",SOL,stress,select,2021,149,0.0238,0.4166,0.062,0.0202,-0.1913,0.2104,0.36,25.7142
+"F4 follow 1h buying burst, 4h",SOL,stress,check,2024,72,0.0165,0.2328,0.0586,0.0288,-0.0572,0.4203,0.279,30.1228
