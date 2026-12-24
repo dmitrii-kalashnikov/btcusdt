@@ -277,3 +277,11 @@ Result (2026-12-24): **0 of 5 PASSED. P3 IS DROPPED.** All five missed the timin
 - Not modelled: exchange failure, stablecoin losing its peg, forced deleveraging.
 
 Result on Binance data (2026-12-24): **0 of 3 PASSED / NOT PROMOTED.** Equal mix, base, per year in 2021-2023 then 2024-2025, against cash at 2.5% and 4.8%: K1 -1.1% and +5.9%; K2 +4.3% and +4.4%; K3 +7.9% and +4.3%. All three lost money in 2022 and earned less than cash in 2025. K1 was liquidated on SOL three times and on BTC once. The BTC event (2021-07-26) was a last-price spike; exchanges liquidate on mark price, so it is probably overstated and K1 fails without it. Bybit was not tested: its API refuses requests from the country this environment runs in. Results: `strategy_lab/carry_results.csv`, `carry_yearly.csv`.
+
+## strategy-lab-strongweak-v1 — REGISTERED BEFORE SCORING
+
+- Every Monday 00:00 UTC, put half of capital long across the 8 strongest coins and half short across the 8 weakest; `strategy_lab/strong_weak.py`. Three rankings: S1 7-day return, S2 28-day return, S3 28-day return divided by volatility.
+- Universe: the 32 coins from strategy-lab-coins-v1, fixed by January 2021 volume, so later losers and delisted coins stay in. Coins listed after January 2021 are missing. A delisted coin is closed at its last price.
+- Per side: 0.055% fee + 0.05% slippage, on longs and shorts, plus funding on both. Stress: 0.10% slippage and a one-hour delay.
+- Pass, in 2021-2023 and 2024-2025, base and stress: net profit; beats 3-month Treasury bills; higher return per unit of worst drop than holding BTC; chance that random coin picks do as well below 0.0349 (sqrt(0.05/41), counting all 41 variants).
+- 2026 not scored. These prices were used by earlier scans, so a pass is a candidate for one validation run.

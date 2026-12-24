@@ -6,6 +6,7 @@ import pilot_scan as p
 import signal_scan as ss
 import flush_filters as ff
 import carry_test as ct
+import strong_weak as sw
 from coin_compare import timing_p
 
 
@@ -93,6 +94,30 @@ class PilotScan(unittest.TestCase):
         eq, inf = ct.carry(flat, flat, spike, np.zeros(n), np.ones(n, bool), **kw)
         self.assertEqual(inf["liquidations"], 1)
         self.assertLess(eq[-1], .51)
+
+    def test_strong_weak(self):
+        n, m = 3000, 20
+        ix = pd.date_range("2021-01-01", periods=n, freq="h", tz="UTC")
+        cols = [f"c{i}" for i in range(m)]
+        drift = np.linspace(-2e-4, 2e-4, m)             # persistent winners and losers
+        o = pd.DataFrame(100 * np.exp(np.outer(np.arange(n), drift)), ix, cols)
+        v, f = pd.DataFrame(1.0, ix, cols), pd.DataFrame(0.0, ix, cols)
+        for name in sw.VARIANTS:
+            sc = sw.scores(o, v, name)
+            eq, weeks, cost, _ = sw.simulate(o, f, sc, slip=0.0005, delay=1)
+            self.assertGreater(eq.iloc[-1], 1.05)
+            self.assertLess(sw.random_p(sc, weeks, ix, ("2021", "2021"), 1, 200), .01)
+            o2 = o.copy()
+            o2.iloc[2001:] *= np.random.default_rng(1).random((n - 2001, m)) + 1
+            pd.testing.assert_frame_equal(sc.iloc[:2001], sw.scores(o2, v, name).iloc[:2001])
+        w = sw.weights(sc.iloc[2000].to_numpy())
+        self.assertAlmostEqual(w.sum(), 0)
+        self.assertAlmostEqual(np.abs(w).sum(), 1)
+        flat = o * 0 + 100.0
+        f.iloc[1500] = .001                             # long and short funding cancel at equal rates
+        eq, _, cost, fund = sw.simulate(flat, f, sc, slip=0.0005, delay=0)
+        self.assertAlmostEqual(fund, 0)
+        self.assertAlmostEqual(eq.iloc[-1], 1 - (sw.FEE + .0005), places=5)
 
 
 if __name__ == "__main__":
