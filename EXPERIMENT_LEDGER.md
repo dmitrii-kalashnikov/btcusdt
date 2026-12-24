@@ -342,3 +342,10 @@ Result (2026-12-24): **BOTH PORTFOLIOS FAILED / NOT PROMOTED.** Scored on years 
 - 246 of 720 versions made money over 2021-2025: 99 long only, 57 short only, 90 both.
 - Correction after the first run: the luck check had picked versions by simple yearly sums, while the reported portfolios are picked by compounded profit, so for the single best it tested a different version (p 0.80). It now tests the reported versions (p 0.37). Picks, profits and the verdict did not change.
 - Results: `strategy_lab/grid_results.csv`, `grid_picks.csv`, `grid_walkforward.csv`.
+
+## strategy-lab-rr-v1 — REGISTERED BEFORE SCORING
+
+- Dmitrii asked for risk-to-reward 1:2 to 1:10 and then a test on unseen data. Code: `strategy_lab/rr_sweep.py`.
+- Wave 3, long and short, 2 ATR stop, bitcoin-trend filter, everything else as in strategy-lab-grid-v1, including the 30-day limit. Nine targets: 2 to 10 times the stop. 1:2, 1:3 and 1:5 were already in the grid, so six versions are new and 726 have been searched.
+- Same walk-forward choice by total net profit and same shuffled-timing check, run for the nine alone and for all 726. 2026 not scored.
+- The version frozen for 2026 is the one of the nine with the most total net profit over 2021-2025, whatever the luck check says. Dmitrii has approved scoring it once on 2026.
