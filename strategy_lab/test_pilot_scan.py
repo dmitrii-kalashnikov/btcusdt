@@ -16,6 +16,7 @@ import sessions as se
 import rolling as ro
 import matrix as mx
 import neutral as nt
+import combined as cb
 import depth as de
 import follow as fo
 import listings as li
@@ -552,6 +553,46 @@ class PilotScan(unittest.TestCase):
             m, k = x[1] < cut - de.LEAD, y[1] < cut - de.LEAD
             self.assertTrue(all(np.allclose(p[m], q[k]) for p, q in zip(x, y)), de.VERSIONS[v])
             self.assertTrue((x[0][1:] > x[1][:-1]).all())
+
+    def test_combined_no_lookahead(self):
+        keep = {k: getattr(de, k) for k in (*cb.SETTINGS, "ENTRIES", "VERSIONS", "INDEX", "NEAR", "load", "prepare", "score", "DATA", "REAL")}
+        cb.configure()
+        size, cut = de.HOURS + de.LEAD + 1, 24 * 400
+        def make(bend):
+            out = []
+            for j in range(12):
+                rng = np.random.default_rng(j)
+                x, v, buy, paid = rng.normal(0, .006, size), np.exp(rng.normal(0, .5, size)), rng.uniform(.3, .7, size), rng.normal(0, 1e-4, size)
+                q = np.c_[np.exp(rng.normal(14, .4, (size, 6))), np.full(size, 110)]
+                for y in (x, v, paid):
+                    y[cut:] *= 1 + bend * rng.uniform(0, 1, size - cut)
+                q[cut:, :3] *= 1 + bend * rng.uniform(0, 1, (size - cut, 3))
+                buy[cut:] **= 1 + bend * (j % 2)
+                c = 100 * np.exp(x.cumsum())
+                o = np.r_[100, c[:-1]]
+                out.append(de.prepare(dict(o=o, h=np.maximum(o, c) * 1.002, l=np.minimum(o, c) * .998, c=c, paid=paid, q=q, rank=np.full(size, 20), volume=v, buy=v * buy), c))
+            cb.combine(out)
+            return out
+        try:
+            a, b = make(0), make(2)
+            s, t = (np.stack([d["score"][0] for d in x]) for x in (a, b))
+            self.assertTrue(np.array_equal(s[:, :cut], t[:, :cut]))
+            self.assertFalse(np.array_equal(s[:, cut:], t[:, cut:]))
+            self.assertTrue((s[:, np.arange(size) % 24 != 23] == 0).all())
+            days = s[:, 24 * 40 + 23:24 * 390:24]
+            self.assertTrue(all(2.5 < (x.sum(axis=0)).mean() < 3.5 and x.sum(axis=0).max() <= 5 for x in (days > 0, days < 0)))      # equal totals enter together or not at all
+            n = 0
+            for v in range(0, len(de.VERSIONS), 7):
+                for d, e in zip(a[:4], b[:4]):
+                    x, y = de.trades(d, de.VERSIONS[v]), de.trades(e, de.VERSIONS[v])
+                    m, k = x[1] < cut - de.LEAD, y[1] < cut - de.LEAD
+                    n += m.sum()
+                    self.assertTrue(all(np.allclose(p[m], q[k]) for p, q in zip(x, y)))
+                    self.assertTrue((x[0] % 24 == 0).all())
+            self.assertGreater(n, 100)
+        finally:
+            for k, x in keep.items():
+                setattr(de, k, x)
 
 
 if __name__ == "__main__":

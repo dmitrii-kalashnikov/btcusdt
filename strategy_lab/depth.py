@@ -80,7 +80,7 @@ def past(x, n, how, least=.6):
 
 def moved(q, weeks):
     """The coin's own books, moved in a circle by whole days against its prices. Everything about the books stays, except what they knew about these prices."""
-    whole = q[:len(q) // 24 * 24].reshape(-1, 24, 7)
+    whole = q[:len(q) // 24 * 24].reshape(-1, 24, q.shape[1])
     there = np.flatnonzero(np.isfinite(whole).any(axis=(1, 2)))
     n = len(there)
     k = 7 * weeks % n if n else 0
@@ -88,7 +88,7 @@ def moved(q, weeks):
         k = n // 2
     out = np.full_like(whole, np.nan)
     out[there] = whole[np.roll(there, k)]
-    return np.r_[out.reshape(-1, 7), np.full((len(q) % 24, 7), np.nan)]
+    return np.r_[out.reshape(-1, q.shape[1]), np.full((len(q) % 24, q.shape[1]), np.nan)]
 
 
 def score(d, weeks=0):
@@ -149,7 +149,7 @@ def prepare(d, btc):
     for x in "ohlc":
         d[x] = np.where(there, d[x], last)
     there = there & np.r_[there[1:], False] & np.r_[there[2:], False, False]
-    d["fine"] = there & (d["rank"] < TOP) & np.isfinite(d["vol"]) & (np.arange(len(there)) >= LEAD) & (np.arange(len(there)) < len(there) - 77)
+    d["fine"] = there & (d["rank"] < TOP) & np.isfinite(d["vol"]) & (np.arange(len(there)) >= LEAD) & (np.arange(len(there)) < len(there) - max(LIMITS) - 5)
     d["move"] = np.log(d["c"] / pd.Series(d["c"]).shift(3).to_numpy()) / (d["vol"] * 3 ** .5)
     d["score"] = score(d)
     return d
