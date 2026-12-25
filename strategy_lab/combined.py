@@ -4,7 +4,7 @@ Usage: python strategy_lab/combined.py DEPTH_DIR OUT_DIR PRICE_DIR... [closed | 
 Uses the exits, costs, account and walk-forward of depth.py. "power" replaces the score by chance and shows the smallest edge the data can prove.
 "closed" applies OUT_DIR/combined_frozen.json once to the coins and the months kept closed.
 """
-import hashlib, itertools, json, os, sys
+import hashlib, itertools, json, multiprocessing, os, sys
 import numpy as np
 import pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -213,6 +213,7 @@ def final(coins, every, out):
 def main():
     args = [a for a in sys.argv[1:] if a not in ("closed", "power")]
     side = "closed" in sys.argv
+    multiprocessing.set_start_method("fork", force=True)                  # the workers need the settings made here
     configure()
     if side:
         de.period(de.END)

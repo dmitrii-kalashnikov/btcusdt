@@ -216,7 +216,7 @@ NEAR = [near(v) for v in range(len(VERSIONS))]
 def setup():
     global G, C, N, LATE, BY_COIN, SPAN
     G, C, N, LATE = (np.zeros((len(VERSIONS), WEEKS)) for _ in range(4))
-    SPAN = [f // 168 - 1 for f in FOLDS[:-1]] + [WEEKS]                    # a week is left out before each choice, so that no trade crosses it
+    SPAN = [f // 168 + -max(LIMITS) // 168 for f in FOLDS[:-1]] + [WEEKS]      # as many weeks as the longest trade are left out before each choice, so that no trade crosses it
     BY_COIN = np.zeros((len(SPAN), len(VERSIONS), len(DATA)), np.float32)
     with ProcessPoolExecutor(4, multiprocessing.get_context("fork")) as ex:
         for j, (g, c, n, late) in enumerate(ex.map(coin_table, range(len(DATA)))):

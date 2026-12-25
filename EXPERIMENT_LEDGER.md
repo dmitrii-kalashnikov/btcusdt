@@ -495,3 +495,7 @@ Result on the 204 search coins (2026-12-25 UTC): **FAILED at the first stage.** 
 - The data was sufficient. The method said beforehand that it could prove 0.02 to 0.40% after costs for 4 to 24 hours.
 
 Results: `strategy_lab/depth_versions.csv`, `depth_funnel.csv`, `depth_results.csv`.
+
+## strategy-lab-combined-v1 (registered 2026-12-25 UTC, before scoring)
+
+One score from order flow, funding and the order book in equal parts, weights and look back set beforehand, trades of 72 to 336 hourly candles with a stop, a target set by risk to reward and a candle limit, 144 versions. Same coins and months as strategy-lab-depth-v1. There is no clean past data for this idea except December 2026, which is too short to prove anything and stays closed: prices, order flow and funding were used before, only the books of the 125 closed coins are new. A pass would be a candidate, not a proof. The mark for the search is a weekly t of 3 instead of 2, because the parts were picked on seen data. Method in `strategy_lab/COMBINED_METHOD.md`, reviewed by the Fable model and changed before any real result.
