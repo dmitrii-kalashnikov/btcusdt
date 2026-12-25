@@ -18,6 +18,7 @@ import matrix as mx
 import neutral as nt
 import follow as fo
 import listings as li
+import listings_stops as ls
 import neutral_data as nd
 from coin_compare import timing_p
 
@@ -439,6 +440,30 @@ class PilotScan(unittest.TestCase):
         stopped, _, begin, end, _ = li.trades((2, 4, 0, 1, 1), b, week)
         self.assertTrue((end - begin < 720).any())
         self.assertLess(stopped.sum(axis=1).min(), -.25)                                                 # a stop fills after the close that hit it
+
+    def test_stop_target_and_candle_limit(self):
+        n = li.LIFE * 60
+        def coin(moves):
+            o = np.full(n, 100.0)
+            for minute, price in moves:
+                o[minute:] = price
+            return [o, o.copy(), o.copy()]
+        m0 = 72 * 60 + 5
+        stopped, target, waits, both = coin([]), coin([(m0 + 60, 74.0)]), coin([(m0 + 5000, 95.0)]), coin([])
+        stopped[1][m0 + 30] = 120.0                                      # one minute reaches 20% above the entry
+        both[1][m0 + 10], both[2][m0 + 10] = 116.0, 70.0
+        k = 4
+        ls.MINUTES = [stopped, target, waits, both]
+        ls.E = dict(first=np.arange(k) * 100, life=np.full(k, li.LIFE), open=np.full((k, li.LIFE), 100.0), funding=np.zeros((k, li.LIFE)), coin=np.arange(k), hedge_open=np.ones((2, li.HOURS + 1)), hedge_funding=np.zeros((2, li.HOURS + 1)))
+        got = [ls.one((i, 2, "base", 24, [(1, 1, 2)])) for i in range(k)]                                 # stop 15%, target 22.5%, 168 candles
+        self.assertEqual([int(g[2][0]) for g in got], [0, 1, 2, 0])
+        self.assertEqual([int(g[1][0]) for g in got], [30, 60, 168 * 60, 10])
+        cost = lambda fill, slip: li.FEE + .002 + fill * (li.FEE + slip)
+        for g, fill, slip in zip(got, (1.175, .775, .95, 1.155), (.005, 0, .002, .005)):
+            self.assertAlmostEqual(float(g[0][0]), 1 - fill - cost(fill, slip))
+            self.assertAlmostEqual(float(g[3][0].sum()), float(g[0][0]))                                  # the daily parts add up to the trade
+        z = ls.size(.25, np.array([0]), np.array([10]), 100)
+        self.assertAlmostEqual(z, .01 / .26)
 
     def test_follow_no_lookahead(self):
         old = fo.MINUTES, fo.COINS
