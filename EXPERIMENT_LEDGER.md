@@ -468,3 +468,7 @@ Correction to strategy-lab-flow-early-v1: order flow made money in all four test
 ## strategy-lab-listings-stops-v1 (registered 2026-12-25 UTC, before scoring)
 
 Shorts of new listings where every trade has a stop, a target set by risk to reward and a limit on hourly candles, 1,080 versions. One version is chosen on the 375 open listings. If it meets the go rules, it is frozen and tested once on the 219 closed listings, as Dmitrii agreed on 2026-12-25. Method, costs, go rules and pass mark are in `strategy_lab/LISTINGS_STOPS_METHOD.md`. The Fable model reviewed method and code, and both were changed before any real result. The idea came from the open listings after their loss was seen, so only the closed listings can confirm it. December 2026 stays closed.
+
+Result on the open listings (2026-12-25 UTC): **all go rules met.** The half-year choices made +25.4% base and +24.3% stress from January 2023 to November 2026, worst drop -10.8%, weekly t 1.66, 256 trades. The final version made +51.3% base and +39.2% stress from January 2021, worst drop -3.9%, weekly t 3.42, 5 of 6 years positive. It was picked as the best of 1,080 versions on these same listings, so its figures are flattered.
+
+**Frozen in this commit, before the closed listings are downloaded** (`strategy_lab/listings_stops_frozen.json`): short 30 days after the first bar if takers sold more than they bought in the last 24 hours; stop 15%; target 1.5 times the stop (22.5%); close after 72 hourly candles; 5% of equity a trade.
