@@ -44,3 +44,5 @@ Data: official Binance archives (`BTCUSDT-1h` klines and `BTCUSDT-fundingRate`, 
 `flow_early.py` tested the order flow lead once on unused days from September 2020 to December 2022. It made money but missed the t-statistic.
 
 `listings.py` searches the first 60 days after a listing (`LISTINGS_METHOD.md`, list from `listings_universe.py`, small-coin index from `listings_basket.py`). It failed because of one short without a stop.
+
+`listings_stops.py` shorts new listings with a stop, a target and a limit on hourly candles (`LISTINGS_STOPS_METHOD.md`). One frozen version met the go rules on the open listings and failed the single test on the closed ones.

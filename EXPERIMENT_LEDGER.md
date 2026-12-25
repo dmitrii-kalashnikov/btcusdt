@@ -474,3 +474,11 @@ Result on the open listings (2026-12-25 UTC): **all go rules met.** The half-yea
 **Frozen in this commit, before the closed listings are downloaded** (`strategy_lab/listings_stops_frozen.json`): short 30 days after the first bar if takers sold more than they bought in the last 24 hours; stop 15%; target 1.5 times the stop (22.5%); close after 72 hourly candles; 5% of equity a trade.
 
 Data check before the closed test, no result computed: Binance's archive has no funding for TLM (July to September 2021) and BNX (April to June 2022). Their funding was estimated from the hourly premium index with Binance's formula, so that all 219 listings stay in the test. All other prices and funding months are complete.
+
+Final test on the 219 closed listings (2026-12-25 UTC, run once): **FAILED.** January 2021 to November 2026: +9.8% base, +1.9% stress, worst drop -7.3%, weekly t 1.04 (1.65 was needed). Above small coins as a group +5.9% base with t 0.80, and -2.6% in stress. By year +3.1%, -0.9%, +3.2%, -3.8%, +12.4%, -3.7%. 185 trades, 55.7% won, worst trade -1.1% of equity.
+
+- The stop did its job: no trade cost more than 1.1% of equity, where the version without a stop had lost the account.
+- Target hit in 12% of trades (median 33 candles), stop in 19% (median 42 candles), closed by the 72-candle limit in 69%. Those last trades earned 2.3% each on average, against 4.7% on the open listings. That is where most of the edge went.
+- The idea is closed. The closed listings are used up. December 2026 was not opened.
+
+Results: `strategy_lab/listings_stops_grid.csv`, `listings_stops_picks.csv`, `listings_stops_results.csv`, `listings_stops_trades.csv`, `listings_stops_closed_results.csv`, `listings_stops_closed_trades.csv`.
