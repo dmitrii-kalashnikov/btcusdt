@@ -462,3 +462,5 @@ Diagnosis afterwards, with no threshold changed:
 - The same search with a stop required on every trade gives +36.5% base, +21.9% stress, worst drop -15.4%, weekly t 1.59 and 1.98 above small coins, luck 0.024. It still misses the pass mark of 2, and the rule was added after seeing the loss. It is a lead, not a finding.
 
 Results: `strategy_lab/listings_funnel.csv`, `listings_picks.csv`, `listings_results.csv`, `listings_trades.csv`.
+
+Correction to strategy-lab-flow-early-v1: order flow made money in all four tests (open and closed coins from 2023, every coin in 2020-21, closed coins in 2021-22), but not in every year. On the open coins it lost 15.1% in 2024.
