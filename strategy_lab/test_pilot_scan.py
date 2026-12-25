@@ -532,7 +532,7 @@ class PilotScan(unittest.TestCase):
         self.assertEqual((round(float(g[0]), 9), int(out[0]), bool(hit[0])), (.0288, 23, False))
 
     def test_depth_no_lookahead(self):
-        size, cut = de.HOURS + 401, 9000
+        size, cut = de.HOURS + de.LEAD + 1, 9000
         def make(bend):
             rng = np.random.default_rng(4)
             x = rng.normal(0, .006, size)
@@ -545,9 +545,11 @@ class PilotScan(unittest.TestCase):
         a, b = make(0), make(2)
         self.assertTrue(np.allclose(a["score"][:, :cut], b["score"][:, :cut], equal_nan=True))
         self.assertFalse(np.allclose(a["score"][:, cut:], b["score"][:, cut:], equal_nan=True))
+        q, k = a["q"], 24 * 63
+        self.assertTrue(np.array_equal(de.moved(q, 9)[k:len(q) // 24 * 24], q[:len(q) // 24 * 24 - k]))
         for v in range(0, len(de.VERSIONS), 37):
             x, y = (de.trades(d, de.VERSIONS[v]) for d in (a, b))
-            m, k = x[1] < cut - 400, y[1] < cut - 400
+            m, k = x[1] < cut - de.LEAD, y[1] < cut - de.LEAD
             self.assertTrue(all(np.allclose(p[m], q[k]) for p, q in zip(x, y)), de.VERSIONS[v])
             self.assertTrue((x[0][1:] > x[1][:-1]).all())
 

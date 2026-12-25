@@ -482,3 +482,7 @@ Final test on the 219 closed listings (2026-12-25 UTC, run once): **FAILED.** Ja
 - The idea is closed. The closed listings are used up. December 2026 was not opened.
 
 Results: `strategy_lab/listings_stops_grid.csv`, `listings_stops_picks.csv`, `listings_stops_results.csv`, `listings_stops_trades.csv`, `listings_stops_closed_results.csv`, `listings_stops_closed_trades.csv`.
+
+## strategy-lab-depth-v1 (registered 2026-12-25 UTC, before scoring)
+
+Signals from the order book (money waiting within 1, 2 and 5% of the price) on hourly candles, 2,304 versions, every trade with a stop, a target set by risk to reward and a candle limit. Search on 204 coins, January 2023 to May 2026. 125 coins, and June to November 2026 on every coin, are kept closed for one final test; their prices were used in earlier searches, only their books are new. Method, costs, go rules and pass mark are in `strategy_lab/DEPTH_METHOD.md`. The Fable model reviewed method and code, and both were changed before any real result. December 2026 stays closed.
