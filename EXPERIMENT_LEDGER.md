@@ -452,3 +452,13 @@ It made money in every period and list tried so far, but never clearly enough to
 ## strategy-lab-listings-v1 (registered 2026-12-25 UTC, before scoring)
 
 A search over the first 60 days of new perpetual listings from January 2021 to September 2026, 7,020 versions, with the small-coin market as a control. Method, thresholds, costs, luck check, pass mark and the final test are in `strategy_lab/LISTINGS_METHOD.md`. The Fable model reviewed method and code, and both were changed before any real result. About 40% of the listings, in `strategy_lab/listings.csv`, and December 2026 stay closed.
+
+Result (2026-12-25 UTC): **FAILED.** January 2023 to November 2026: -73.6% base, -74.1% stress, worst drop -87.2%, weekly t -1.01, luck 0.986. By year -6.5%, +38.9%, -81.0%, +6.8%. All 21 picks were shorts. The closed listings and December 2026 were not opened.
+
+Diagnosis afterwards, with no threshold changed:
+
+- One trade made the loss. A short of COAI without a stop, opened on 2025-09-26, lost 84 times its size when the coin rose from $0.17 to about $17. The price rise is real. In practice the position would have been closed by force on the way, but the account would still have lost most of its money.
+- Shorts won 63.6% of 561 trades, yet the average gain is small against such jumps.
+- The same search with a stop required on every trade gives +36.5% base, +21.9% stress, worst drop -15.4%, weekly t 1.59 and 1.98 above small coins, luck 0.024. It still misses the pass mark of 2, and the rule was added after seeing the loss. It is a lead, not a finding.
+
+Results: `strategy_lab/listings_funnel.csv`, `listings_picks.csv`, `listings_results.csv`, `listings_trades.csv`.

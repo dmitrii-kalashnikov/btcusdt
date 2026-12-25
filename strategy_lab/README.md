@@ -40,3 +40,7 @@ Data: official Binance archives (`BTCUSDT-1h` klines and `BTCUSDT-fundingRate`, 
 `neutral.py` searches for coins that beat or lag the market by order flow, open interest, positioning, funding and spot (`NEUTRAL_METHOD.md`, data from `neutral_data.py`, coins from `neutral_universe.py`). It passed the search. `neutral_closed.py` tested the frozen picks once on 218 coins kept closed, and they failed.
 
 `follow.py` trades 11 coins with bitcoin as the indicator, on 1-minute to 4-hour bars. Nothing passed.
+
+`flow_early.py` tested the order flow lead once on unused days from September 2020 to December 2022. It made money but missed the t-statistic.
+
+`listings.py` searches the first 60 days after a listing (`LISTINGS_METHOD.md`, list from `listings_universe.py`, small-coin index from `listings_basket.py`). It failed because of one short without a stop.
