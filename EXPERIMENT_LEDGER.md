@@ -499,3 +499,13 @@ Results: `strategy_lab/depth_versions.csv`, `depth_funnel.csv`, `depth_results.c
 ## strategy-lab-combined-v1 (registered 2026-12-25 UTC, before scoring)
 
 One score from order flow, funding and the order book in equal parts, weights and look back set beforehand, trades of 72 to 336 hourly candles with a stop, a target set by risk to reward and a candle limit, 144 versions. Same coins and months as strategy-lab-depth-v1. There is no clean past data for this idea except December 2026, which is too short to prove anything and stays closed: prices, order flow and funding were used before, only the books of the 125 closed coins are new. A pass would be a candidate, not a proof. The mark for the search is a weekly t of 3 instead of 2, because the parts were picked on seen data. Method in `strategy_lab/COMBINED_METHOD.md`, reviewed by the Fable model and changed before any real result.
+
+Result on the 204 search coins (2026-12-25 UTC): **FAILED at the first stage.** No version was chosen in any of the five half-years, so nothing was traded, frozen or tested on the closed part. The books of the 125 closed coins were not downloaded and December 2026 was not opened.
+
+- Before costs 140 of 144 versions made money, after costs 75. The median weekly t after costs was 0.01, the best 2.12.
+- All versions in equal parts without a choice, January 2024 to May 2026: -5.3% base, -22.4% stress, worst drop -20.2%.
+- On average the edge was about 0.25% a trade before costs, the same as the costs. With a limit of 336 candles it was about 0.5% before and 0.25% after costs; the best case the data can prove is 1.3%.
+- Diagnosis afterwards, with no rule changed: each part through the same 144 versions, mean profit before costs against mean costs at constant size: order flow 0.59 against 0.56, funding 0.40 against 0.50, order book 0.05 against 0.83, all three 0.72 against 0.73. Adding the parts up did not beat order flow alone.
+- As the method says, a stop is not proof that there is no edge. It shows that any edge is too small to be told apart from luck here.
+
+Results: `strategy_lab/combined_versions.csv`, `combined_results.csv`.
