@@ -19,7 +19,7 @@ LARGEST_TARGET = .80                                                     # a sho
 EXITS = [(s, r, n) for s in range(len(STOPS)) for r in range(len(REWARDS)) for n in range(len(LIMITS)) if STOPS[s] * REWARDS[r] <= LARGEST_TARGET + 1e-9]
 VERSIONS = [(a, w, *x) for a in range(len(li.AGES)) for w in range(len(WHEN)) for x in EXITS]
 WAIT = {"base": 5, "stress": 60}                                         # minutes from the signal to the fill
-JUMP = {"base": .5, "stress": 1.0}                                       # a stop fills this far from its level to the worst price of that minute, then pays slippage
+JUMP = {"base": .5, "stress": 1.0}                                       # a stop fills this far from its level to the worst price of that minute, then pays slippage; never better than the next minute's open
 THROUGH = .0005                                                          # a target needs a trade this far beyond it
 RISK, LARGEST, SPARE, BUFFER = .01, .10, 1.5, .01                         # equity lost at a stop; largest trade; room for crowding; costs added to the stop when sizing
 MIN_TRADES, BEST = 40, 5
@@ -61,7 +61,8 @@ def one(args):
     why = np.where(x == n, 2, np.where(stop <= goal, 0, 1))              # both in one minute: the stop counts
     at = np.minimum(m0 + x, len(o) - 1)
     level = np.maximum(1 + s, o[at] / p0)
-    fill = np.select([why == 0, why == 1], [level + JUMP[case] * np.maximum(h[at] / p0 - level, 0), 1 - s * r], o[at] / p0)
+    hurt = np.maximum(level + JUMP[case] * np.maximum(h[at] / p0 - level, 0), o[np.minimum(at + 1, len(o) - 1)] / p0)
+    fill = np.select([why == 0, why == 1], [hurt, 1 - s * r], o[at] / p0)
     slip = li.SLIP[case]
     into = m0 / 60
     owed = np.cumsum(e["funding"][i] * e["open"][i]) / p0

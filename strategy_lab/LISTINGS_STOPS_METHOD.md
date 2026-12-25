@@ -17,7 +17,7 @@ One-minute prices decide which level is hit first. If both are hit in the same m
 ## Costs
 
 - Taker fee 0.055% each way. Entry slippage 0.50% in the first 24 hours, 0.30% on the second day, 0.20% later. A close by time pays 0.20%. Funding included.
-- **A stop can be jumped over.** It fills halfway between its level (or the minute's open, if that is worse) and the highest price of that minute, and then pays 0.50% slippage.
+- **A stop can be jumped over.** It fills halfway between its level (or the minute's open, if that is worse) and the highest price of that minute, or at the next minute's open if that is worse, and then pays 0.50% slippage.
 - A target is a resting order. It counts only if the price trades 0.05% beyond it.
 - **Stress:** the entry one hour later, the stop at the highest price of the minute, and twice the slippage.
 
