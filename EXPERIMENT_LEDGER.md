@@ -509,3 +509,7 @@ Result on the 204 search coins (2026-12-25 UTC): **FAILED at the first stage.** 
 - As the method says, a stop is not proof that there is no edge. It shows that any edge is too small to be told apart from luck here.
 
 Results: `strategy_lab/combined_versions.csv`, `combined_results.csv`.
+
+## Search stopped (2026-12-25 UTC)
+
+Dmitrii decided to stop the search for a profitable strategy. No strategy passed a test on unseen data. December 2026 was never opened for a signal or a result, and the order books of the 125 closed coins were never downloaded.
