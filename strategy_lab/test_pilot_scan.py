@@ -16,6 +16,7 @@ import sessions as se
 import rolling as ro
 import matrix as mx
 import neutral as nt
+import depth as de
 import follow as fo
 import listings as li
 import listings_stops as ls
@@ -510,6 +511,45 @@ class PilotScan(unittest.TestCase):
         self.assertTrue({(k, True) for k in range(4)} <= found)
         globals().pop("_made")
         fo.MINUTES, fo.COINS = old
+
+    def test_depth_exits(self):
+        n = 90
+        o = np.full(n, 100.0)
+        h, l, c = o * 1.001, o * .999, o.copy()
+        d = dict(o=o, h=h, l=l, c=c, owed=np.zeros(n))
+        h[13], l[13] = 106, 94                                            # entry at 11, both levels in one candle: the stop counts
+        g, out, hit = de.outcome(d, np.array([10]), 1, 12, np.array([.05]), 1)
+        self.assertEqual((round(float(g[0]), 9), int(out[0]), bool(hit[0])), (-.05, 13, True))
+        g, out, hit = de.outcome(d, np.array([10]), -1, 12, np.array([.05]), 2)
+        self.assertEqual((round(float(g[0]), 9), bool(hit[0])), (-.05, True))
+        o[13], l[13] = 90, 89                                             # opened below the stop: filled at the open
+        self.assertAlmostEqual(float(de.outcome(d, np.array([10]), 1, 12, np.array([.05]), 1)[0][0]), -.10)
+        o[13], h[13], l[13], o[23] = 100, 106, 99, 103
+        g, out, hit = de.outcome(d, np.array([10]), 1, 12, np.array([.05]), 1)
+        self.assertEqual((round(float(g[0]), 9), int(out[0]), bool(hit[0])), (.05, 13, False))
+        d["owed"] = np.arange(n) * .01                                    # by time after 12 candles, with 12 hours of funding of 0.01%
+        g, out, hit = de.outcome(d, np.array([10]), 1, 12, np.array([.10]), 1)
+        self.assertEqual((round(float(g[0]), 9), int(out[0]), bool(hit[0])), (.0288, 23, False))
+
+    def test_depth_no_lookahead(self):
+        size, cut = de.HOURS + 401, 9000
+        def make(bend):
+            rng = np.random.default_rng(4)
+            x = rng.normal(0, .006, size)
+            q = np.c_[np.exp(rng.normal(14, .4, (size, 6))), np.full(size, 110)]
+            x[cut:] *= 1 + bend
+            q[cut:, :3] *= 1 + bend
+            c = 100 * np.exp(x.cumsum())
+            o = np.r_[100, c[:-1]]
+            return de.prepare(dict(o=o, h=np.maximum(o, c) * 1.002, l=np.minimum(o, c) * .998, c=c, paid=np.zeros(size), q=q, rank=np.full(size, 20)), c)
+        a, b = make(0), make(2)
+        self.assertTrue(np.allclose(a["score"][:, :cut], b["score"][:, :cut], equal_nan=True))
+        self.assertFalse(np.allclose(a["score"][:, cut:], b["score"][:, cut:], equal_nan=True))
+        for v in range(0, len(de.VERSIONS), 37):
+            x, y = (de.trades(d, de.VERSIONS[v]) for d in (a, b))
+            m, k = x[1] < cut - 400, y[1] < cut - 400
+            self.assertTrue(all(np.allclose(p[m], q[k]) for p, q in zip(x, y)), de.VERSIONS[v])
+            self.assertTrue((x[0][1:] > x[1][:-1]).all())
 
 
 if __name__ == "__main__":
