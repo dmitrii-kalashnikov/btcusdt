@@ -23,11 +23,11 @@ One-minute prices decide which level is hit first. If both are hit in the same m
 
 ## Size
 
-A trade loses 1% of equity at its stop, costs included. It is at most 10% of equity, and smaller if 1.5 times the most trades open at once in the year before would pass 1x. All trades together never pass 1x.
+A trade loses 1% of equity at its stop, costs included. It is at most 5% of equity, and smaller if 1.5 times the most trades open at once in the year before would pass 1x. All trades together never pass 1x.
 
 ## Choosing one version on the open listings
 
-A version must have made money after costs with at least 40 trades, in both halves of its trades, without its 5 best trades, and with 5 more trades as bad as its worst. Among those, the choice is the one with the highest weekly t-statistic averaged over itself and its neighbours in age, stop, target and limit. This prefers a good area over one lucky point.
+A version must have made money after costs with at least 40 trades, in both halves of its trades, without its 5 best trades, and with 5 more trades as bad as the worst one with the same stop in any listing at any age. Among those, the choice is the one with the highest weekly t-statistic averaged over itself and its neighbours in age, stop, target and limit. This prefers a good area over one lucky point.
 
 The same choice is made at the start of each half-year from January 2023, using only earlier data, and traded for the next half-year. This shows what the choosing itself is worth.
 
@@ -35,12 +35,27 @@ The same choice is made at the start of each half-year from January 2023, using 
 
 The closed listings are used only if all of these hold on the open listings:
 
-- the half-year choices made money from 2023 on, in base and stress;
+- the half-year choices made money from 2023 on, and more than small coins as a group, in base and stress, with a choice in at least 5 of 8 half-years and at least 60 trades;
 - the final version made money in base and stress, in at least 4 of 6 years, with a weekly t of at least 2;
-- it made more than small coins as a group, in base and stress.
+- it made more than small coins as a group, in base and stress;
+- its worst drop is no deeper than -35%, and no single trade cost more than 5% of equity, in base.
 
 If one fails, the closed listings stay closed.
 
 ## The one test on the closed listings
 
-The version and its size are frozen and pushed first. Then the closed listings are downloaded and the version is applied once, January 2021 to November 2026. To pass: net profit above zero in base and stress, and a weekly t of at least 1.65 in base, both for the profit and for the part above small coins as a group. December 2026 stays closed.
+The version and its size are frozen and pushed first. Then the closed listings are downloaded and the version is applied once, January 2021 to November 2026. To pass: net profit above zero in base and stress, and a weekly t of at least 1.65 in base, both for the profit and for the part above small coins as a group, with the same limits on the worst drop and the worst trade. Before any result is shown, the run checks that every listing, price and funding month is there. December 2026 stays closed.
+
+The closed listings lived through the same years as the open ones. So a pass shows that the effect is not tied to certain coins, but not that it will last.
+
+## Review by the Fable model, before any real result
+
+It found no look-ahead and no fault in exits, funding, costs or bookkeeping.
+
+| Finding | Change |
+|---|---|
+| In invented prices with rare jumps and no edge, 4 of 12 sets reached the closed test | Worst trade of any listing in the choice, limits on the worst drop and the worst trade, largest trade 5% instead of 10% |
+| The closed run could use a wrong version or an old file | Version, size and commit are checked; the file exists only after a go |
+| Missing data could drop trades without notice | Data check before the closed run |
+| The half-year check could pass on a few trades | At least 5 choices, 60 trades, and above small coins |
+| The test did not cover jumps and funding | Cases added |

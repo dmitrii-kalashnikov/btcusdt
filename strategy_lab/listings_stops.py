@@ -4,7 +4,7 @@ Usage: python strategy_lab/listings_stops.py HOURLY_DIR MINUTE_DIR PRICE_DIR BAS
 MINUTE_DIR: one npz per coin with one-minute bars (t in minutes since 1970, o, h, l, c). The other folders are those of listings.py.
 "closed" applies OUT_DIR/listings_stops_frozen.json once to the listings kept closed, and searches nothing.
 """
-import json, multiprocessing, os, sys
+import json, multiprocessing, os, subprocess, sys
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 import pandas as pd
@@ -21,9 +21,11 @@ VERSIONS = [(a, w, *x) for a in range(len(li.AGES)) for w in range(len(WHEN)) fo
 WAIT = {"base": 5, "stress": 60}                                         # minutes from the signal to the fill
 JUMP = {"base": .5, "stress": 1.0}                                       # a stop fills this far from its level to the worst price of that minute, then pays slippage; never better than the next minute's open
 THROUGH = .0005                                                          # a target needs a trade this far beyond it
-RISK, LARGEST, SPARE, BUFFER = .01, .10, 1.5, .01                         # equity lost at a stop; largest trade; room for crowding; costs added to the stop when sizing
+RISK, LARGEST, SPARE, BUFFER = .01, .05, 1.5, .01                         # equity lost at a stop; largest trade; room for crowding; costs added to the stop when sizing
 MIN_TRADES, BEST = 40, 5
 OPEN_T, FINAL_T = 2.0, li.FINAL_T
+WORST_DROP, WORST_TRADE = -.35, -.05                                     # of equity
+MIN_PICKS, MIN_FORWARD = 5, 60                                           # half-years with a choice and trades in them
 
 
 def prices(folder, coin, first):
@@ -106,7 +108,7 @@ def setup(minutes):
 
 
 def size(stop, begin, end, before):
-    """Share of equity in one trade: 1% of equity is lost at the stop, at most 10%, and less if 1.5 times the most trades open at once in the year before would pass 1x."""
+    """Share of equity in one trade: 1% of equity is lost at the stop, at most 5%, and less if 1.5 times the most trades open at once in the year before would pass 1x."""
     z = min(LARGEST, RISK / (stop + BUFFER))
     m = (begin >= before - 525600) & (begin < before)
     t = np.concatenate([np.column_stack([begin[m], np.ones(m.sum())]), np.column_stack([end[m], -np.ones(m.sum())])])
@@ -141,7 +143,9 @@ INDEX = {v: k for k, v in enumerate(VERSIONS)}
 
 def choose(S, where, w):
     """The version whose own and neighbours' average weekly t before week w is highest, among those that pass the simple checks."""
-    t, best = t_weekly(S[:, :w]), None
+    t, best, b = t_weekly(S[:, :w]), None, T["base"]
+    over = b["ok"][:, :, None] & (b["begin"][:, :, None] + b["x"] < w * 10080)
+    worst = [min(np.where(over, b["total"], 0)[:, :, [k for k, x in enumerate(EXITS) if x[0] == s]].min(), 0) for s in range(len(STOPS))]      # in any listing, at any age
     for v, (a, c, *x) in enumerate(VERSIONS):
         net = S[v, :w]
         if net.sum() <= 0:
@@ -150,7 +154,7 @@ def choose(S, where, w):
         each = T["base"]["path"][a, m, where[tuple(x)]]
         done = T["base"]["zero"][a, m][:, None] + np.arange(each.shape[1]) < w                              # only what was known by then
         each = (each * done).sum(axis=1)
-        if len(each) < MIN_TRADES or np.sort(each)[:-BEST].sum() <= 0 or each.sum() + BEST * min(each.min(), 0) <= 0:
+        if len(each) < MIN_TRADES or np.sort(each)[:-BEST].sum() <= 0 or each.sum() + BEST * min(each.min(), worst[x[0]]) <= 0:
             continue
         half = np.argsort(T["base"]["begin"][a, m], kind="stable")
         if each[half[:len(half) // 2]].sum() <= 0 or each[half[len(half) // 2:]].sum() <= 0:
@@ -200,6 +204,22 @@ def report(plan, start):
     return pd.DataFrame(rows), tables["base"]
 
 
+def safe(r):
+    return {"worst drop": bool(r.worst_drop.iloc[0] >= WORST_DROP), "worst trade": bool(r.worst_trade_of_equity.iloc[0] >= WORST_TRADE)}
+
+
+def preflight(listed):
+    """Are all listings and prices there? Looks at no result."""
+    n, bad = np.arange(li.LIFE) * 60, []
+    for i, (o, _, _) in enumerate(MINUTES):
+        live = np.arange(li.LIFE) <= E["life"][i]
+        if any(E["life"][i] * 60 > m and not np.isfinite(o[m]) for a in li.AGES for m in (a * 60 + 5, a * 60 + 60)) or (np.abs(o[n] / E["open"][i] - 1) < .01)[live].mean() < .99:
+            bad.append(str(E["coin"][i]))
+    found = {"listings without prices": sorted(set(listed.coin) - set(E["coin"])), "minute and hourly prices differ or have holes": bad, "listings with a month without funding": int(E["no_funding"])}
+    print("data check:", found, flush=True)
+    return not any(found.values())
+
+
 def grid(where):
     """One line for each version on all open listings, one after another at the size before crowding."""
     rows, b = [], T["base"]
@@ -228,16 +248,22 @@ def main():
     setup(minutes)
     frozen = os.path.join(out, "listings_stops_frozen.json")
     print("listings", len(E["coin"]), "| versions", len(VERSIONS), flush=True)
+    complete = preflight(listed[listed.closed == side])
     if side:
         f = json.load(open(frozen))
+        assert complete, "data is missing: nothing was scored"
+        assert all(f[k] == x for k, x in name(f["version"]).items()) and 0 < f["size"] <= min(LARGEST, RISK / (f["stop"] + BUFFER)) + 1e-12, "not the frozen version"
+        print("frozen at commit", f["commit"])
         r, d = report([(0, WEEKS, f["version"], f["size"])], 0)
         r.round(4).to_csv(os.path.join(out, "listings_stops_closed_results.csv"), index=False)
         d.round(4).to_csv(os.path.join(out, "listings_stops_closed_trades.csv"), index=False)
         print(name(f["version"]), "size", f["size"])
         print(r.round(3).to_string(index=False))
-        checks = {"profit": bool((r.net > 0).all()), "steady": bool(r.weekly_t[0] >= FINAL_T), "more than small coins as a group": bool(r.over_t[0] >= FINAL_T)}
+        checks = {"profit": bool((r.net > 0).all()), "steady": bool(r.weekly_t[0] >= FINAL_T), "more than small coins as a group": bool(r.over_t[0] >= FINAL_T), **safe(r)}
         print("PASS" if all(checks.values()) else "FAIL", checks)
         return
+    if os.path.exists(frozen):
+        os.remove(frozen)                                                # it exists only after this run says go
     T = {c: table(c) for c in ("base", "stress")}
     S, where = series()
     g = grid(where)
@@ -258,14 +284,15 @@ def main():
     forward, d = report(plan, cuts[0])
     best = choose(S, where, WEEKS)
     print("share of versions with a net profit", round(float((g.net_of_equity > 0).mean()), 3), "| also under stress", round(float((g.net_of_equity_stress > 0).mean()), 3))
-    rows, checks = [forward.assign(run="chosen each half-year, 2023 on")], {"half-year choices made money": bool(len(plan) and (forward.net > 0).all())}
+    rows, checks = [forward.assign(run="chosen each half-year, 2023 on")], {"half-year choices made money": bool((forward.net > 0).all()),
+              "enough half-year choices and trades": len(plan) >= MIN_PICKS and bool(forward.trades[0] >= MIN_FORWARD), "half-year choices above small coins": bool((forward.over_small_coins > 0).all())}
     if best:
         v = best[1]
         z = planned(v, WEEKS)
         r, d = report([(0, WEEKS, v, z)], 0)
         rows.append(r.assign(run="last choice on all open listings"))
         years = r.loc[0, [str(y) for y in range(2021, 2027)]].astype(float)
-        checks |= {"profit": bool((r.net > 0).all()), "steady": bool(r.weekly_t[0] >= OPEN_T), "at least 4 of 6 years": bool((years > 0).sum() >= 4), "above small coins": bool((r.over_small_coins > 0).all())}
+        checks |= {"profit": bool((r.net > 0).all()), "steady": bool(r.weekly_t[0] >= OPEN_T), "at least 4 of 6 years": bool((years > 0).sum() >= 4), "above small coins": bool((r.over_small_coins > 0).all()), **safe(r)}
         print("version to freeze:", name(v), "size", round(z, 4))
         d.round(4).to_csv(os.path.join(out, "listings_stops_trades.csv"), index=False)
     r = pd.concat(rows)
@@ -275,7 +302,8 @@ def main():
     go = bool(best) and all(checks.values())
     print("GO TO THE CLOSED LISTINGS" if go else "STOP HERE", checks)
     if go:
-        json.dump({"version": v, "size": z, **name(v)}, open(frozen, "w"), indent=1)
+        commit = subprocess.run(["git", "-C", HERE, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+        json.dump({"version": v, "size": z, **name(v), "commit": commit}, open(frozen, "w"), indent=1)
 
 
 if __name__ == "__main__":

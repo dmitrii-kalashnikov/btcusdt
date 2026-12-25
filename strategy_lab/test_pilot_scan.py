@@ -462,6 +462,20 @@ class PilotScan(unittest.TestCase):
         for g, fill, slip in zip(got, (1.175, .775, .95, 1.155), (.005, 0, .002, .005)):
             self.assertAlmostEqual(float(g[0][0]), 1 - fill - cost(fill, slip))
             self.assertAlmostEqual(float(g[3][0].sum()), float(g[0][0]))                                  # the daily parts add up to the trade
+        gap, later, high = coin([(m0 + 30, 130.0)]), coin([(m0 + 31, 140.0)]), coin([(m0 + 30, 118.0)])
+        later[1][m0 + 30] = 120.0
+        high[1][m0 + 90] = 150.0
+        ls.MINUTES = [gap, later, high, coin([])]
+        rate = np.zeros((k, li.LIFE))
+        rate[3, 72], rate[3, 73] = .5, .001                              # only a payment after the fill counts
+        ls.E = dict(ls.E, funding=rate, hedge_open=np.stack([np.ones(li.HOURS + 1), np.where(np.arange(li.HOURS + 1) >= 300 + 100, .8, 1.0)]))
+        got = [ls.one((i, 2, "base", 24, [(1, 1, 2)])) for i in range(k)]
+        for g, fill in zip(got, (1.30, 1.40)):
+            self.assertAlmostEqual(float(g[0][0]), 1 - fill - cost(fill, .005))
+        self.assertAlmostEqual(float(got[3][0][0]), .001 - cost(1, .002))
+        self.assertAlmostEqual(float(got[3][4][0].sum() - got[3][3][0].sum()), -.2)                       # small coins fell 20% meanwhile
+        g = ls.one((2, 2, "stress", 24, [(1, 1, 2)]))                    # filled at 118 an hour later, 150 is the high of the stop minute
+        self.assertAlmostEqual(float(g[0][0]), 1 - 150 / 118 - (li.FEE + .004 + 150 / 118 * (li.FEE + .01)))
         z = ls.size(.25, np.array([0]), np.array([10]), 100)
         self.assertAlmostEqual(z, .01 / .26)
 

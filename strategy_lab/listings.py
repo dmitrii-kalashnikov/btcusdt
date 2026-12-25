@@ -65,6 +65,7 @@ def load(hourly, price, basket, listed):
         keep.append((r.coin, r.spot_since))
     e = {k: np.stack([r[i] for r in rows]) for i, k in enumerate(("open", "close", "funding", "volume", "buy", "first", "life"))}
     print("listings with a month without a funding file (counted as zero):", none)
+    e["no_funding"] = none
     e["coin"], e["btc_close"] = np.array([k[0] for k in keep]), btc[2]
     e["hedge_open"], e["hedge_funding"] = np.stack([btc[0], small["open"]]), np.stack([btc[1], small["funding"]])
     spot = pd.to_datetime(pd.Series([k[1] for k in keep]).replace("", None), utc=True)

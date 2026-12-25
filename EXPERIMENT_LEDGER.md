@@ -464,3 +464,7 @@ Diagnosis afterwards, with no threshold changed:
 Results: `strategy_lab/listings_funnel.csv`, `listings_picks.csv`, `listings_results.csv`, `listings_trades.csv`.
 
 Correction to strategy-lab-flow-early-v1: order flow made money in all four tests (open and closed coins from 2023, every coin in 2020-21, closed coins in 2021-22), but not in every year. On the open coins it lost 15.1% in 2024.
+
+## strategy-lab-listings-stops-v1 (registered 2026-12-25 UTC, before scoring)
+
+Shorts of new listings where every trade has a stop, a target set by risk to reward and a limit on hourly candles, 1,080 versions. One version is chosen on the 375 open listings. If it meets the go rules, it is frozen and tested once on the 219 closed listings, as Dmitrii agreed on 2026-12-25. Method, costs, go rules and pass mark are in `strategy_lab/LISTINGS_STOPS_METHOD.md`. The Fable model reviewed method and code, and both were changed before any real result. The idea came from the open listings after their loss was seen, so only the closed listings can confirm it. December 2026 stays closed.
