@@ -46,3 +46,5 @@ Data: official Binance archives (`BTCUSDT-1h` klines and `BTCUSDT-fundingRate`, 
 `listings.py` searches the first 60 days after a listing (`LISTINGS_METHOD.md`, list from `listings_universe.py`, small-coin index from `listings_basket.py`). It failed because of one short without a stop.
 
 `listings_stops.py` shorts new listings with a stop, a target and a limit on hourly candles (`LISTINGS_STOPS_METHOD.md`). One frozen version met the go rules on the open listings and failed the single test on the closed ones.
+
+`depth.py` searches signals in the order book (`DEPTH_METHOD.md`, data from `depth_data.py`). No version made enough money after costs to pass the first stage, so the closed coins and months were never opened.

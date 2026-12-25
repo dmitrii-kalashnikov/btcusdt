@@ -486,3 +486,12 @@ Results: `strategy_lab/listings_stops_grid.csv`, `listings_stops_picks.csv`, `li
 ## strategy-lab-depth-v1 (registered 2026-12-25 UTC, before scoring)
 
 Signals from the order book (money waiting within 1, 2 and 5% of the price) on hourly candles, 2,304 versions, every trade with a stop, a target set by risk to reward and a candle limit. Search on 204 coins, January 2023 to May 2026. 125 coins, and June to November 2026 on every coin, are kept closed for one final test; their prices were used in earlier searches, only their books are new. Method, costs, go rules and pass mark are in `strategy_lab/DEPTH_METHOD.md`. The Fable model reviewed method and code, and both were changed before any real result. December 2026 stays closed.
+
+Result on the 204 search coins (2026-12-25 UTC): **FAILED at the first stage.** None of the 2,304 versions was chosen in any of the five half-years, so nothing was traded, frozen or tested on the closed part. The books of the 125 closed coins were never downloaded. June to November 2026 was not scored and December 2026 was not opened for this search.
+
+- Before costs 810 versions made money, after costs one, and that one only broke even: +0.4% in total over January 2023 to May 2026, -118% of equity at constant size under stress.
+- Even before costs no version reached a weekly t of 3 (best 2.94). 108 versions were below -3, which is a real but small effect in the other direction: trading against a one-sided book earned a little, trading with it lost.
+- That small edge covers about 3 to 20% of the costs when closed after 4 to 24 candles, and 7 to 30% after 72 candles, averaged over each kind of signal. A trade costs about 0.25%.
+- The data was sufficient. The method said beforehand that it could prove 0.02 to 0.40% after costs for 4 to 24 hours.
+
+Results: `strategy_lab/depth_versions.csv`, `depth_funnel.csv`, `depth_results.csv`.
