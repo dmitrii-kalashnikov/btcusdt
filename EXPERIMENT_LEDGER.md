@@ -472,3 +472,5 @@ Shorts of new listings where every trade has a stop, a target set by risk to rew
 Result on the open listings (2026-12-25 UTC): **all go rules met.** The half-year choices made +25.4% base and +24.3% stress from January 2023 to November 2026, worst drop -10.8%, weekly t 1.66, 256 trades. The final version made +51.3% base and +39.2% stress from January 2021, worst drop -3.9%, weekly t 3.42, 5 of 6 years positive. It was picked as the best of 1,080 versions on these same listings, so its figures are flattered.
 
 **Frozen in this commit, before the closed listings are downloaded** (`strategy_lab/listings_stops_frozen.json`): short 30 days after the first bar if takers sold more than they bought in the last 24 hours; stop 15%; target 1.5 times the stop (22.5%); close after 72 hourly candles; 5% of equity a trade.
+
+Data check before the closed test, no result computed: Binance's archive has no funding for TLM (July to September 2021) and BNX (April to June 2022). Their funding was estimated from the hourly premium index with Binance's formula, so that all 219 listings stay in the test. All other prices and funding months are complete.
