@@ -1,9 +1,9 @@
 {
   "health": "PARTIAL",
   "critical_failures": [],
-  "generated_at_utc": "2026-12-26T19:30:10.943624+00:00",
-  "code_sha": "bcd969024caf98e0a7a4e9148a388cc3e68cc7f8",
-  "run_url": "https://github.com/dmitrii-kalashnikov/btcusdt/actions/runs/51997195248",
+  "generated_at_utc": "2026-12-26T23:47:48.921905+00:00",
+  "code_sha": "fd923cab0377412671d0203598c8cd6bcdfec5b2",
+  "run_url": "https://github.com/dmitrii-kalashnikov/btcusdt/actions/runs/52026994542",
   "preclose_status": "NOT_IN_MONDAY_CAPTURE_WINDOW",
   "decision": "ABSTAIN",
   "auto_trading": false,
@@ -225,19 +225,19 @@
     "SP500",
     "SOFR_MINUS_IORB"
   ],
-  "report_sha256": "ad98f1798933e0c7df034d64f22a32423ed4b840aa6400b2a3576d82d8b8d0f6",
+  "report_sha256": "66b28b1743ea72d520420e23f6c7d75dbfdf1149a1c0772162b30e3ec94e12a2",
   "sources": {
     "spot": {
       "status": "OK",
-      "price": 49471.95,
-      "change_24h_pct": 0.124,
+      "price": 49306.1,
+      "change_24h_pct": -1.393,
       "low_24h": 48688.0,
-      "high_24h": 50299.0,
+      "high_24h": 50143.45,
       "source": {
         "url": "https://data-api.binance.vision/api/v3/ticker/24hr?symbol=BTCUSDT",
-        "retrieved_at_utc": "2026-12-26T19:29:26.435200+00:00",
-        "observed_at_utc": "2026-12-26T19:29:26.001000+00:00",
-        "sha256": "7fc2cf71b65a90b2c7418d7d57cce057e58328f2bcb056bf47d8fea9378be848"
+        "retrieved_at_utc": "2026-12-26T23:47:04.400492+00:00",
+        "observed_at_utc": "2026-12-26T23:47:04.002000+00:00",
+        "sha256": "b5cf934ff2c3d0592a800a3774b03396d1d24243348ab492b4f9f979a2d92f1d"
       }
     },
     "price_context": {
@@ -251,20 +251,20 @@
       "high_20d": 51100.24,
       "source": {
         "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=401",
-        "retrieved_at_utc": "2026-12-26T19:29:26.563808+00:00",
+        "retrieved_at_utc": "2026-12-26T23:47:04.519634+00:00",
         "observed_at_utc": "2026-12-26T00:00:00+00:00",
-        "sha256": "89f3ef93942a60f722cbadf297f0c8305993d648d097945f4bb55a982a52f2ee"
+        "sha256": "06aab0dd06bcb10dab67772de205955a62a3bb3c6ec96a7ac45b589d544de1b4"
       }
     },
     "spot_flow": {
       "status": "OK",
-      "buy_sell_ratio": 0.9270575522640255,
-      "imbalance": -0.03785172251356854,
+      "buy_sell_ratio": 0.9113967213888109,
+      "imbalance": -0.04635525300410187,
       "source": {
         "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=26",
-        "retrieved_at_utc": "2026-12-26T19:29:26.445167+00:00",
-        "observed_at_utc": "2026-12-26T19:00:00+00:00",
-        "sha256": "de28f49c478ebd697fca4e62284c0093c90772e00feef9a87d96b10bb3bdfe64"
+        "retrieved_at_utc": "2026-12-26T23:47:04.400465+00:00",
+        "observed_at_utc": "2026-12-26T23:00:00+00:00",
+        "sha256": "ec443370747d6ba011e5c0a279307f676b04640586b5d1f32afc0ee9244bd347"
       }
     },
     "oi": {
@@ -272,7 +272,7 @@
       "oi_btc": 114990.467,
       "source": {
         "url": "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2026-12-25.zip",
-        "retrieved_at_utc": "2026-12-26T19:29:26.541286+00:00",
+        "retrieved_at_utc": "2026-12-26T23:47:04.681648+00:00",
         "observed_at_utc": "2026-12-25T23:55:00+00:00",
         "sha256": "337ccafa1cdbadb8c9fd64aaf8611a5e16402adaa3b7b0eca0e96f9b3862cd0b",
         "archive_sha256": "f218a07aa52994bfb5de0b20eb61f2812ce6bed65dcdd8eb37b67a9ebbca5c3e",
@@ -289,7 +289,7 @@
       "buy_sell_ratio": 1.0185553101323788,
       "source": {
         "url": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1d/BTCUSDT-1d-2026-12-25.zip",
-        "retrieved_at_utc": "2026-12-26T19:29:26.699737+00:00",
+        "retrieved_at_utc": "2026-12-26T23:47:04.489184+00:00",
         "observed_at_utc": "2026-12-26T00:00:00+00:00",
         "sha256": "eb190975b298d615a3d618bd832f2122a68e760441557309a4d6d18a13ac4b73",
         "archive_sha256": "23ae165a70c4f1fb4c73cbb3a59aed4016e07d5a7db6447be0f0fecee6eff56d",
